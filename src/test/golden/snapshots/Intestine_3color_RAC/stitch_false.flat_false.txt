@@ -403,7 +403,7 @@ labels.phase: null
   pixelType=uint16 bitsPerPixel=12 rgb=true interleaved=true littleEndian=true indexed=false falseColor=true
   dimensionOrder=XYCZT orderCertain=true thumbnail=true
   optimalTile=1388x1040 fillColor=-1
-  czi.dimensions: ERROR java.lang.IndexOutOfBoundsException: Index 30 out of bounds for length 30
+  czi.dimensions: {}
   plane 0 (z=0 c=0 t=0) [0,0 584x683]=36e3755a0e858ad9 [194,227 301x203]=006e5a49c92d0da0 lut8=null lut16=bb7014ef8189f5b9
   callerBuffer: consistent
   copy from series 0: same pixels

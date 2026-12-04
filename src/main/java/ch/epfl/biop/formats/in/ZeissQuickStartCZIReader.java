@@ -361,6 +361,10 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     }
 
     public Map<String, Integer> getDimensions(int coreIndex) {
+        if (coreIndex >= coreIndexToSignature.size() && coreIndex < core.size()) {
+            // Label or preview image, stored as an attachment: no sub-block dimension
+            return new HashMap<>();
+        }
         return this.coreIndexToSignature.get(coreIndex).getDimensions();
     }
 
