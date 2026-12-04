@@ -135,10 +135,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="0.7680001259" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="1.14199996" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="1.684999943" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="2.371999979" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="0.7680001259" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="1.14199996" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="1.684999943" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="2.371999979" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:1" Name="label image"
       ExperimenterRef ID="Experimenter:0"
       InstrumentRef ID="Instrument:0"

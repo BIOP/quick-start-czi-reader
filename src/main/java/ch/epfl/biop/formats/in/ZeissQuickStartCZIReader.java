@@ -3498,7 +3498,8 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                         if (channels.size()>iChannel) { // Could be an issue with illumination TODO check
                             Double exposureFromChannel = channels.get(iChannel).exposure;
                             if (exposureFromChannel != null) {
-                                exposure = new Time(exposureFromChannel, UNITS.SECOND);
+                                // Track channel exposure is in ms (e.g. 10, with 10000000 ns in Information/Image)
+                                exposure = new Time(exposureFromChannel, UNITS.MILLISECOND);
                             }
                         }
                     }

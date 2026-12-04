@@ -40,4 +40,4 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamIC"
           LightPath
         MetadataOnly
-        Plane DeltaT="0.6610000134" DeltaTUnit="s" ExposureTime="40" ExposureTimeUnit="s" PositionX="0" PositionXUnit="reference frame" PositionY="0" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="0.6610000134" DeltaTUnit="s" ExposureTime="40" ExposureTimeUnit="ms" PositionX="0" PositionXUnit="reference frame" PositionY="0" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"

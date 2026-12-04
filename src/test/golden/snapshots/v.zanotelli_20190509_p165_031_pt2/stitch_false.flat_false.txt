@@ -40,7 +40,7 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamIC"
           LightPath
         MetadataOnly
-        Plane DeltaT="0" DeltaTUnit="s" ExposureTime="40" ExposureTimeUnit="s" PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="0" DeltaTUnit="s" ExposureTime="40" ExposureTimeUnit="ms" PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="µm" TheC="0" TheT="0" TheZ="0"
       ROIRef ID="ROI:0"
     ROI ID="ROI:0" Name="Annotation"
       Union

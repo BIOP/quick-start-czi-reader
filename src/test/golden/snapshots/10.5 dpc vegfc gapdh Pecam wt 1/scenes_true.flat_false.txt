@@ -52,4 +52,4 @@ labels.phase: null
         MetadataOnly
         Plane DeltaT="1.351999998" DeltaTUnit="s" PositionX="29742.799" PositionXUnit="µm" PositionY="17814.582" PositionYUnit="µm" PositionZ="636.993" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
         Plane DeltaT="1.351999998" DeltaTUnit="s" PositionX="29742.799" PositionXUnit="µm" PositionY="17814.582" PositionYUnit="µm" PositionZ="636.993" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="9.131000042" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="29742.799" PositionXUnit="µm" PositionY="17814.582" PositionYUnit="µm" PositionZ="636.993" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="9.131000042" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="ms" PositionX="29742.799" PositionXUnit="µm" PositionY="17814.582" PositionYUnit="µm" PositionZ="636.993" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"

@@ -67,4 +67,4 @@ labels.phase: null
           FilterSetRef ID="FilterSet:1"
           LightPath
         MetadataOnly
-        Plane DeltaT="0.4159998894" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="0.4159998894" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"

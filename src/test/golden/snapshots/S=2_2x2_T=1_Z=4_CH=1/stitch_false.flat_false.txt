@@ -154,10 +154,10 @@ labels.phase: null
           FilterSetRef ID="FilterSet:1"
           LightPath
         MetadataOnly
-        Plane DeltaT="0.5709998608" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="0.7659998735" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
-        Plane DeltaT="0.9609998862" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
-        Plane DeltaT="1.155999899" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane DeltaT="0.5709998608" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="0.7659998735" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane DeltaT="0.9609998862" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane DeltaT="1.155999899" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
     Image ID="Image:1" Name="B3"
       AcquisitionDate = 2022-08-22T07:07:29.519
       ExperimenterRef ID="Experimenter:0"
@@ -170,10 +170,10 @@ labels.phase: null
           FilterSetRef ID="FilterSet:1"
           LightPath
         MetadataOnly
-        Plane DeltaT="1.677999973" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="1.873666604" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
-        Plane DeltaT="2.069333235" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
-        Plane DeltaT="2.264999866" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane DeltaT="1.677999973" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="1.873666604" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane DeltaT="2.069333235" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane DeltaT="2.264999866" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
     Image ID="Image:2" Name="Scene #3"
       AcquisitionDate = 2022-08-22T07:07:29.519
       ExperimenterRef ID="Experimenter:0"
@@ -186,10 +186,10 @@ labels.phase: null
           FilterSetRef ID="FilterSet:1"
           LightPath
         MetadataOnly
-        Plane DeltaT="2.789999962" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="2.97999994" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
-        Plane DeltaT="3.169999917" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
-        Plane DeltaT="3.359999895" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane DeltaT="2.789999962" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="2.97999994" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane DeltaT="3.169999917" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane DeltaT="3.359999895" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
     Image ID="Image:3" Name="Scene #4"
       AcquisitionDate = 2022-08-22T07:07:29.519
       ExperimenterRef ID="Experimenter:0"
@@ -202,10 +202,10 @@ labels.phase: null
           FilterSetRef ID="FilterSet:1"
           LightPath
         MetadataOnly
-        Plane DeltaT="3.856999874" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="4.042333206" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
-        Plane DeltaT="4.227666537" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
-        Plane DeltaT="4.412999868" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane DeltaT="3.856999874" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="4.042333206" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane DeltaT="4.227666537" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane DeltaT="4.412999868" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
     Image ID="Image:4" Name="Scene #5"
       AcquisitionDate = 2022-08-22T07:07:29.519
       ExperimenterRef ID="Experimenter:0"
@@ -218,10 +218,10 @@ labels.phase: null
           FilterSetRef ID="FilterSet:1"
           LightPath
         MetadataOnly
-        Plane DeltaT="4.90899992" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="5.100666602" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
-        Plane DeltaT="5.292333285" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
-        Plane DeltaT="5.483999968" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane DeltaT="4.90899992" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="5.100666602" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane DeltaT="5.292333285" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane DeltaT="5.483999968" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
     Image ID="Image:5" Name="Scene #6"
       AcquisitionDate = 2022-08-22T07:07:29.519
       ExperimenterRef ID="Experimenter:0"
@@ -234,10 +234,10 @@ labels.phase: null
           FilterSetRef ID="FilterSet:1"
           LightPath
         MetadataOnly
-        Plane DeltaT="5.994999886" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="6.180666606" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
-        Plane DeltaT="6.366333326" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
-        Plane DeltaT="6.552000046" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane DeltaT="5.994999886" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="6.180666606" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane DeltaT="6.366333326" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane DeltaT="6.552000046" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22511.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
     Image ID="Image:6" Name="Scene #7"
       AcquisitionDate = 2022-08-22T07:07:29.519
       ExperimenterRef ID="Experimenter:0"
@@ -250,10 +250,10 @@ labels.phase: null
           FilterSetRef ID="FilterSet:1"
           LightPath
         MetadataOnly
-        Plane DeltaT="7.059999943" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="7.244999965" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
-        Plane DeltaT="7.429999987" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
-        Plane DeltaT="7.61500001" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane DeltaT="7.059999943" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="7.244999965" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane DeltaT="7.429999987" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane DeltaT="7.61500001" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22511.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
     Image ID="Image:7" Name="Scene #8"
       AcquisitionDate = 2022-08-22T07:07:29.519
       ExperimenterRef ID="Experimenter:0"
@@ -266,7 +266,7 @@ labels.phase: null
           FilterSetRef ID="FilterSet:1"
           LightPath
         MetadataOnly
-        Plane DeltaT="8.105999947" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="8.305333296" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
-        Plane DeltaT="8.504666646" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
-        Plane DeltaT="8.703999996" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="22488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane DeltaT="8.105999947" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="8.305333296" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane DeltaT="8.504666646" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane DeltaT="8.703999996" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="22488.48" PositionXUnit="µm" PositionY="17511.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"

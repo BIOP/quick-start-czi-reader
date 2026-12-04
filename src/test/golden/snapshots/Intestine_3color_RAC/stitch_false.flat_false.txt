@@ -475,10 +475,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="0.7680001259" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4496.121265" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="1.14199996" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4496.121265" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="1.684999943" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4496.121265" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="2.371999979" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4496.121265" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="0.7680001259" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4496.121265" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="1.14199996" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4496.121265" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="1.684999943" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4496.121265" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="2.371999979" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4496.121265" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:1" Name="Scene #02"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -502,10 +502,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="3.358999968" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11036.59516" PositionYUnit="µm" PositionZ="4496.09988" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="3.734999895" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11036.59516" PositionYUnit="µm" PositionZ="4496.09988" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="4.280999899" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11036.59516" PositionYUnit="µm" PositionZ="4496.09988" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="4.962000132" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11036.59516" PositionYUnit="µm" PositionZ="4496.09988" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="3.358999968" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11036.59516" PositionYUnit="µm" PositionZ="4496.09988" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="3.734999895" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11036.59516" PositionYUnit="µm" PositionZ="4496.09988" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="4.280999899" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11036.59516" PositionYUnit="µm" PositionZ="4496.09988" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="4.962000132" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11036.59516" PositionYUnit="µm" PositionZ="4496.09988" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:2" Name="Scene #03"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -529,10 +529,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="5.867000103" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21531.45383" PositionXUnit="µm" PositionY="11038.20766" PositionYUnit="µm" PositionZ="4496.476948" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="6.243999958" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21531.45383" PositionXUnit="µm" PositionY="11038.20766" PositionYUnit="µm" PositionZ="4496.476948" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="6.788000107" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21531.45383" PositionXUnit="µm" PositionY="11038.20766" PositionYUnit="µm" PositionZ="4496.476948" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="7.472000122" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21531.45383" PositionXUnit="µm" PositionY="11038.20766" PositionYUnit="µm" PositionZ="4496.476948" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="5.867000103" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21531.45383" PositionXUnit="µm" PositionY="11038.20766" PositionYUnit="µm" PositionZ="4496.476948" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="6.243999958" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21531.45383" PositionXUnit="µm" PositionY="11038.20766" PositionYUnit="µm" PositionZ="4496.476948" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="6.788000107" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21531.45383" PositionXUnit="µm" PositionY="11038.20766" PositionYUnit="µm" PositionZ="4496.476948" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="7.472000122" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21531.45383" PositionXUnit="µm" PositionY="11038.20766" PositionYUnit="µm" PositionZ="4496.476948" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:3" Name="Scene #04"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -556,10 +556,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="8.441999912" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-20727.46133" PositionXUnit="µm" PositionY="11343.29266" PositionYUnit="µm" PositionZ="4497.311641" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="8.815999985" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-20727.46133" PositionXUnit="µm" PositionY="11343.29266" PositionYUnit="µm" PositionZ="4497.311641" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="9.361999989" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-20727.46133" PositionXUnit="µm" PositionY="11343.29266" PositionYUnit="µm" PositionZ="4497.311641" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="10.04399991" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-20727.46133" PositionXUnit="µm" PositionY="11343.29266" PositionYUnit="µm" PositionZ="4497.311641" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="8.441999912" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-20727.46133" PositionXUnit="µm" PositionY="11343.29266" PositionYUnit="µm" PositionZ="4497.311641" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="8.815999985" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-20727.46133" PositionXUnit="µm" PositionY="11343.29266" PositionYUnit="µm" PositionZ="4497.311641" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="9.361999989" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-20727.46133" PositionXUnit="µm" PositionY="11343.29266" PositionYUnit="µm" PositionZ="4497.311641" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="10.04399991" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-20727.46133" PositionXUnit="µm" PositionY="11343.29266" PositionYUnit="µm" PositionZ="4497.311641" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:4" Name="Scene #05"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -583,10 +583,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="10.94400001" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21124.13633" PositionXUnit="µm" PositionY="11339.10016" PositionYUnit="µm" PositionZ="4496.564579" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="11.31800008" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21124.13633" PositionXUnit="µm" PositionY="11339.10016" PositionYUnit="µm" PositionZ="4496.564579" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="11.86199999" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21124.13633" PositionXUnit="µm" PositionY="11339.10016" PositionYUnit="µm" PositionZ="4496.564579" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="12.54299998" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21124.13633" PositionXUnit="µm" PositionY="11339.10016" PositionYUnit="µm" PositionZ="4496.564579" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="10.94400001" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21124.13633" PositionXUnit="µm" PositionY="11339.10016" PositionYUnit="µm" PositionZ="4496.564579" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="11.31800008" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21124.13633" PositionXUnit="µm" PositionY="11339.10016" PositionYUnit="µm" PositionZ="4496.564579" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="11.86199999" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21124.13633" PositionXUnit="µm" PositionY="11339.10016" PositionYUnit="µm" PositionZ="4496.564579" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="12.54299998" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21124.13633" PositionXUnit="µm" PositionY="11339.10016" PositionYUnit="µm" PositionZ="4496.564579" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:5" Name="Scene #06"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -610,10 +610,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="13.44300008" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21527.90633" PositionXUnit="µm" PositionY="11337.16516" PositionYUnit="µm" PositionZ="4496.215969" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="13.8210001" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21527.90633" PositionXUnit="µm" PositionY="11337.16516" PositionYUnit="µm" PositionZ="4496.215969" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="14.3670001" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21527.90633" PositionXUnit="µm" PositionY="11337.16516" PositionYUnit="µm" PositionZ="4496.215969" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="15.0480001" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21527.90633" PositionXUnit="µm" PositionY="11337.16516" PositionYUnit="µm" PositionZ="4496.215969" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="13.44300008" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21527.90633" PositionXUnit="µm" PositionY="11337.16516" PositionYUnit="µm" PositionZ="4496.215969" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="13.8210001" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21527.90633" PositionXUnit="µm" PositionY="11337.16516" PositionYUnit="µm" PositionZ="4496.215969" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="14.3670001" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21527.90633" PositionXUnit="µm" PositionY="11337.16516" PositionYUnit="µm" PositionZ="4496.215969" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="15.0480001" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21527.90633" PositionXUnit="µm" PositionY="11337.16516" PositionYUnit="µm" PositionZ="4496.215969" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:6" Name="Scene #07"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -637,10 +637,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="15.95300007" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21931.35383" PositionXUnit="µm" PositionY="11335.23016" PositionYUnit="µm" PositionZ="4496.265819" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="16.32800007" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21931.35383" PositionXUnit="µm" PositionY="11335.23016" PositionYUnit="µm" PositionZ="4496.265819" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="16.87199998" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21931.35383" PositionXUnit="µm" PositionY="11335.23016" PositionYUnit="µm" PositionZ="4496.265819" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="17.55100012" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21931.35383" PositionXUnit="µm" PositionY="11335.23016" PositionYUnit="µm" PositionZ="4496.265819" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="15.95300007" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21931.35383" PositionXUnit="µm" PositionY="11335.23016" PositionYUnit="µm" PositionZ="4496.265819" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="16.32800007" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21931.35383" PositionXUnit="µm" PositionY="11335.23016" PositionYUnit="µm" PositionZ="4496.265819" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="16.87199998" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21931.35383" PositionXUnit="µm" PositionY="11335.23016" PositionYUnit="µm" PositionZ="4496.265819" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="17.55100012" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21931.35383" PositionXUnit="µm" PositionY="11335.23016" PositionYUnit="µm" PositionZ="4496.265819" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:7" Name="Scene #08"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -664,10 +664,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="18.45700002" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-22334.47883" PositionXUnit="µm" PositionY="11333.29516" PositionYUnit="µm" PositionZ="4496.714123" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="18.83100009" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-22334.47883" PositionXUnit="µm" PositionY="11333.29516" PositionYUnit="µm" PositionZ="4496.714123" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="19.375" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-22334.47883" PositionXUnit="µm" PositionY="11333.29516" PositionYUnit="µm" PositionZ="4496.714123" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="20.05699992" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-22334.47883" PositionXUnit="µm" PositionY="11333.29516" PositionYUnit="µm" PositionZ="4496.714123" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="18.45700002" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-22334.47883" PositionXUnit="µm" PositionY="11333.29516" PositionYUnit="µm" PositionZ="4496.714123" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="18.83100009" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-22334.47883" PositionXUnit="µm" PositionY="11333.29516" PositionYUnit="µm" PositionZ="4496.714123" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="19.375" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-22334.47883" PositionXUnit="µm" PositionY="11333.29516" PositionYUnit="µm" PositionZ="4496.714123" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="20.05699992" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-22334.47883" PositionXUnit="µm" PositionY="11333.29516" PositionYUnit="µm" PositionZ="4496.714123" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:8" Name="Scene #09"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -691,10 +691,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="21.02699995" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-22336.09133" PositionXUnit="µm" PositionY="11635.15516" PositionYUnit="µm" PositionZ="4497.607212" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="21.40100002" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-22336.09133" PositionXUnit="µm" PositionY="11635.15516" PositionYUnit="µm" PositionZ="4497.607212" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="21.94499993" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-22336.09133" PositionXUnit="µm" PositionY="11635.15516" PositionYUnit="µm" PositionZ="4497.607212" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="22.62700009" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-22336.09133" PositionXUnit="µm" PositionY="11635.15516" PositionYUnit="µm" PositionZ="4497.607212" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="21.02699995" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-22336.09133" PositionXUnit="µm" PositionY="11635.15516" PositionYUnit="µm" PositionZ="4497.607212" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="21.40100002" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-22336.09133" PositionXUnit="µm" PositionY="11635.15516" PositionYUnit="µm" PositionZ="4497.607212" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="21.94499993" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-22336.09133" PositionXUnit="µm" PositionY="11635.15516" PositionYUnit="µm" PositionZ="4497.607212" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="22.62700009" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-22336.09133" PositionXUnit="µm" PositionY="11635.15516" PositionYUnit="µm" PositionZ="4497.607212" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:9" Name="Scene #10"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -718,10 +718,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="23.53299999" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21936.83633" PositionXUnit="µm" PositionY="11637.09016" PositionYUnit="µm" PositionZ="4496.731991" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="23.90700006" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21936.83633" PositionXUnit="µm" PositionY="11637.09016" PositionYUnit="µm" PositionZ="4496.731991" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="24.45099998" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21936.83633" PositionXUnit="µm" PositionY="11637.09016" PositionYUnit="µm" PositionZ="4496.731991" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="25.13100004" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21936.83633" PositionXUnit="µm" PositionY="11637.09016" PositionYUnit="µm" PositionZ="4496.731991" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="23.53299999" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21936.83633" PositionXUnit="µm" PositionY="11637.09016" PositionYUnit="µm" PositionZ="4496.731991" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="23.90700006" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21936.83633" PositionXUnit="µm" PositionY="11637.09016" PositionYUnit="µm" PositionZ="4496.731991" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="24.45099998" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21936.83633" PositionXUnit="µm" PositionY="11637.09016" PositionYUnit="µm" PositionZ="4496.731991" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="25.13100004" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21936.83633" PositionXUnit="µm" PositionY="11637.09016" PositionYUnit="µm" PositionZ="4496.731991" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:10" Name="Scene #11"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -745,10 +745,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="26.03500009" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21533.38883" PositionXUnit="µm" PositionY="11639.02516" PositionYUnit="µm" PositionZ="4496.255222" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="26.41300011" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21533.38883" PositionXUnit="µm" PositionY="11639.02516" PositionYUnit="µm" PositionZ="4496.255222" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="26.95600009" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21533.38883" PositionXUnit="µm" PositionY="11639.02516" PositionYUnit="µm" PositionZ="4496.255222" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="27.63700008" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21533.38883" PositionXUnit="µm" PositionY="11639.02516" PositionYUnit="µm" PositionZ="4496.255222" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="26.03500009" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21533.38883" PositionXUnit="µm" PositionY="11639.02516" PositionYUnit="µm" PositionZ="4496.255222" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="26.41300011" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21533.38883" PositionXUnit="µm" PositionY="11639.02516" PositionYUnit="µm" PositionZ="4496.255222" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="26.95600009" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21533.38883" PositionXUnit="µm" PositionY="11639.02516" PositionYUnit="µm" PositionZ="4496.255222" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="27.63700008" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21533.38883" PositionXUnit="µm" PositionY="11639.02516" PositionYUnit="µm" PositionZ="4496.255222" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:11" Name="Scene #12"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -772,10 +772,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="28.54100013" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21129.94133" PositionXUnit="µm" PositionY="11640.96016" PositionYUnit="µm" PositionZ="4496.176914" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="28.91499996" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21129.94133" PositionXUnit="µm" PositionY="11640.96016" PositionYUnit="µm" PositionZ="4496.176914" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="29.45799994" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21129.94133" PositionXUnit="µm" PositionY="11640.96016" PositionYUnit="µm" PositionZ="4496.176914" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="30.14100003" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21129.94133" PositionXUnit="µm" PositionY="11640.96016" PositionYUnit="µm" PositionZ="4496.176914" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="28.54100013" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21129.94133" PositionXUnit="µm" PositionY="11640.96016" PositionYUnit="µm" PositionZ="4496.176914" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="28.91499996" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21129.94133" PositionXUnit="µm" PositionY="11640.96016" PositionYUnit="µm" PositionZ="4496.176914" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="29.45799994" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21129.94133" PositionXUnit="µm" PositionY="11640.96016" PositionYUnit="µm" PositionZ="4496.176914" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="30.14100003" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21129.94133" PositionXUnit="µm" PositionY="11640.96016" PositionYUnit="µm" PositionZ="4496.176914" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:12" Name="Scene #13"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -799,10 +799,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="31.046" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-20726.17133" PositionXUnit="µm" PositionY="11642.57266" PositionYUnit="µm" PositionZ="4496.497066" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="31.42000008" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-20726.17133" PositionXUnit="µm" PositionY="11642.57266" PositionYUnit="µm" PositionZ="4496.497066" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="31.96399999" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-20726.17133" PositionXUnit="µm" PositionY="11642.57266" PositionYUnit="µm" PositionZ="4496.497066" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="32.64400005" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-20726.17133" PositionXUnit="µm" PositionY="11642.57266" PositionYUnit="µm" PositionZ="4496.497066" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="31.046" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-20726.17133" PositionXUnit="µm" PositionY="11642.57266" PositionYUnit="µm" PositionZ="4496.497066" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="31.42000008" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-20726.17133" PositionXUnit="µm" PositionY="11642.57266" PositionYUnit="µm" PositionZ="4496.497066" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="31.96399999" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-20726.17133" PositionXUnit="µm" PositionY="11642.57266" PositionYUnit="µm" PositionZ="4496.497066" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="32.64400005" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-20726.17133" PositionXUnit="µm" PositionY="11642.57266" PositionYUnit="µm" PositionZ="4496.497066" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:13" Name="Scene #14"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -826,10 +826,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="33.6099999" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-20324.98133" PositionXUnit="µm" PositionY="11946.36766" PositionYUnit="µm" PositionZ="4496.274402" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="33.98399997" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-20324.98133" PositionXUnit="µm" PositionY="11946.36766" PositionYUnit="µm" PositionZ="4496.274402" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="34.52800012" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-20324.98133" PositionXUnit="µm" PositionY="11946.36766" PositionYUnit="µm" PositionZ="4496.274402" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="35.20799994" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-20324.98133" PositionXUnit="µm" PositionY="11946.36766" PositionYUnit="µm" PositionZ="4496.274402" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="33.6099999" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-20324.98133" PositionXUnit="µm" PositionY="11946.36766" PositionYUnit="µm" PositionZ="4496.274402" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="33.98399997" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-20324.98133" PositionXUnit="µm" PositionY="11946.36766" PositionYUnit="µm" PositionZ="4496.274402" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="34.52800012" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-20324.98133" PositionXUnit="µm" PositionY="11946.36766" PositionYUnit="µm" PositionZ="4496.274402" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="35.20799994" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-20324.98133" PositionXUnit="µm" PositionY="11946.36766" PositionYUnit="µm" PositionZ="4496.274402" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:14" Name="Scene #15"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -853,10 +853,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="36.10800004" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-20723.26883" PositionXUnit="µm" PositionY="11944.75516" PositionYUnit="µm" PositionZ="4495.982715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="36.48300004" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-20723.26883" PositionXUnit="µm" PositionY="11944.75516" PositionYUnit="µm" PositionZ="4495.982715" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="37.02600002" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-20723.26883" PositionXUnit="µm" PositionY="11944.75516" PositionYUnit="µm" PositionZ="4495.982715" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="37.70700002" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-20723.26883" PositionXUnit="µm" PositionY="11944.75516" PositionYUnit="µm" PositionZ="4495.982715" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="36.10800004" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-20723.26883" PositionXUnit="µm" PositionY="11944.75516" PositionYUnit="µm" PositionZ="4495.982715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="36.48300004" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-20723.26883" PositionXUnit="µm" PositionY="11944.75516" PositionYUnit="µm" PositionZ="4495.982715" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="37.02600002" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-20723.26883" PositionXUnit="µm" PositionY="11944.75516" PositionYUnit="µm" PositionZ="4495.982715" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="37.70700002" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-20723.26883" PositionXUnit="µm" PositionY="11944.75516" PositionYUnit="µm" PositionZ="4495.982715" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:15" Name="Scene #16"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -880,10 +880,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="38.61400008" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21127.03883" PositionXUnit="µm" PositionY="11943.14266" PositionYUnit="µm" PositionZ="4496.089489" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="38.98799992" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21127.03883" PositionXUnit="µm" PositionY="11943.14266" PositionYUnit="µm" PositionZ="4496.089489" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="39.53200006" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21127.03883" PositionXUnit="µm" PositionY="11943.14266" PositionYUnit="µm" PositionZ="4496.089489" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="40.21600008" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21127.03883" PositionXUnit="µm" PositionY="11943.14266" PositionYUnit="µm" PositionZ="4496.089489" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="38.61400008" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21127.03883" PositionXUnit="µm" PositionY="11943.14266" PositionYUnit="µm" PositionZ="4496.089489" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="38.98799992" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21127.03883" PositionXUnit="µm" PositionY="11943.14266" PositionYUnit="µm" PositionZ="4496.089489" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="39.53200006" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21127.03883" PositionXUnit="µm" PositionY="11943.14266" PositionYUnit="µm" PositionZ="4496.089489" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="40.21600008" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21127.03883" PositionXUnit="µm" PositionY="11943.14266" PositionYUnit="µm" PositionZ="4496.089489" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:16" Name="Scene #17"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -907,10 +907,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="41.12000012" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21530.48633" PositionXUnit="µm" PositionY="11941.20766" PositionYUnit="µm" PositionZ="4496.594707" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="41.50699997" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21530.48633" PositionXUnit="µm" PositionY="11941.20766" PositionYUnit="µm" PositionZ="4496.594707" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="42.05100012" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21530.48633" PositionXUnit="µm" PositionY="11941.20766" PositionYUnit="µm" PositionZ="4496.594707" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="42.73200011" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21530.48633" PositionXUnit="µm" PositionY="11941.20766" PositionYUnit="µm" PositionZ="4496.594707" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="41.12000012" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21530.48633" PositionXUnit="µm" PositionY="11941.20766" PositionYUnit="µm" PositionZ="4496.594707" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="41.50699997" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21530.48633" PositionXUnit="µm" PositionY="11941.20766" PositionYUnit="µm" PositionZ="4496.594707" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="42.05100012" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21530.48633" PositionXUnit="µm" PositionY="11941.20766" PositionYUnit="µm" PositionZ="4496.594707" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="42.73200011" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21530.48633" PositionXUnit="µm" PositionY="11941.20766" PositionYUnit="µm" PositionZ="4496.594707" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:17" Name="Scene #18"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -934,10 +934,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="43.6329999" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11939.27266" PositionYUnit="µm" PositionZ="4497.498394" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="44.00699997" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11939.27266" PositionYUnit="µm" PositionZ="4497.498394" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="44.55100012" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11939.27266" PositionYUnit="µm" PositionZ="4497.498394" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="45.23200011" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11939.27266" PositionYUnit="µm" PositionZ="4497.498394" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="43.6329999" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11939.27266" PositionYUnit="µm" PositionZ="4497.498394" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="44.00699997" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11939.27266" PositionYUnit="µm" PositionZ="4497.498394" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="44.55100012" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11939.27266" PositionYUnit="µm" PositionZ="4497.498394" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="45.23200011" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21933.93383" PositionXUnit="µm" PositionY="11939.27266" PositionYUnit="µm" PositionZ="4497.498394" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:18" Name="Scene #19"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -961,10 +961,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="46.2019999" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21535.96883" PositionXUnit="µm" PositionY="12243.06766" PositionYUnit="µm" PositionZ="4497.234424" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="46.57800007" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21535.96883" PositionXUnit="µm" PositionY="12243.06766" PositionYUnit="µm" PositionZ="4497.234424" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="47.12199998" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21535.96883" PositionXUnit="µm" PositionY="12243.06766" PositionYUnit="µm" PositionZ="4497.234424" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="47.80200005" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21535.96883" PositionXUnit="µm" PositionY="12243.06766" PositionYUnit="µm" PositionZ="4497.234424" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="46.2019999" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21535.96883" PositionXUnit="µm" PositionY="12243.06766" PositionYUnit="µm" PositionZ="4497.234424" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="46.57800007" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21535.96883" PositionXUnit="µm" PositionY="12243.06766" PositionYUnit="µm" PositionZ="4497.234424" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="47.12199998" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21535.96883" PositionXUnit="µm" PositionY="12243.06766" PositionYUnit="µm" PositionZ="4497.234424" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="47.80200005" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21535.96883" PositionXUnit="µm" PositionY="12243.06766" PositionYUnit="µm" PositionZ="4497.234424" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:19" Name="Scene #20"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -988,10 +988,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="48.7019999" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21132.52133" PositionXUnit="µm" PositionY="12245.00266" PositionYUnit="µm" PositionZ="4496.30228" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="49.07599998" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21132.52133" PositionXUnit="µm" PositionY="12245.00266" PositionYUnit="µm" PositionZ="4496.30228" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="49.62000012" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21132.52133" PositionXUnit="µm" PositionY="12245.00266" PositionYUnit="µm" PositionZ="4496.30228" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="50.30200005" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21132.52133" PositionXUnit="µm" PositionY="12245.00266" PositionYUnit="µm" PositionZ="4496.30228" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="48.7019999" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21132.52133" PositionXUnit="µm" PositionY="12245.00266" PositionYUnit="µm" PositionZ="4496.30228" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="49.07599998" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21132.52133" PositionXUnit="µm" PositionY="12245.00266" PositionYUnit="µm" PositionZ="4496.30228" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="49.62000012" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21132.52133" PositionXUnit="µm" PositionY="12245.00266" PositionYUnit="µm" PositionZ="4496.30228" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="50.30200005" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21132.52133" PositionXUnit="µm" PositionY="12245.00266" PositionYUnit="µm" PositionZ="4496.30228" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:20" Name="Scene #21"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -1015,10 +1015,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="51.20000005" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-20729.07383" PositionXUnit="µm" PositionY="12246.93766" PositionYUnit="µm" PositionZ="4495.768596" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="51.57400012" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-20729.07383" PositionXUnit="µm" PositionY="12246.93766" PositionYUnit="µm" PositionZ="4495.768596" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="52.11800003" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-20729.07383" PositionXUnit="µm" PositionY="12246.93766" PositionYUnit="µm" PositionZ="4495.768596" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="52.796" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-20729.07383" PositionXUnit="µm" PositionY="12246.93766" PositionYUnit="µm" PositionZ="4495.768596" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="51.20000005" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-20729.07383" PositionXUnit="µm" PositionY="12246.93766" PositionYUnit="µm" PositionZ="4495.768596" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="51.57400012" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-20729.07383" PositionXUnit="µm" PositionY="12246.93766" PositionYUnit="µm" PositionZ="4495.768596" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="52.11800003" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-20729.07383" PositionXUnit="µm" PositionY="12246.93766" PositionYUnit="µm" PositionZ="4495.768596" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="52.796" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-20729.07383" PositionXUnit="µm" PositionY="12246.93766" PositionYUnit="µm" PositionZ="4495.768596" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:21" Name="Scene #22"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -1042,10 +1042,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="53.6960001" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-20326.91633" PositionXUnit="µm" PositionY="12248.55016" PositionYUnit="µm" PositionZ="4495.633365" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="54.0769999" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-20326.91633" PositionXUnit="µm" PositionY="12248.55016" PositionYUnit="µm" PositionZ="4495.633365" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="54.62100005" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-20326.91633" PositionXUnit="µm" PositionY="12248.55016" PositionYUnit="µm" PositionZ="4495.633365" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="55.29900002" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-20326.91633" PositionXUnit="µm" PositionY="12248.55016" PositionYUnit="µm" PositionZ="4495.633365" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="53.6960001" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-20326.91633" PositionXUnit="µm" PositionY="12248.55016" PositionYUnit="µm" PositionZ="4495.633365" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="54.0769999" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-20326.91633" PositionXUnit="µm" PositionY="12248.55016" PositionYUnit="µm" PositionZ="4495.633365" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="54.62100005" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-20326.91633" PositionXUnit="µm" PositionY="12248.55016" PositionYUnit="µm" PositionZ="4495.633365" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="55.29900002" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-20326.91633" PositionXUnit="µm" PositionY="12248.55016" PositionYUnit="µm" PositionZ="4495.633365" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:22" Name="Scene #23"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -1069,10 +1069,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="56.27099991" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-20327.88383" PositionXUnit="µm" PositionY="12550.41016" PositionYUnit="µm" PositionZ="4495.292568" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="56.65799999" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-20327.88383" PositionXUnit="µm" PositionY="12550.41016" PositionYUnit="µm" PositionZ="4495.292568" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="57.2019999" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-20327.88383" PositionXUnit="µm" PositionY="12550.41016" PositionYUnit="µm" PositionZ="4495.292568" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="57.88700008" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-20327.88383" PositionXUnit="µm" PositionY="12550.41016" PositionYUnit="µm" PositionZ="4495.292568" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="56.27099991" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-20327.88383" PositionXUnit="µm" PositionY="12550.41016" PositionYUnit="µm" PositionZ="4495.292568" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="56.65799999" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-20327.88383" PositionXUnit="µm" PositionY="12550.41016" PositionYUnit="µm" PositionZ="4495.292568" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="57.2019999" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-20327.88383" PositionXUnit="µm" PositionY="12550.41016" PositionYUnit="µm" PositionZ="4495.292568" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="57.88700008" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-20327.88383" PositionXUnit="µm" PositionY="12550.41016" PositionYUnit="µm" PositionZ="4495.292568" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:23" Name="Scene #24"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -1096,10 +1096,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="58.79299998" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-20726.17133" PositionXUnit="µm" PositionY="12548.79766" PositionYUnit="µm" PositionZ="4495.854709" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="59.16899991" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-20726.17133" PositionXUnit="µm" PositionY="12548.79766" PositionYUnit="µm" PositionZ="4495.854709" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="0" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-20726.17133" PositionXUnit="µm" PositionY="12548.79766" PositionYUnit="µm" PositionZ="4495.854709" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="59.71300006" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-20726.17133" PositionXUnit="µm" PositionY="12548.79766" PositionYUnit="µm" PositionZ="4495.854709" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="58.79299998" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-20726.17133" PositionXUnit="µm" PositionY="12548.79766" PositionYUnit="µm" PositionZ="4495.854709" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="59.16899991" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-20726.17133" PositionXUnit="µm" PositionY="12548.79766" PositionYUnit="µm" PositionZ="4495.854709" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="0" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-20726.17133" PositionXUnit="µm" PositionY="12548.79766" PositionYUnit="µm" PositionZ="4495.854709" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="59.71300006" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-20726.17133" PositionXUnit="µm" PositionY="12548.79766" PositionYUnit="µm" PositionZ="4495.854709" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:24" Name="Scene #25"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -1123,10 +1123,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="60.39700007" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21129.94133" PositionXUnit="µm" PositionY="12546.86266" PositionYUnit="µm" PositionZ="4496.815311" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="61.30200005" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21129.94133" PositionXUnit="µm" PositionY="12546.86266" PositionYUnit="µm" PositionZ="4496.815311" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="61.68000007" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21129.94133" PositionXUnit="µm" PositionY="12546.86266" PositionYUnit="µm" PositionZ="4496.815311" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="62.22399998" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21129.94133" PositionXUnit="µm" PositionY="12546.86266" PositionYUnit="µm" PositionZ="4496.815311" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="60.39700007" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21129.94133" PositionXUnit="µm" PositionY="12546.86266" PositionYUnit="µm" PositionZ="4496.815311" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="61.30200005" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21129.94133" PositionXUnit="µm" PositionY="12546.86266" PositionYUnit="µm" PositionZ="4496.815311" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="61.68000007" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21129.94133" PositionXUnit="µm" PositionY="12546.86266" PositionYUnit="µm" PositionZ="4496.815311" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="62.22399998" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21129.94133" PositionXUnit="µm" PositionY="12546.86266" PositionYUnit="µm" PositionZ="4496.815311" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:25" Name="Scene #26"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -1150,10 +1150,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="62.9059999" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-21131.23133" PositionXUnit="µm" PositionY="12848.72266" PositionYUnit="µm" PositionZ="4497.628574" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="63.87700009" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-21131.23133" PositionXUnit="µm" PositionY="12848.72266" PositionYUnit="µm" PositionZ="4497.628574" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="64.25099993" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-21131.23133" PositionXUnit="µm" PositionY="12848.72266" PositionYUnit="µm" PositionZ="4497.628574" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="64.80599999" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-21131.23133" PositionXUnit="µm" PositionY="12848.72266" PositionYUnit="µm" PositionZ="4497.628574" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="62.9059999" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-21131.23133" PositionXUnit="µm" PositionY="12848.72266" PositionYUnit="µm" PositionZ="4497.628574" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="63.87700009" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-21131.23133" PositionXUnit="µm" PositionY="12848.72266" PositionYUnit="µm" PositionZ="4497.628574" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="64.25099993" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-21131.23133" PositionXUnit="µm" PositionY="12848.72266" PositionYUnit="µm" PositionZ="4497.628574" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="64.80599999" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-21131.23133" PositionXUnit="µm" PositionY="12848.72266" PositionYUnit="µm" PositionZ="4497.628574" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:26" Name="Scene #27"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -1177,10 +1177,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="65.4849999" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-20731.97633" PositionXUnit="µm" PositionY="12850.65766" PositionYUnit="µm" PositionZ="4496.241054" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="66.3900001" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-20731.97633" PositionXUnit="µm" PositionY="12850.65766" PositionYUnit="µm" PositionZ="4496.241054" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="66.7650001" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-20731.97633" PositionXUnit="µm" PositionY="12850.65766" PositionYUnit="µm" PositionZ="4496.241054" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="67.30900002" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-20731.97633" PositionXUnit="µm" PositionY="12850.65766" PositionYUnit="µm" PositionZ="4496.241054" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="65.4849999" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-20731.97633" PositionXUnit="µm" PositionY="12850.65766" PositionYUnit="µm" PositionZ="4496.241054" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="66.3900001" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-20731.97633" PositionXUnit="µm" PositionY="12850.65766" PositionYUnit="µm" PositionZ="4496.241054" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="66.7650001" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-20731.97633" PositionXUnit="µm" PositionY="12850.65766" PositionYUnit="µm" PositionZ="4496.241054" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="67.30900002" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-20731.97633" PositionXUnit="µm" PositionY="12850.65766" PositionYUnit="µm" PositionZ="4496.241054" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:27" Name="Scene #28"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -1204,10 +1204,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="67.98799992" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-20329.17383" PositionXUnit="µm" PositionY="12852.27016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="68.89300013" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-20329.17383" PositionXUnit="µm" PositionY="12852.27016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="69.26699996" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-20329.17383" PositionXUnit="µm" PositionY="12852.27016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="69.81100011" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-20329.17383" PositionXUnit="µm" PositionY="12852.27016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="67.98799992" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-20329.17383" PositionXUnit="µm" PositionY="12852.27016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="68.89300013" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-20329.17383" PositionXUnit="µm" PositionY="12852.27016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="69.26699996" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-20329.17383" PositionXUnit="µm" PositionY="12852.27016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="69.81100011" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-20329.17383" PositionXUnit="µm" PositionY="12852.27016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:28" Name="Scene #29"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -1231,10 +1231,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="70.49300003" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-20330.46383" PositionXUnit="µm" PositionY="13154.13016" PositionYUnit="µm" PositionZ="4495.511646" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="71.46099997" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-20330.46383" PositionXUnit="µm" PositionY="13154.13016" PositionYUnit="µm" PositionZ="4495.511646" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="71.83500004" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-20330.46383" PositionXUnit="µm" PositionY="13154.13016" PositionYUnit="µm" PositionZ="4495.511646" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="72.38100004" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-20330.46383" PositionXUnit="µm" PositionY="13154.13016" PositionYUnit="µm" PositionZ="4495.511646" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="70.49300003" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-20330.46383" PositionXUnit="µm" PositionY="13154.13016" PositionYUnit="µm" PositionZ="4495.511646" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="71.46099997" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-20330.46383" PositionXUnit="µm" PositionY="13154.13016" PositionYUnit="µm" PositionZ="4495.511646" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="71.83500004" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-20330.46383" PositionXUnit="µm" PositionY="13154.13016" PositionYUnit="µm" PositionZ="4495.511646" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="72.38100004" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-20330.46383" PositionXUnit="µm" PositionY="13154.13016" PositionYUnit="µm" PositionZ="4495.511646" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:29" Name="Scene #30"
       AcquisitionDate = 2012-12-07T13:52:41.839
       ExperimenterRef ID="Experimenter:0"
@@ -1258,10 +1258,10 @@ labels.phase: null
           DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
           LightPath
         MetadataOnly
-        Plane DeltaT="73.05999994" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-20729.39633" PositionXUnit="µm" PositionY="13152.84016" PositionYUnit="µm" PositionZ="4496.927624" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="73.96600008" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-20729.39633" PositionXUnit="µm" PositionY="13152.84016" PositionYUnit="µm" PositionZ="4496.927624" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
-        Plane DeltaT="74.33999991" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-20729.39633" PositionXUnit="µm" PositionY="13152.84016" PositionYUnit="µm" PositionZ="4496.927624" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
-        Plane DeltaT="74.88400006" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-20729.39633" PositionXUnit="µm" PositionY="13152.84016" PositionYUnit="µm" PositionZ="4496.927624" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="73.05999994" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="ms" PositionX="-20729.39633" PositionXUnit="µm" PositionY="13152.84016" PositionYUnit="µm" PositionZ="4496.927624" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="73.96600008" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="-20729.39633" PositionXUnit="µm" PositionY="13152.84016" PositionYUnit="µm" PositionZ="4496.927624" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="74.33999991" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="ms" PositionX="-20729.39633" PositionXUnit="µm" PositionY="13152.84016" PositionYUnit="µm" PositionZ="4496.927624" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="74.88400006" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="ms" PositionX="-20729.39633" PositionXUnit="µm" PositionY="13152.84016" PositionYUnit="µm" PositionZ="4496.927624" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
     Image ID="Image:30" Name="label image"
       ExperimenterRef ID="Experimenter:0"
       InstrumentRef ID="Instrument:0"

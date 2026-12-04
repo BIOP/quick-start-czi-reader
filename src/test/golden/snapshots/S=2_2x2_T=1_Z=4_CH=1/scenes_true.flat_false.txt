@@ -71,7 +71,7 @@ labels.phase: null
           FilterSetRef ID="FilterSet:1"
           LightPath
         MetadataOnly
-        Plane DeltaT="0.5709998608" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="0.7659998735" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
-        Plane DeltaT="0.9609998862" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
-        Plane DeltaT="1.155999899" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane DeltaT="0.5709998608" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="110.687" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="0.7659998735" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="111.457" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane DeltaT="0.9609998862" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.227" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane DeltaT="1.155999899" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="13488.48" PositionXUnit="µm" PositionY="17488.48" PositionYUnit="µm" PositionZ="112.997" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"

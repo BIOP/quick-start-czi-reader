@@ -56,8 +56,8 @@ labels.phase: null
           FilterSetRef ID="FilterSet:1"
           LightPath
         MetadataOnly
-        Plane DeltaT="0.246999979" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="49500" PositionXUnit="µm" PositionY="35500" PositionYUnit="µm" PositionZ="-2" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
-        Plane DeltaT="0.4327499866" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="49500" PositionXUnit="µm" PositionY="35500" PositionYUnit="µm" PositionZ="-1" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
-        Plane DeltaT="0.6184999943" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="49500" PositionXUnit="µm" PositionY="35500" PositionYUnit="µm" PositionZ="0" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
-        Plane DeltaT="0.8042500019" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="49500" PositionXUnit="µm" PositionY="35500" PositionYUnit="µm" PositionZ="1" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
-        Plane DeltaT="0.9900000095" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="49500" PositionXUnit="µm" PositionY="35500" PositionYUnit="µm" PositionZ="2" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane DeltaT="0.246999979" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="49500" PositionXUnit="µm" PositionY="35500" PositionYUnit="µm" PositionZ="-2" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="0.4327499866" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="49500" PositionXUnit="µm" PositionY="35500" PositionYUnit="µm" PositionZ="-1" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane DeltaT="0.6184999943" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="49500" PositionXUnit="µm" PositionY="35500" PositionYUnit="µm" PositionZ="0" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane DeltaT="0.8042500019" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="49500" PositionXUnit="µm" PositionY="35500" PositionYUnit="µm" PositionZ="1" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane DeltaT="0.9900000095" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="ms" PositionX="49500" PositionXUnit="µm" PositionY="35500" PositionYUnit="µm" PositionZ="2" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
