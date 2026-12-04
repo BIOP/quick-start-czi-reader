@@ -1,0 +1,53 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: Rat_100um_MOR1_x500_TSA.czi
+config: autostitch=true stitchscenes=true flattenResolutions=false
+seriesCount: 1
+usedFiles: [Rat_100um_MOR1_x500_TSA.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/1 (core index 0)
+  size: X=1920 Y=1216 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=14 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1920x1216 fillColor=0
+  czi.dimensions: {PY=1}
+  plane 0 (z=0 c=0 t=0) [0,0 1920x1216]=a81547a8b3e77267 [640,405 301x203]=b9b6c9d6e6ec9a0b lut8=null lut16=6193b9884b572894
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 3352 entries, hash ff2c6e620bfead8f
+
+== OME-XML
+  OME
+    Experimenter ID="Experimenter:0" UserName="zeiss"
+    Instrument ID="Instrument:0"
+      Microscope Type="Upright"
+      Detector ID="Detector:Axiocam702" Model="Axiocam702m"
+      Objective ID="Objective:1" Immersion="Air" LensNA="0.25" Model="PlanNeoFluar Z 1.0x" NominalMagnification="1" WorkingDistance="-1" WorkingDistanceUnit="µm"
+      FilterSet ID="FilterSet:1"
+        ExcitationFilterRef ID="Filter:1"
+        DichroicRef ID="Dichroic:1"
+        EmissionFilterRef ID="Filter:2"
+      Filter ID="Filter:1"
+        TransmittanceRange CutIn="450" CutInUnit="nm" CutOut="490" CutOutUnit="nm"
+      Filter ID="Filter:2"
+        TransmittanceRange CutIn="500" CutInUnit="nm" CutOut="550" CutOutUnit="nm"
+      Dichroic ID="Dichroic:1"
+    Image ID="Image:0" Name="Scene #1"
+      AcquisitionDate = 2020-01-14T20:58:32.576
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:1" Medium="Air" RefractiveIndex="1.000293"
+      StageLabel Name="Scene position #0" X="24113.494" XUnit="µm" Y="-24203.4" YUnit="µm" Z="-260016" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" PhysicalSizeX="1.161221245" PhysicalSizeXUnit="µm" PhysicalSizeY="1.161221245" PhysicalSizeYUnit="µm" SignificantBits="14" SizeC="1" SizeT="1" SizeX="1920" SizeY="1216" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Color="16724991" EmissionWavelength="517" EmissionWavelengthUnit="nm" ExcitationWavelength="493" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 488" ID="Channel:0:0" IlluminationType="Epifluorescence" Name="AF488" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:Axiocam702"
+          FilterSetRef ID="FilterSet:1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0.1700000763" DeltaTUnit="s" ExposureTime="60.165" ExposureTimeUnit="s" PositionX="24113.494" PositionXUnit="µm" PositionY="-24203.4" PositionYUnit="µm" PositionZ="-260016" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"

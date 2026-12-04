@@ -1,0 +1,149 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: Intestine_3color_RAC.czi
+config: autostitch=true stitchscenes=true flattenResolutions=false
+seriesCount: 2
+usedFiles: [Intestine_3color_RAC.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/4 (core index 0)
+  size: X=7626 Y=7612 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, PY=1}
+  plane 0 (z=0 c=0 t=0) [0,0 512x512]=748402ee384711a4 [3557,3550 512x512]=0e7e6f3ce49c4b24 [7114,7100 512x512]=834753d6248c7225 [2542,2537 301x203]=d451a3fea1432cc1 lut8=null lut16=bb7014ef8189f5b9
+  plane 2 (z=0 c=2 t=0) [0,0 512x512]=5daeabdc0d2c631a [3557,3550 512x512]=01e8e467a78bbe60 [7114,7100 512x512]=fcffff8c5ed03038 [2542,2537 301x203]=a0e975fc5fc2c593 lut8=null lut16=8e5e7517712cc37d
+  plane 3 (z=0 c=3 t=0) [0,0 512x512]=59a26309b700c0c1 [3557,3550 512x512]=7a692ab5a98a32a9 [7114,7100 512x512]=9c1b4def3645c11d [2542,2537 301x203]=7800537daa8f7b86 lut8=null lut16=null
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 0 resolution 1/4 (core index 1)
+  size: X=3813 Y=3806 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=4 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, PY=2}
+  plane 0 (z=0 c=0 t=0) [0,0 512x512]=286d0d22a06ec21f [1650,1647 512x512]=2fda6ebd65c97b36 [3301,3294 512x512]=f65b9ebf0d144ca0 [1271,1268 301x203]=ef85e43d779bc50d lut8=null lut16=bb7014ef8189f5b9
+  plane 2 (z=0 c=2 t=0) [0,0 512x512]=4d88bf9f22e5cbcb [1650,1647 512x512]=19882bfa9b353b4a [3301,3294 512x512]=da3437cd41e026fe [1271,1268 301x203]=b282537bf31d7fe4 lut8=null lut16=8e5e7517712cc37d
+  plane 3 (z=0 c=3 t=0) [0,0 512x512]=52637d7dc5b562d4 [1650,1647 512x512]=4b62ee89e6cd6cd8 [3301,3294 512x512]=5937d47d2edd1bcc [1271,1268 301x203]=a4e6f55108e4d13f lut8=null lut16=null
+  copy from series 0: same pixels
+  copy from here: DIFFERENT pixels 6cb16600154a2687
+
+== series 0 resolution 2/4 (core index 2)
+  size: X=1906 Y=1903 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=4 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, PY=4}
+  plane 0 (z=0 c=0 t=0) [0,0 1906x1903]=200a8006f33e1514 [635,634 301x203]=64639be759550132 lut8=null lut16=bb7014ef8189f5b9
+  plane 2 (z=0 c=2 t=0) [0,0 1906x1903]=3fb29790b8b27871 [635,634 301x203]=b01b2c6d991fe7dc lut8=null lut16=8e5e7517712cc37d
+  plane 3 (z=0 c=3 t=0) [0,0 1906x1903]=0484c3c80d38f150 [635,634 301x203]=bc5791702b83750a lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: ERROR java.lang.IllegalArgumentException: Invalid resolution: 2
+
+== series 0 resolution 3/4 (core index 3)
+  size: X=953 Y=951 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=4 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, PY=8}
+  plane 0 (z=0 c=0 t=0) [0,0 953x951]=2d013b8b69860d6f [317,317 301x203]=d99e6408614a441b lut8=null lut16=bb7014ef8189f5b9
+  plane 2 (z=0 c=2 t=0) [0,0 953x951]=65bbb7d453f86ada [317,317 301x203]=01b97d33e15a64db lut8=null lut16=8e5e7517712cc37d
+  plane 3 (z=0 c=3 t=0) [0,0 953x951]=55355a0804249d9a [317,317 301x203]=05f36ce937247483 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: ERROR java.lang.IllegalArgumentException: Invalid resolution: 3
+
+== series 1 resolution 0/1 (core index 4)
+  size: X=584 Y=683 Z=1 C=3 T=1 effectiveSizeC=1 rgbChannelCount=3 imageCount=1
+  pixelType=uint16 bitsPerPixel=12 rgb=true interleaved=true littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=true
+  optimalTile=1388x1040 fillColor=-1
+  czi.dimensions: ERROR java.lang.IndexOutOfBoundsException: Index 4 out of bounds for length 4
+  plane 0 (z=0 c=0 t=0) [0,0 584x683]=36e3755a0e858ad9 [194,227 301x203]=006e5a49c92d0da0 lut8=null lut16=bb7014ef8189f5b9
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 5804 entries, hash 61ddc8b34c59163e
+
+== OME-XML
+  OME
+    Experimenter ID="Experimenter:0" UserName="zh-tsadm"
+    Instrument ID="Instrument:0"
+      Microscope Model="Axio Scan.Z1" Type="Upright"
+      Detector ID="Detector:AxioCamMR3" Model="AxioCamMR3"
+      Objective Correction="Other" ID="Objective:0:0" Immersion="Air" LensNA="0.12" Model="" NominalMagnification="2.5" SerialNumber="Objective.420120-9900-000" WorkingDistance="6300" WorkingDistanceUnit="µm"
+      Objective Correction="Other" ID="Objective:0:1" Immersion="Air" LensNA="0.3" Model="" NominalMagnification="10" SerialNumber="Objective.420640-9800-000" WorkingDistance="2000" WorkingDistanceUnit="µm"
+      Objective Correction="Other" ID="Objective:0:2" Immersion="Air" LensNA="0.8" Model="" NominalMagnification="20" SerialNumber="Objective.420650-9901-000" WorkingDistance="610" WorkingDistanceUnit="µm"
+      Objective Correction="Other" ID="Objective:0:3" Immersion="Air" LensNA="0.95" Model="" NominalMagnification="40" SerialNumber="Objective.420660-9970-000" WorkingDistance="160" WorkingDistanceUnit="µm"
+      Objective Correction="Other" ID="Objective:0:4" Immersion="Other" LensNA="0" Model="" NominalMagnification="0" SerialNumber="Objective.none" WorkingDistance="0" WorkingDistanceUnit="µm"
+      Objective Correction="Other" ID="Objective:0:5" Immersion="Other" LensNA="0" Model="" NominalMagnification="0" SerialNumber="Objective.none" WorkingDistance="0" WorkingDistanceUnit="µm"
+      Objective Correction="Other" ID="Objective:0:6" Immersion="Other" LensNA="0" Model="" NominalMagnification="0" SerialNumber="Objective.none" WorkingDistance="0" WorkingDistanceUnit="µm"
+      FilterSet ID="FilterSet:1"
+        ExcitationFilterRef ID="Filter:1"
+        DichroicRef ID="Dichroic:1"
+        EmissionFilterRef ID="Filter:2"
+      FilterSet ID="FilterSet:2"
+        ExcitationFilterRef ID="Filter:3"
+        DichroicRef ID="Dichroic:2"
+        EmissionFilterRef ID="Filter:4"
+      FilterSet ID="FilterSet:3"
+        ExcitationFilterRef ID="Filter:5"
+        DichroicRef ID="Dichroic:3"
+        EmissionFilterRef ID="Filter:6"
+      Filter ID="Filter:1"
+        TransmittanceRange CutIn="335" CutInUnit="nm" CutOut="383" CutOutUnit="nm"
+      Filter ID="Filter:2"
+        TransmittanceRange CutIn="420" CutInUnit="nm" CutOut="470" CutOutUnit="nm"
+      Filter ID="Filter:3"
+        TransmittanceRange CutIn="450" CutInUnit="nm" CutOut="490" CutOutUnit="nm"
+      Filter ID="Filter:4"
+        TransmittanceRange CutIn="500" CutInUnit="nm" CutOut="550" CutOutUnit="nm"
+      Filter ID="Filter:5"
+        TransmittanceRange CutIn="538" CutInUnit="nm" CutOut="562" CutOutUnit="nm"
+      Filter ID="Filter:6"
+        TransmittanceRange CutIn="570" CutInUnit="nm" CutOut="640" CutOutUnit="nm"
+      Dichroic ID="Dichroic:1"
+      Dichroic ID="Dichroic:2"
+      Dichroic ID="Dichroic:3"
+    Image ID="Image:0" Name="ScanRegion0"
+      AcquisitionDate = 2012-12-07T13:52:41.839
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="Scene position #0" X="-22336.73633" XUnit="µm" Y="11034.66016" YUnit="µm" Z="4495.251987" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="7626" SizeY="7612" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:0:0" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          FilterSetRef ID="FilterSet:1"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:0:1" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          FilterSetRef ID="FilterSet:2"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-8519425" EmissionWavelength="568" EmissionWavelengthUnit="nm" ExcitationWavelength="553" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 555" ID="Channel:0:2" IlluminationType="Epifluorescence" Name="Alexa Fluor 555" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          FilterSetRef ID="FilterSet:3"
+          LightPath
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:0:3" IlluminationType="Transmitted" Name="TL Brightfield" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="50" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0.7680001259" DeltaTUnit="s" ExposureTime="4" ExposureTimeUnit="s" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="1.14199996" DeltaTUnit="s" ExposureTime="10" ExposureTimeUnit="s" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="1.684999943" DeltaTUnit="s" ExposureTime="15" ExposureTimeUnit="s" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="2.371999979" DeltaTUnit="s" ExposureTime="0.4" ExposureTimeUnit="s" PositionX="-22336.73633" PositionXUnit="µm" PositionY="11034.66016" PositionYUnit="µm" PositionZ="4495.251987" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:1" Name="label image"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="true" SignificantBits="12" SizeC="3" SizeT="1" SizeX="584" SizeY="683" SizeZ="1" Type="uint16"
+        Channel ID="Channel:1:0" SamplesPerPixel="3"
+          LightPath
+        MetadataOnly
+        Plane TheC="0" TheT="0" TheZ="0"

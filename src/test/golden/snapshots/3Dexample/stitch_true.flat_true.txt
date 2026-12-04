@@ -1,0 +1,55 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: 3Dexample.czi
+config: autostitch=true stitchscenes=false flattenResolutions=true
+seriesCount: 1
+usedFiles: [3Dexample.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/1 (core index 0)
+  size: X=1432 Y=972 Z=4 C=2 T=1 effectiveSizeC=2 rgbChannelCount=1 imageCount=8
+  pixelType=uint8 bitsPerPixel=8 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=512x512 fillColor=0
+  czi.dimensions: {B=0, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1432x972]=ffce778b34d1a560 [477,324 301x203]=93426157763cb800 lut8=08e10da5024a10b5 lut16=null
+  plane 4 (z=2 c=0 t=0) [0,0 1432x972]=7d80f3721e1caf36 [477,324 301x203]=8b3a7104bd319c4d lut8=08e10da5024a10b5 lut16=null
+  plane 7 (z=3 c=1 t=0) [0,0 1432x972]=466af7d0c109637e [477,324 301x203]=92252be04ef0363e lut8=9b99ca3f778f9a7c lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 364 entries, hash f7bfb25325d18503
+
+== OME-XML
+  OME
+    Experimenter ID="Experimenter:0" UserName="zeiss"
+    Instrument ID="Instrument:0"
+      Microscope
+      Detector AmplificationGain="1" Gain="1" ID="Detector:0:0" Model="" Type="PMT" Zoom="1"
+      Detector AmplificationGain="1" Gain="580.7539114" ID="Detector:1:0" Model="" Type="PMT" Zoom="1"
+      Objective ID="Objective:0" Immersion="Air" LensNA="0.45" Model="Plan-Apochromat 10x/0.45 M27" NominalMagnification="10"
+    Image ID="Image:0" Name="3Dexample #1"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Air" RefractiveIndex="1"
+      StageLabel Name="Scene position #0" X="-16845.94456" XUnit="µm" Y="-31051.82228" YUnit="µm" Z="9780.92" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" PhysicalSizeX="1.660531642" PhysicalSizeXUnit="µm" PhysicalSizeY="1.660531642" PhysicalSizeYUnit="µm" PhysicalSizeZ="1" PhysicalSizeZUnit="µm" SignificantBits="8" SizeC="2" SizeT="1" SizeX="1432" SizeY="972" SizeZ="4" Type="uint8"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-16776961" EmissionWavelength="622.5" EmissionWavelengthUnit="nm" ExcitationWavelength="561" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 546" ID="Channel:0:0" IlluminationType="Epifluorescence" Name="Ch2-T1" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="16711935" EmissionWavelength="524.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 488" ID="Channel:0:1" IlluminationType="Epifluorescence" Name="Ch1-T2" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:1:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9780.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9780.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9781.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9781.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="1"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9782.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9782.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="2"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9783.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9783.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="3"

@@ -1,0 +1,64 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: dO 30 min nr 13.czi
+config: autostitch=false stitchscenes=false flattenResolutions=false
+seriesCount: 1
+usedFiles: [dO 30 min nr 13.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/1 (core index 0)
+  size: X=506 Y=506 Z=1 C=5 T=1 effectiveSizeC=5 rgbChannelCount=1 imageCount=5
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=506x506 fillColor=0
+  czi.dimensions: {B=0, H=0, PY=1}
+  plane 0 (z=0 c=0 t=0) [0,0 506x506]=f06f3c685139706f [168,168 301x203]=08b2d5f1515898c6 lut8=null lut16=473ff619b55761a5
+  plane 2 (z=0 c=2 t=0) [0,0 506x506]=19c9a8d39208b650 [168,168 301x203]=396257754c64c6d1 lut8=null lut16=bb7014ef8189f5b9
+  plane 4 (z=0 c=4 t=0) [0,0 506x506]=950a463ee310ccd4 [168,168 301x203]=0bfd647485ee3276 lut8=null lut16=449d8fadfd2ec4a8
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 7013 entries, hash 97c1e1598523553b
+
+== OME-XML
+  OME
+    Experimenter ID="Experimenter:0" UserName="LSM User"
+    Instrument ID="Instrument:0"
+      Microscope Type="Inverted"
+      Detector ID="Detector:LSM800GaAsP-Pmt3" Model="" Offset="0" Type="Other" Zoom="3"
+      Detector ID="Detector:LSM800GaAsP-Pmt1" Model="" Offset="0" Type="Other" Zoom="3"
+      Detector ID="Detector:LSM800GaAsP-Pmt2" Model="" Offset="0" Type="Other" Zoom="3"
+      Detector ID="Detector:ESIDDetector" Model="" Offset="0" Type="Photodiode" Zoom="3"
+      Objective ID="Objective:1" Immersion="Oil" LensNA="1.4" Model="Plan-Apochromat 63x/1.40 Oil DIC M27" NominalMagnification="63" WorkingDistance="193" WorkingDistanceUnit="µm"
+    Image ID="Image:0" Name="Scene #1"
+      AcquisitionDate = 2021-04-29T12:42:48.293
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:1" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-5751.047" XUnit="µm" Y="-1261.802" YUnit="µm" Z="137.47" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" PhysicalSizeX="0.0668067842" PhysicalSizeXUnit="µm" PhysicalSizeY="0.0668067842" PhysicalSizeYUnit="µm" SignificantBits="16" SizeC="5" SizeT="1" SizeX="506" SizeY="506" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-8650497" EmissionWavelength="572" EmissionWavelengthUnit="nm" ExcitationWavelength="557" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 546" ID="Channel:0:0" IlluminationType="Epifluorescence" Name="AF546-T1" PinholeSize="46.77797993" PinholeSizeUnit="µm" SamplesPerPixel="1"
+          DetectorSettings ID="Detector:LSM800GaAsP-Pmt3"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="16724991" EmissionWavelength="517" EmissionWavelengthUnit="nm" ExcitationWavelength="493" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 488" ID="Channel:0:1" IlluminationType="Epifluorescence" Name="AF488-T2" PinholeSize="46.77797993" PinholeSizeUnit="µm" SamplesPerPixel="1"
+          DetectorSettings ID="Detector:LSM800GaAsP-Pmt1"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:0:2" IlluminationType="Epifluorescence" Name="DAPI-T3" PinholeSize="46.77797993" PinholeSizeUnit="µm" SamplesPerPixel="1"
+          DetectorSettings ID="Detector:LSM800GaAsP-Pmt1"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-16771841" EmissionWavelength="668" EmissionWavelengthUnit="nm" ExcitationWavelength="653" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 647" ID="Channel:0:3" IlluminationType="Epifluorescence" Name="AF647-T3" PinholeSize="46.77797993" PinholeSizeUnit="µm" SamplesPerPixel="1"
+          DetectorSettings ID="Detector:LSM800GaAsP-Pmt2"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-741092353" Fluor="Dye5" ID="Channel:0:4" IlluminationType="Transmitted" Name="ESID-T3" PinholeSize="46.77797993" PinholeSizeUnit="µm" SamplesPerPixel="1"
+          DetectorSettings ID="Detector:ESIDDetector"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="1.769000053" DeltaTUnit="s" PositionX="-5751.047" PositionXUnit="µm" PositionY="-1261.802" PositionYUnit="µm" PositionZ="137.47" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="4.917000055" DeltaTUnit="s" PositionX="-5751.047" PositionXUnit="µm" PositionY="-1261.802" PositionYUnit="µm" PositionZ="137.47" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="8.029000044" DeltaTUnit="s" PositionX="-5751.047" PositionXUnit="µm" PositionY="-1261.802" PositionYUnit="µm" PositionZ="137.47" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="8.029000044" DeltaTUnit="s" PositionX="-5751.047" PositionXUnit="µm" PositionY="-1261.802" PositionYUnit="µm" PositionZ="137.47" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+        Plane DeltaT="8.029000044" DeltaTUnit="s" PositionX="-5751.047" PositionXUnit="µm" PositionY="-1261.802" PositionYUnit="µm" PositionZ="137.47" PositionZUnit="µm" TheC="4" TheT="0" TheZ="0"

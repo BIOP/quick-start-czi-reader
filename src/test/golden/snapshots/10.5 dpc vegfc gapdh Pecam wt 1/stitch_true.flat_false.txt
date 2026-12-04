@@ -1,0 +1,55 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: 10.5 dpc vegfc gapdh Pecam wt 1.czi
+config: autostitch=true stitchscenes=false flattenResolutions=false
+seriesCount: 1
+usedFiles: [10.5 dpc vegfc gapdh Pecam wt 1.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/1 (core index 0)
+  size: X=512 Y=512 Z=1 C=3 T=1 effectiveSizeC=3 rgbChannelCount=1 imageCount=3
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=512x512 fillColor=0
+  czi.dimensions: {H=0, PY=1}
+  plane 0 (z=0 c=0 t=0) [0,0 512x512]=67b0e892c0db542f [170,170 301x203]=a3d1db0f040306f9 lut8=null lut16=6193b9884b572894
+  plane 1 (z=0 c=1 t=0) [0,0 512x512]=2537a22c7b1f7d91 [170,170 301x203]=7ca150ba7ad52e51 lut8=null lut16=50ef3153be41473c
+  plane 2 (z=0 c=2 t=0) [0,0 512x512]=b02522cbdb0ae4a7 [170,170 301x203]=894e4512e4c23434 lut8=null lut16=8e5e7517712cc37d
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 10523 entries, hash d903eec3d3682a00
+
+== OME-XML
+  OME
+    Experimenter FirstName="SMM" ID="Experimenter:0" Institution="The University of Sydney" UserName="zeiss"
+    Instrument ID="Instrument:0"
+      Microscope Type="Inverted"
+      Detector ID="Detector:GaAsP-Pmt1" Model="" Offset="0" Type="Other" Zoom="1"
+      Detector ID="Detector:GaAsP-Pmt2" Model="" Offset="0" Type="Other" Zoom="1"
+      Detector ID="Detector:Airyscan" Model="" Offset="0" Type="Other" Zoom="1"
+      Objective ID="Objective:1" Immersion="Air" LensNA="0.8" Model="Plan-Apochromat 20x/0.8 M27" NominalMagnification="20" WorkingDistance="610" WorkingDistanceUnit="µm"
+    Image ID="Image:0" Name="Scene #1"
+      AcquisitionDate = 2022-04-01T00:42:59.694
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:1" Medium="Air" RefractiveIndex="1.000293"
+      StageLabel Name="Scene position #0" X="29742.799" XUnit="µm" Y="17814.582" YUnit="µm" Z="636.993" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" PhysicalSizeX="0.6239257813" PhysicalSizeXUnit="µm" PhysicalSizeY="0.6239257813" PhysicalSizeYUnit="µm" SignificantBits="16" SizeC="3" SizeT="1" SizeX="512" SizeY="512" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="16724991" EmissionWavelength="517" EmissionWavelengthUnit="nm" ExcitationWavelength="493" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 488" ID="Channel:0:0" IlluminationType="Epifluorescence" Name="AF488-T1" PinholeSize="34.78798373" PinholeSizeUnit="µm" SamplesPerPixel="1"
+          DetectorSettings ID="Detector:GaAsP-Pmt1"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-16771841" EmissionWavelength="668" EmissionWavelengthUnit="nm" ExcitationWavelength="653" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 647" ID="Channel:0:1" IlluminationType="Epifluorescence" Name="AF647-T1" PinholeSize="34.78798373" PinholeSizeUnit="µm" SamplesPerPixel="1"
+          DetectorSettings ID="Detector:GaAsP-Pmt2"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-8519425" EmissionWavelength="568" EmissionWavelengthUnit="nm" ExcitationWavelength="553" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 555" ID="Channel:0:2" IlluminationType="Epifluorescence" Name="AF555-T2" PinholeSize="34.78798373" PinholeSizeUnit="µm" SamplesPerPixel="1"
+          DetectorSettings ID="Detector:Airyscan"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="1.351999998" DeltaTUnit="s" PositionX="29742.799" PositionXUnit="µm" PositionY="17814.582" PositionYUnit="µm" PositionZ="636.993" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="1.351999998" DeltaTUnit="s" PositionX="29742.799" PositionXUnit="µm" PositionY="17814.582" PositionYUnit="µm" PositionZ="636.993" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="9.131000042" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="29742.799" PositionXUnit="µm" PositionY="17814.582" PositionYUnit="µm" PositionZ="636.993" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"

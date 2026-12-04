@@ -1,0 +1,89 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: Channel-ZStack-LineScan-Bidirectional-Averaging.czi
+config: autostitch=true stitchscenes=false flattenResolutions=false
+seriesCount: 1
+usedFiles: [Channel-ZStack-LineScan-Bidirectional-Averaging.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/1 (core index 0)
+  size: X=512 Y=1 Z=21 C=2 T=1 effectiveSizeC=2 rgbChannelCount=1 imageCount=42
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=512x1 fillColor=0
+  czi.dimensions: {PY=1}
+  plane 0 (z=0 c=0 t=0) [0,0 512x1]=fdbc696b01a64263 [170,0 301x1]=5676c017f7580774 lut8=null lut16=ad5bc545f9e77edf
+  plane 21 (z=10 c=1 t=0) [0,0 512x1]=27861488af199f90 [170,0 301x1]=557f5290288e1f7b lut8=null lut16=ad5bc545f9e77edf
+  plane 41 (z=20 c=1 t=0) [0,0 512x1]=27861488af199f90 [170,0 301x1]=557f5290288e1f7b lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 218 entries, hash 1e6c6ead263fac74
+
+== OME-XML
+  OME
+    Experimenter ID="Experimenter:0" UserName="m1swg"
+    Instrument ID="Instrument:0"
+      Microscope
+      Detector AmplificationGain="1" Gain="1" ID="Detector:0:0" Type="PMT" Zoom="1"
+      Detector AmplificationGain="1" Gain="0" ID="Detector:0:1" Type="Other" Zoom="1"
+      Objective ID="Objective:0" Immersion="Other" LensNA="0.3" Model="EC Plan-Neofluar 10x/0.30 M27" NominalMagnification="10"
+    Image ID="Image:0" Name="Scene #1"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Other" RefractiveIndex="1"
+      StageLabel Name="Scene position #0" X="0" XUnit="µm" Y="0" YUnit="reference frame" Z="0" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" PhysicalSizeX="1.660531642" PhysicalSizeXUnit="µm" PhysicalSizeZ="1" PhysicalSizeZUnit="µm" SignificantBits="12" SizeC="2" SizeT="1" SizeX="512" SizeY="1" SizeZ="21" Type="uint16"
+        Channel Color="-1" EmissionWavelength="591" EmissionWavelengthUnit="nm" ExcitationWavelength="561" ExcitationWavelengthUnit="nm" ID="Channel:0:0" Name="Ch1" PinholeSize="460" PinholeSizeUnit="µm" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        Channel Color="-1" EmissionWavelength="561" EmissionWavelengthUnit="nm" ExcitationWavelength="561" ExcitationWavelengthUnit="nm" ID="Channel:0:1" Name="ChS1" PinholeSize="460" PinholeSizeUnit="µm" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:1"
+          LightPath
+        MetadataOnly
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="0" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="0" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="1" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="1" PositionZUnit="µm" TheC="1" TheT="0" TheZ="1"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="2" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="2" PositionZUnit="µm" TheC="1" TheT="0" TheZ="2"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="3" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="3" PositionZUnit="µm" TheC="1" TheT="0" TheZ="3"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="4" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="4" PositionZUnit="µm" TheC="1" TheT="0" TheZ="4"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="5" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="5" PositionZUnit="µm" TheC="1" TheT="0" TheZ="5"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="6" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="6" PositionZUnit="µm" TheC="1" TheT="0" TheZ="6"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="7" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="7" PositionZUnit="µm" TheC="1" TheT="0" TheZ="7"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="8" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="8" PositionZUnit="µm" TheC="1" TheT="0" TheZ="8"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="9" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="9" PositionZUnit="µm" TheC="1" TheT="0" TheZ="9"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="10" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="10" PositionZUnit="µm" TheC="1" TheT="0" TheZ="10"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="11" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="11" PositionZUnit="µm" TheC="1" TheT="0" TheZ="11"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="12" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="12" PositionZUnit="µm" TheC="1" TheT="0" TheZ="12"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="13" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="13" PositionZUnit="µm" TheC="1" TheT="0" TheZ="13"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="14" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="14" PositionZUnit="µm" TheC="1" TheT="0" TheZ="14"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="15" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="15" PositionZUnit="µm" TheC="1" TheT="0" TheZ="15"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="16" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="16" PositionZUnit="µm" TheC="1" TheT="0" TheZ="16"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="17" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="17" PositionZUnit="µm" TheC="1" TheT="0" TheZ="17"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="18" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="18" PositionZUnit="µm" TheC="1" TheT="0" TheZ="18"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="19" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="19" PositionZUnit="µm" TheC="1" TheT="0" TheZ="19"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="20" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+        Plane PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="reference frame" PositionZ="20" PositionZUnit="µm" TheC="1" TheT="0" TheZ="20"

@@ -1,0 +1,57 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: Figure2_G.czi
+config: autostitch=false stitchscenes=false flattenResolutions=false
+seriesCount: 1
+usedFiles: [Figure2_G.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/1 (core index 0)
+  size: X=2927 Y=2927 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {B=0, H=0, PY=1}
+  plane 0 (z=0 c=0 t=0) [0,0 512x512]=c18e2e296ad52a55 [1207,1207 512x512]=9a82600cff99b33f [2415,2415 512x512]=8bfe99b305f3323b [975,975 301x203]=ff3877a13b4538d2 lut8=null lut16=cc37bcbf99fd7586
+  plane 2 (z=0 c=2 t=0) [0,0 512x512]=e1e1c556e3d23677 [1207,1207 512x512]=ddc8e06b74088e4d [2415,2415 512x512]=21a65a22b8c3e4ca [975,975 301x203]=a9e26d6843cc552e lut8=null lut16=b3135a6c522bcb27
+  plane 3 (z=0 c=3 t=0) [0,0 512x512]=006a66b9b55db927 [1207,1207 512x512]=1ed61f9a304f4d1a [2415,2415 512x512]=19b8757a86abd44c [975,975 301x203]=e7a50c6293934515 lut8=null lut16=5aa1d85fab4bd969
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 6881 entries, hash 0ab4c96a38d64294
+
+== OME-XML
+  OME
+    Experimenter ID="Experimenter:0" UserName="alex"
+    Instrument ID="Instrument:0"
+      Microscope Type="Inverted"
+      Detector ID="Detector:LSM800GaAsP-Pmt1" Model="" Offset="-100" Type="Other" Zoom="0.9"
+      Detector ID="Detector:LSM800Airyscan" Model="" Offset="-1000" Type="Other" Zoom="0.9"
+      Objective ID="Objective:1" Immersion="Oil" LensNA="1.3" Model="Plan-Apochromat 40x/1.3 Oil DIC (UV) VIS-IR M27" NominalMagnification="40" WorkingDistance="220" WorkingDistanceUnit="µm"
+    Image ID="Image:0" Name="Scene #1"
+      AcquisitionDate = 2021-10-15T08:14:46.439
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:1" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="65029.243" XUnit="µm" Y="53078.86" YUnit="µm" Z="1934.15" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" PhysicalSizeX="0.06063280568" PhysicalSizeXUnit="µm" PhysicalSizeY="0.06063280568" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.79" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="4" SizeT="1" SizeX="2927" SizeY="2927" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1280068609" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:0:0" IlluminationType="Epifluorescence" Name="DAPI" PinholeSize="60.1670709" PinholeSizeUnit="µm" SamplesPerPixel="1"
+          DetectorSettings ID="Detector:LSM800GaAsP-Pmt1"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-65281" EmissionWavelength="519" EmissionWavelengthUnit="nm" ExcitationWavelength="495" ExcitationWavelengthUnit="nm" Fluor="FITC" ID="Channel:0:1" IlluminationType="Epifluorescence" Name="Lumican" PinholeSize="60.1670709" PinholeSizeUnit="µm" SamplesPerPixel="1"
+          DetectorSettings ID="Detector:LSM800Airyscan"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="13434879" EmissionWavelength="561" EmissionWavelengthUnit="nm" ExcitationWavelength="548" ExcitationWavelengthUnit="nm" Fluor="Cy3" ID="Channel:0:2" IlluminationType="Epifluorescence" Name="ACTA2" PinholeSize="60.1670709" PinholeSizeUnit="µm" SamplesPerPixel="1"
+          DetectorSettings ID="Detector:LSM800Airyscan"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-16711681" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:0:3" IlluminationType="Epifluorescence" Name="COL13A1" PinholeSize="60.1670709" PinholeSizeUnit="µm" SamplesPerPixel="1"
+          DetectorSettings ID="Detector:LSM800Airyscan"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="242.1460001" DeltaTUnit="s" PositionX="65029.243" PositionXUnit="µm" PositionY="53078.86" PositionYUnit="µm" PositionZ="1934.15" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="302.1160002" DeltaTUnit="s" PositionX="65029.243" PositionXUnit="µm" PositionY="53078.86" PositionYUnit="µm" PositionZ="1934.15" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="362.2080002" DeltaTUnit="s" PositionX="65029.243" PositionXUnit="µm" PositionY="53078.86" PositionYUnit="µm" PositionZ="1934.15" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="422.1460001" DeltaTUnit="s" PositionX="65029.243" PositionXUnit="µm" PositionY="53078.86" PositionYUnit="µm" PositionZ="1934.15" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"

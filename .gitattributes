@@ -1,0 +1,2 @@
+# Golden snapshots are compared byte for byte
+src/test/golden/** text eol=lf

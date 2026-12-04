@@ -1,0 +1,191 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: S=2_3x3_T=3_CH=2.czi
+config: autostitch=true stitchscenes=false flattenResolutions=true
+seriesCount: 4
+usedFiles: [S=2_3x3_T=3_CH=2.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/1 (core index 0)
+  size: X=1792 Y=1792 Z=1 C=2 T=3 effectiveSizeC=2 rgbChannelCount=1 imageCount=6
+  pixelType=uint8 bitsPerPixel=8 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=896x896 fillColor=0
+  czi.dimensions: {H=0, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1792x1792]=ad1e7bfb505a5630 [597,597 301x203]=eda22ee75ce2c7ab lut8=69c13e0a3707e0be lut16=null
+  plane 3 (z=0 c=1 t=1) [0,0 1792x1792]=c0d5d2b2d155a369 [597,597 301x203]=fed4d3e1b485d99d lut8=c3924f38abca80bb lut16=null
+  plane 5 (z=0 c=1 t=2) [0,0 1792x1792]=e71cda2748576f74 [597,597 301x203]=5a2a4657b632f87c lut8=c3924f38abca80bb lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 1 resolution 0/1 (core index 1)
+  size: X=896 Y=896 Z=1 C=2 T=3 effectiveSizeC=2 rgbChannelCount=1 imageCount=6
+  pixelType=uint8 bitsPerPixel=6 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=896x896 fillColor=0
+  czi.dimensions: {H=0, PY=2, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 896x896]=de575ec8b70a4541 [298,298 301x203]=8e4f4e490e48bf71 lut8=69c13e0a3707e0be lut16=null
+  plane 3 (z=0 c=1 t=1) [0,0 896x896]=ab621482938a01cd [298,298 301x203]=9a850f8df335211a lut8=c3924f38abca80bb lut16=null
+  plane 5 (z=0 c=1 t=2) [0,0 896x896]=d5e4d881b3f9f6bb [298,298 301x203]=7bcfa31ef0fb2677 lut8=c3924f38abca80bb lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 2 resolution 0/1 (core index 2)
+  size: X=1792 Y=1792 Z=1 C=2 T=3 effectiveSizeC=2 rgbChannelCount=1 imageCount=6
+  pixelType=uint8 bitsPerPixel=6 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=896x896 fillColor=0
+  czi.dimensions: {H=0, PY=1, S=1}
+  plane 0 (z=0 c=0 t=0) [0,0 1792x1792]=d7fc5a1c13d357de [597,597 301x203]=987531c022f77612 lut8=69c13e0a3707e0be lut16=null
+  plane 3 (z=0 c=1 t=1) [0,0 1792x1792]=532d13f39be25888 [597,597 301x203]=e02c8c1ec684827b lut8=c3924f38abca80bb lut16=null
+  plane 5 (z=0 c=1 t=2) [0,0 1792x1792]=0ac23ff341469cfa [597,597 301x203]=e736ae824595d08f lut8=c3924f38abca80bb lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 3 resolution 0/1 (core index 3)
+  size: X=896 Y=896 Z=1 C=2 T=3 effectiveSizeC=2 rgbChannelCount=1 imageCount=6
+  pixelType=uint8 bitsPerPixel=6 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=896x896 fillColor=0
+  czi.dimensions: {H=0, PY=2, S=1}
+  plane 0 (z=0 c=0 t=0) [0,0 896x896]=60eda1d12d673f18 [298,298 301x203]=b2261f6595b04cb0 lut8=69c13e0a3707e0be lut16=null
+  plane 3 (z=0 c=1 t=1) [0,0 896x896]=816071ae093854ec [298,298 301x203]=b5a9bee4e68bffef lut8=c3924f38abca80bb lut16=null
+  plane 5 (z=0 c=1 t=2) [0,0 896x896]=c58aa9e7c7705ded [298,298 301x203]=0c0bc404ce09ad2d lut8=c3924f38abca80bb lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 10987 entries, hash c42b9f0096df8440
+
+== OME-XML
+  OME
+    Plate Columns="12" ID="Plate:0" Rows="8"
+      Well Column="5" ID="Well:0:0" Row="3"
+        WellSample ID="WellSample:0:0:0" Index="0"
+          ImageRef ID="Image:0"
+      Well Column="6" ID="Well:0:1" Row="3"
+        WellSample ID="WellSample:0:1:0" Index="2"
+          ImageRef ID="Image:2"
+    Experimenter ID="Experimenter:0" UserName="M1SRH"
+    Instrument ID="Instrument:0"
+      Microscope Type="Inverted"
+      Detector ID="Detector:Internal" Model="TestCam"
+      Objective ID="Objective:1" Immersion="Air" LensNA="0.35" Model="Plan-Apochromat 5x/0.35" NominalMagnification="5" WorkingDistance="5000" WorkingDistanceUnit="µm"
+      FilterSet ID="FilterSet:1"
+        DichroicRef ID="Dichroic:1"
+        EmissionFilterRef ID="Filter:1"
+        EmissionFilterRef ID="Filter:2"
+        EmissionFilterRef ID="Filter:3"
+      FilterSet ID="FilterSet:2"
+        DichroicRef ID="Dichroic:2"
+        EmissionFilterRef ID="Filter:4"
+        EmissionFilterRef ID="Filter:5"
+        EmissionFilterRef ID="Filter:6"
+      Filter ID="Filter:1"
+        TransmittanceRange CutIn="412" CutInUnit="nm" CutOut="433" CutOutUnit="nm"
+      Filter ID="Filter:2"
+        TransmittanceRange CutIn="501" CutInUnit="nm" CutOut="547" CutOutUnit="nm"
+      Filter ID="Filter:3"
+        TransmittanceRange CutIn="617" CutInUnit="nm" CutOut="758" CutOutUnit="nm"
+      Filter ID="Filter:4"
+        TransmittanceRange CutIn="412" CutInUnit="nm" CutOut="433" CutOutUnit="nm"
+      Filter ID="Filter:5"
+        TransmittanceRange CutIn="501" CutInUnit="nm" CutOut="547" CutOutUnit="nm"
+      Filter ID="Filter:6"
+        TransmittanceRange CutIn="617" CutInUnit="nm" CutOut="758" CutOutUnit="nm"
+      Dichroic ID="Dichroic:1"
+      Dichroic ID="Dichroic:2"
+    Image ID="Image:0" Name="S=2_3x3_T=3_CH=2.czi #1"
+      AcquisitionDate = 2021-02-10T08:20:55.450
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:1" Medium="Air" RefractiveIndex="1.000293"
+      StageLabel Name="D6" X="49442.4" XUnit="µm" Y="35442.4" YUnit="µm" Z="111.842" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" PhysicalSizeX="0.1" PhysicalSizeXUnit="µm" PhysicalSizeY="0.1" PhysicalSizeYUnit="µm" SignificantBits="8" SizeC="2" SizeT="3" SizeX="1792" SizeY="1792" SizeZ="1" TimeIncrement="4.21" TimeIncrementUnit="s" Type="uint8"
+        Channel AcquisitionMode="WideField" Color="10616831" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:0:0" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:Internal"
+          FilterSetRef ID="FilterSet:1"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:0:1" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:Internal"
+          FilterSetRef ID="FilterSet:2"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0.3680000305" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="49442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="0.4049999714" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="49442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="4.578999996" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="49442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="0" TheT="1" TheZ="0"
+        Plane DeltaT="4.611999989" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="49442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="1" TheT="1" TheZ="0"
+        Plane DeltaT="8.787999868" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="49442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="0" TheT="2" TheZ="0"
+        Plane DeltaT="8.830999851" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="49442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="1" TheT="2" TheZ="0"
+    Image ID="Image:1" Name="S=2_3x3_T=3_CH=2.czi #2"
+      AcquisitionDate = 2021-02-10T08:20:55.450
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:1" Medium="Air" RefractiveIndex="1.000293"
+      StageLabel Name="D6" X="49442.4" XUnit="µm" Y="35442.4" YUnit="µm" Z="111.842" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="false" PhysicalSizeX="0.2" PhysicalSizeXUnit="µm" PhysicalSizeY="0.2" PhysicalSizeYUnit="µm" SignificantBits="6" SizeC="2" SizeT="3" SizeX="896" SizeY="896" SizeZ="1" TimeIncrement="4.21" TimeIncrementUnit="s" Type="uint8"
+        Channel AcquisitionMode="WideField" Color="10616831" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:1:0" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:Internal"
+          FilterSetRef ID="FilterSet:1"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:1:1" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:Internal"
+          FilterSetRef ID="FilterSet:2"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0.3680000305" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="49442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="0.4049999714" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="49442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="4.578999996" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="49442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="0" TheT="1" TheZ="0"
+        Plane DeltaT="4.611999989" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="49442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="1" TheT="1" TheZ="0"
+        Plane DeltaT="8.787999868" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="49442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="0" TheT="2" TheZ="0"
+        Plane DeltaT="8.830999851" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="49442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="1" TheT="2" TheZ="0"
+    Image ID="Image:2" Name="S=2_3x3_T=3_CH=2.czi #3"
+      AcquisitionDate = 2021-02-10T08:20:55.450
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:1" Medium="Air" RefractiveIndex="1.000293"
+      StageLabel Name="D7" X="58442.4" XUnit="µm" Y="35442.4" YUnit="µm" Z="111.842" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:2" Interleaved="false" PhysicalSizeX="0.1" PhysicalSizeXUnit="µm" PhysicalSizeY="0.1" PhysicalSizeYUnit="µm" SignificantBits="6" SizeC="2" SizeT="3" SizeX="1792" SizeY="1792" SizeZ="1" TimeIncrement="4.21" TimeIncrementUnit="s" Type="uint8"
+        Channel AcquisitionMode="WideField" Color="10616831" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:2:0" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:Internal"
+          FilterSetRef ID="FilterSet:1"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:2:1" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:Internal"
+          FilterSetRef ID="FilterSet:2"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="2.476000071" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="58442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="2.510999918" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="58442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="6.682999849" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="58442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="0" TheT="1" TheZ="0"
+        Plane DeltaT="6.718999863" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="58442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="1" TheT="1" TheZ="0"
+        Plane DeltaT="10.9289999" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="58442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="0" TheT="2" TheZ="0"
+        Plane DeltaT="10.96300006" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="58442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="1" TheT="2" TheZ="0"
+    Image ID="Image:3" Name="S=2_3x3_T=3_CH=2.czi #4"
+      AcquisitionDate = 2021-02-10T08:20:55.450
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:1" Medium="Air" RefractiveIndex="1.000293"
+      StageLabel Name="D7" X="58442.4" XUnit="µm" Y="35442.4" YUnit="µm" Z="111.842" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:3" Interleaved="false" PhysicalSizeX="0.2" PhysicalSizeXUnit="µm" PhysicalSizeY="0.2" PhysicalSizeYUnit="µm" SignificantBits="6" SizeC="2" SizeT="3" SizeX="896" SizeY="896" SizeZ="1" TimeIncrement="4.21" TimeIncrementUnit="s" Type="uint8"
+        Channel AcquisitionMode="WideField" Color="10616831" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:3:0" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:Internal"
+          FilterSetRef ID="FilterSet:1"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:3:1" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:Internal"
+          FilterSetRef ID="FilterSet:2"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="2.476000071" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="58442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="2.510999918" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="58442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="6.682999849" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="58442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="0" TheT="1" TheZ="0"
+        Plane DeltaT="6.718999863" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="58442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="1" TheT="1" TheZ="0"
+        Plane DeltaT="10.9289999" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="58442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="0" TheT="2" TheZ="0"
+        Plane DeltaT="10.96300006" DeltaTUnit="s" ExposureTime="150" ExposureTimeUnit="s" PositionX="58442.4" PositionXUnit="µm" PositionY="35442.4" PositionYUnit="µm" PositionZ="111.842" PositionZUnit="µm" TheC="1" TheT="2" TheZ="0"

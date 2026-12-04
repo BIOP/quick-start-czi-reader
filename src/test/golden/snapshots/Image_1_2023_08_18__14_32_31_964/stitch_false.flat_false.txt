@@ -1,0 +1,111 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: Image_1_2023_08_18__14_32_31_964.czi
+config: autostitch=false stitchscenes=false flattenResolutions=false
+seriesCount: 4
+usedFiles: [Image_1_2023_08_18__14_32_31_964.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/1 (core index 0)
+  size: X=1920 Y=1920 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1920x1920 fillColor=0
+  czi.dimensions: {B=0, H=0, I=0, M=0, PY=1, R=0, S=0, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1920x1920]=dd93e228091491a2 [640,640 301x203]=bb708d420ad6c6b3 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 1 resolution 0/1 (core index 1)
+  size: X=1920 Y=1920 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=1 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1920x1920 fillColor=0
+  czi.dimensions: {B=0, H=0, I=0, M=1, PY=1, R=0, S=0, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1920x1920]=db261c0ab174f125 [640,640 301x203]=0d08b48d65d09a5c lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 2 resolution 0/1 (core index 2)
+  size: X=1920 Y=1920 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=1 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1920x1920 fillColor=0
+  czi.dimensions: {B=0, H=0, I=0, M=2, PY=1, R=0, S=0, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1920x1920]=6e6a5adcea150ea1 [640,640 301x203]=9f63e861fa903625 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 3 resolution 0/1 (core index 3)
+  size: X=1920 Y=1920 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=1 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1920x1920 fillColor=0
+  czi.dimensions: {B=0, H=0, I=0, M=3, PY=1, R=0, S=0, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1920x1920]=afdb413f056508b2 [640,640 301x203]=aa4e0ba6e4b290b8 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 264 entries, hash 9940958a28327ec8
+
+== OME-XML
+  OME
+    Experimenter ID="Experimenter:0" UserName="tala"
+    Instrument ID="Instrument:0"
+      Microscope
+      Detector AmplificationGain="0" Gain="1" ID="Detector:0:0" Model="pco.edge 5.5" Type="Other" Zoom="1"
+      Objective ID="Objective:0" Immersion="Other" LensNA="0.12" Model="Fluar 2.5x/0.12 (User Medium : n=1.530)" NominalMagnification="5"
+      FilterSet ID="FilterSet:0:0:0"
+        EmissionFilterRef ID="Filter:0:0:0"
+      Filter ID="Filter:0:0:0"
+    Image ID="Image:0" Name="Scene #1"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Other" RefractiveIndex="1.53"
+      StageLabel Name="Scene position #0" X="-1574.258016" XUnit="µm" Y="43425.72598" YUnit="µm" Z="4999.95" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" PhysicalSizeX="1.822076407" PhysicalSizeXUnit="µm" PhysicalSizeY="1.822076407" PhysicalSizeYUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1920" SizeY="1920" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="SPIM" Color="-1" EmissionWavelength="10" EmissionWavelengthUnit="nm" ID="Channel:0:0" IlluminationType="Oblique" Name="Cam1" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="-1574.258016" PositionXUnit="µm" PositionY="43425.72598" PositionYUnit="µm" PositionZ="4999.95" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:1" Name="Scene #2"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Other" RefractiveIndex="1.53"
+      StageLabel Name="Scene position #0" X="1574.290016" XUnit="µm" Y="43425.72598" YUnit="µm" Z="4999.95" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="false" PhysicalSizeX="1.822076407" PhysicalSizeXUnit="µm" PhysicalSizeY="1.822076407" PhysicalSizeYUnit="µm" SignificantBits="1" SizeC="1" SizeT="1" SizeX="1920" SizeY="1920" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="SPIM" Color="-1" EmissionWavelength="10" EmissionWavelengthUnit="nm" ID="Channel:1:0" IlluminationType="Oblique" Name="Cam1" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="1574.290016" PositionXUnit="µm" PositionY="43425.72598" PositionYUnit="µm" PositionZ="4999.95" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:2" Name="Scene #3"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Other" RefractiveIndex="1.53"
+      StageLabel Name="Scene position #0" X="-1574.258016" XUnit="µm" Y="46574.27402" YUnit="µm" Z="4999.95" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:2" Interleaved="false" PhysicalSizeX="1.822076407" PhysicalSizeXUnit="µm" PhysicalSizeY="1.822076407" PhysicalSizeYUnit="µm" SignificantBits="1" SizeC="1" SizeT="1" SizeX="1920" SizeY="1920" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="SPIM" Color="-1" EmissionWavelength="10" EmissionWavelengthUnit="nm" ID="Channel:2:0" IlluminationType="Oblique" Name="Cam1" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="-1574.258016" PositionXUnit="µm" PositionY="46574.27402" PositionYUnit="µm" PositionZ="4999.95" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:3" Name="Scene #4"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Other" RefractiveIndex="1.53"
+      StageLabel Name="Scene position #0" X="1574.290016" XUnit="µm" Y="46574.27402" YUnit="µm" Z="4999.95" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:3" Interleaved="false" PhysicalSizeX="1.822076407" PhysicalSizeXUnit="µm" PhysicalSizeY="1.822076407" PhysicalSizeYUnit="µm" SignificantBits="1" SizeC="1" SizeT="1" SizeX="1920" SizeY="1920" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="SPIM" Color="-1" EmissionWavelength="10" EmissionWavelengthUnit="nm" ID="Channel:3:0" IlluminationType="Oblique" Name="Cam1" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="1574.290016" PositionXUnit="µm" PositionY="46574.27402" PositionYUnit="µm" PositionZ="4999.95" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"

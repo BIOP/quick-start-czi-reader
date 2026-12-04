@@ -1,0 +1,54 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: 2_mouse_02_01.czi
+config: autostitch=true stitchscenes=false flattenResolutions=false
+seriesCount: 1
+usedFiles: [2_mouse_02_01.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/1 (core index 0)
+  size: X=1024 Y=1024 Z=1 C=3 T=1 effectiveSizeC=3 rgbChannelCount=1 imageCount=3
+  pixelType=uint8 bitsPerPixel=8 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=47be5953a1dfc069 [341,341 301x203]=4513fd957cc45114 lut8=72bdb7a89086fe12 lut16=null
+  plane 1 (z=0 c=1 t=0) [0,0 1024x1024]=295d661daef27b6a [341,341 301x203]=45a402a5c11a42d3 lut8=9b99ca3f778f9a7c lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1024x1024]=03cd555c2503e94e [341,341 301x203]=d715d1436899f2ee lut8=4e8a5ec4d1307411 lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 477 entries, hash 83c90fab2a1af88f
+
+== OME-XML
+  OME
+    Experimenter ID="Experimenter:0" UserName="vancelab"
+    Instrument ID="Instrument:0"
+      Microscope
+      Detector AmplificationGain="1" Gain="1" ID="Detector:0:0" Model="" Type="PMT" Zoom="1"
+      Detector AmplificationGain="1" Gain="785" ID="Detector:1:0" Model="" Type="PMT" Zoom="1"
+      Detector AmplificationGain="1" Gain="775" ID="Detector:2:0" Model="" Type="PMT" Zoom="1"
+      Objective ID="Objective:0" Immersion="Air" LensNA="0.8" Model="Plan-Apochromat 20x/0.8 M27" NominalMagnification="20"
+    Image ID="Image:0" Name="Scene #1"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Air" RefractiveIndex="1"
+      StageLabel Name="Scene position #0" X="0" XUnit="µm" Y="0" YUnit="µm" Z="0" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" PhysicalSizeX="0.4151329105" PhysicalSizeXUnit="µm" PhysicalSizeY="0.4151329105" PhysicalSizeYUnit="µm" SignificantBits="8" SizeC="3" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="1" Type="uint8"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-16711681" EmissionWavelength="622.5" EmissionWavelengthUnit="nm" ExcitationWavelength="543" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 555" ID="Channel:0:0" IlluminationType="Epifluorescence" Name="Ch3-T1" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="16711935" EmissionWavelength="515.521824" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 488" ID="Channel:0:1" IlluminationType="Epifluorescence" Name="Ch2 M-T2" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:1:0"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="65535" EmissionWavelength="458.5" EmissionWavelengthUnit="nm" ExcitationWavelength="405" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:0:2" IlluminationType="Epifluorescence" Name="Ch1-T3" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:2:0"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="9143.933608" DeltaTUnit="s" PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="µm" PositionZ="0" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="9143.933608" DeltaTUnit="s" PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="µm" PositionZ="0" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="9143.933608" DeltaTUnit="s" PositionX="0" PositionXUnit="µm" PositionY="0" PositionYUnit="µm" PositionZ="0" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"

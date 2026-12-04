@@ -1,0 +1,117 @@
+# Corpus of public CZI files for the golden snapshot tests (see README.md in this folder).
+# Same files as CompareReader. Tiers are cumulative: medium includes small, full includes all.
+#   small:  files up to ~175 MB, about 1.3 GB in total, chosen to cover all features
+#   medium: files up to ~1 GB
+#   full:   everything, about 45 GB
+# A "part" line adds a file of the same multi-part dataset to the entry above it.
+# Sizes in MB, as of 2026-12.
+
+# --- Synthetic test images by Sebastian Rhode: scenes, mosaics, time, z, channels, plate
+small  https://zenodo.org/record/7015307/files/S%3D1_CH%3D2.czi                                  # 1
+small  https://zenodo.org/record/7015307/files/S%3D2_T%3D3_CH%3D1.czi                            # 1
+small  https://zenodo.org/record/7015307/files/S%3D3_CH%3D2.czi                                  # 1
+small  https://zenodo.org/record/7015307/files/T%3D1_CH%3D2.czi                                  # 1
+small  https://zenodo.org/record/7015307/files/T%3D1_Z%3D5_CH%3D1.czi                            # 1
+small  https://zenodo.org/record/7015307/files/T%3D2_CH%3D1.czi                                  # 1
+small  https://zenodo.org/record/7015307/files/Z%3D5_CH%3D1.czi                                  # 1
+small  https://zenodo.org/record/7015307/files/S%3D2_2x2_CH%3D1.czi                              # 2
+small  https://zenodo.org/record/7015307/files/T%3D2_Z%3D5_CH%3D1.czi                            # 2
+small  https://zenodo.org/record/7015307/files/T%3D3_CH%3D2.czi                                  # 2
+small  https://zenodo.org/record/7015307/files/Z%3D5_CH%3D2.czi                                  # 2
+small  https://zenodo.org/record/7015307/files/T%3D2_Z%3D5_CH%3D2.czi                            # 3
+small  https://zenodo.org/record/7015307/files/S%3D2_2x2_T%3D3_CH%3D1.czi                        # 4
+small  https://zenodo.org/record/7015307/files/S%3D2_T%3D3_Z%3D5_CH%3D1.czi                      # 5
+small  https://zenodo.org/record/7015307/files/T%3D3_Z%3D5_CH%3D2.czi                            # 5
+small  https://zenodo.org/record/7015307/files/S%3D2_2x2_T%3D1_Z%3D4_CH%3D1.czi                  # 6
+small  https://zenodo.org/record/7015307/files/S%3D2_2x2_Z%3D4_CH%3D1.czi                        # 6
+small  https://zenodo.org/record/7015307/files/S%3D2_2x2_T%3D3_Z%3D4_CH%3D1.czi                  # 16
+small  https://zenodo.org/record/7015307/files/W96_B2%2BB4_S%3D2_T%3D1%3DZ%3D1_C%3D1_Tile%3D5x9.czi  # 29, plate
+small  https://zenodo.org/record/7015307/files/S%3D2_3x3_T%3D3_CH%3D2.czi                        # 52
+small  https://zenodo.org/record/7015307/files/S%3D3_1Pos_2Mosaic_T%3D2%3DZ%3D3_CH%3D2.czi       # 54
+small  https://zenodo.org/record/7015307/files/S%3D2_3x3_T%3D1_Z%3D4_CH%3D2.czi                  # 69
+small  https://zenodo.org/record/7015307/files/S%3D1_3x3_T%3D3_Z%3D4_CH%3D2.czi                  # 103
+medium https://zenodo.org/record/7015307/files/S%3D2_3x3_T%3D3_Z%3D1_CH%3D2.czi                  # 52, close to S=2_3x3_T=3_CH=2
+medium https://zenodo.org/record/7015307/files/W96_B2%2BB4_S%3D2_T%3D2%3DZ%3D4_C%3D3_Tile%3D5x9.czi  # 703, plate
+
+# --- Line scans, PALM, special acquisition modes (Zenodo 10577621)
+small  https://zenodo.org/records/10577621/files/Channel-ZStack-LineScan-Bidirectional-Averaging.czi  # <1
+small  https://zenodo.org/records/10577621/files/LineScan_Z200.czi                               # <1
+small  https://zenodo.org/records/10577621/files/winnt.czi                                       # <1
+small  https://zenodo.org/records/10577621/files/LineScan_T3500.czi                              # 1
+small  https://zenodo.org/records/10577621/files/LineScan_T80_Z25.czi                            # 1
+small  https://zenodo.org/records/10577621/files/Image%205_PALM_verrechnet.czi                   # 3
+small  https://zenodo.org/records/10577621/files/Palm_mitDrift.czi                               # 29
+small  https://zenodo.org/records/10577621/files/PALM_OnlineVerrechnet.czi                       # 57
+small  https://zenodo.org/records/10577621/files/Intestine_3color_RAC.czi                        # 174, slide scanner, pyramid
+medium https://zenodo.org/records/10577621/files/Kidney_RAC_3color.czi                           # 377, slide scanner, pyramid
+small  https://zenodo.org/record/8303129/files/xt-scan-lsm980.czi                                # 1
+small  https://zenodo.org/record/8303129/files/xz-scan-lsm980.czi                                # 1
+small  https://zenodo.org/record/8303129/files/xzt-scan-lsm980.czi                               # 5
+
+# --- Multi-part file, label and slide preview attachments
+small  https://zenodo.org/record/8263451/files/Image_1_2023_08_18__14_32_31_964.czi              # 4 x 7
+  part https://zenodo.org/record/8263451/files/Image_1_2023_08_18__14_32_31_964%281%29.czi
+  part https://zenodo.org/record/8263451/files/Image_1_2023_08_18__14_32_31_964%282%29.czi
+  part https://zenodo.org/record/8263451/files/Image_1_2023_08_18__14_32_31_964%283%29.czi
+small  https://zenodo.org/record/3991919/files/v.zanotelli_20190509_p165_031_pt1.czi             # 2
+small  https://zenodo.org/record/3991919/files/v.zanotelli_20190509_p165_031_pt2.czi             # 6
+medium https://zenodo.org/record/3991919/files/v.zanotelli_20190509_p165_031.czi                 # 919
+medium https://zenodo.org/record/8263451/files/test_gray.czi                                     # 288
+full   https://zenodo.org/record/8263451/files/Demo%20LISH%204x8%2015pct%20647.czi               # 4308
+
+# --- Confocal, Airyscan, SIM, widefield
+small  https://zenodo.org/record/6848342/files/Airyscan%20Lines%20Pattern.czi                    # 1
+small  https://zenodo.org/record/6848342/files/Confocal%20Lines%20Pattern.czi                    # 2
+small  https://zenodo.org/record/6685822/files/Fig1B_left.czi                                    # <1
+small  https://zenodo.org/record/5016179/files/Fig1-source_data_1-B__Max.czi                     # 2
+small  https://zenodo.org/record/5714530/files/dO%2030%20min%20nr%2013.czi                       # 2
+small  https://zenodo.org/record/6795923/files/0.7_L_side_LSO_b6_7_Nissl_first.czi               # 2
+small  https://zenodo.org/record/7430767/files/10.5%20dpc%20vegfc%20gapdh%20Pecam%20wt%201.czi   # 2
+small  https://zenodo.org/record/5823010/files/2_mouse_02_01.czi                                 # 3
+small  https://zenodo.org/record/7818783/files/Rat_100um_MOR1_x500_TSA.czi                       # 4
+small  https://zenodo.org/record/5908580/files/Figure2D-eGFPCdt1_2MKCl.czi                       # 11
+small  https://zenodo.org/record/6865142/files/SIM%20Synapsed%20homologs%20of%20meiotic%20mouse%20chromosomes%20full%20FOV.czi  # 12
+small  https://zenodo.org/record/8139356/files/CHMP2B_IF_A13410_CR-Gauss-15.czi                  # 12
+small  https://zenodo.org/record/8321543/files/3Dexample.czi                                     # 12, LSM880
+small  https://zenodo.org/record/5172827/files/example_image_2c_1z_1t_.czi                       # 23
+small  https://zenodo.org/record/4283106/files/190729S%20LP%20x63Z%20mCK13rCK17.czi              # 24
+small  https://zenodo.org/record/3457096/files/09_10_2018_hiprfish_mix_1_fov_10_561.czi          # 26
+small  https://zenodo.org/record/4662053/files/2021-02-25-tulip_Airyscan.czi                     # 40
+small  https://downloads.openmicroscopy.org/images/Zeiss-CZI/idr0011/Plate1-Blue-A_TS-Stinger/Plate1-Blue-A-12-Scene-3-P3-F2-03.czi  # 41
+small  https://zenodo.org/record/5101351/files/Ph488.czi                                         # 41
+small  https://zenodo.org/record/7240927/files/group1-08.czi                                     # 60
+small  https://zenodo.org/record/6385351/files/Figure2_G.czi                                     # 66
+small  https://zenodo.org/record/7260610/files/20221019_MixedGrain2.czi                          # 74
+small  https://zenodo.org/record/7994589/files/190731_EV38_1_Collagen_ITSwithAsc%2BDexa%2BIGF%2BTGF_63x_zstack_3.czi  # 81
+medium https://zenodo.org/record/3457096/files/09_10_2018_hiprfish_mix_1_fov_15_405.czi          # 61
+medium https://zenodo.org/record/4942564/files/NIP51_Int1570_mRNA670_%20%282%29.czi              # 106
+medium https://zenodo.org/record/4017923/files/03_12_2020_DSGN0673_fov_11_561.czi                # 106
+medium https://zenodo.org/record/7260610/files/20221019_MixedGrain.czi                           # 108
+medium https://zenodo.org/record/7254229/files/P1.czi                                            # 119
+medium https://zenodo.org/record/8015721/files/split_hcr_probes_plasmid_pos_fov_tile3_Airyscan_Processing_Stitch.czi  # 121
+medium https://zenodo.org/record/5602160/files/daf-12%20L1%201.czi                               # 124
+medium https://zenodo.org/record/5016179/files/Fig1-source_data_1-B_.czi                         # 148
+medium https://zenodo.org/record/4994280/files/Nyre_5-1_Strep_100_DBE_500_mikro.czi              # 177
+medium https://zenodo.org/record/4243557/files/63x_tile_du145_tf_647_k27ac_488_dapi_r2.czi       # 268
+medium https://zenodo.org/record/4627738/files/19juil05a1.czi                                    # 288
+medium https://zenodo.org/record/3737795/files/qDII-CLV3-DR5-E27-LD-SAM11-T10.czi                # 360
+medium https://zenodo.org/record/5911450/files/mf20_NF_sox9_Paroedura_PO18_2.czi                 # 675
+full   https://zenodo.org/record/4662053/files/2021-02-25-tulip_unprocessed-Airyscan.czi         # 2775
+full   https://zenodo.org/record/5068754/files/HepG2_ND100_ctrl_FASTZ.czi                        # 2384
+
+# --- Lattice light sheet (Zenodo 7117784)
+small  https://zenodo.org/record/7117784/files/RBC_tiny.czi                                      # 46
+medium https://zenodo.org/record/7117784/files/RBC_medium_LLSZ.czi                               # 670
+medium https://zenodo.org/record/7117784/files/RBC_full_one_timepoint.czi                        # 984
+full   https://zenodo.org/record/7117784/files/RBC_full_time_series.czi                          # 2941
+
+# --- Light sheet Z.1: illuminations and angles (Zenodo 8305531)
+medium https://zenodo.org/record/8305531/files/MouseBrain_41Slices_1Tile_1Channel_2Illuminations_2Angles.czi    # 469
+full   https://zenodo.org/record/8305531/files/MouseBrain_41Slices_1Tile_3Channel_2Illuminations_2Angles.czi    # 1407
+full   https://zenodo.org/record/8305531/files/MouseBrain_41Slices_2x2Tiles_3Channels_2Illuminations_1Angle.czi # 2815
+
+# --- Plates and slides
+medium https://zenodo.org/records/10577186/files/2023_11_30__RecognizedCode-27.czi               # 482
+full   https://zenodo.org/records/10577186/files/2023_11_30__RecognizedCode-27-Background%20subtraction-08.czi  # 1998
+full   https://zenodo.org/records/10577186/files/2023_11_30__RecognizedCode-27-Deconvolution%20(defaults)-11.czi  # 1998
+full   https://zenodo.org/record/7129425/files/test-plate.czi                                    # 3171

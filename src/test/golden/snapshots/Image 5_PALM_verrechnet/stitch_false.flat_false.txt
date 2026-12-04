@@ -1,0 +1,4 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: Image 5_PALM_verrechnet.czi
+config: autostitch=false stitchscenes=false flattenResolutions=false
+ERROR in setId: java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0

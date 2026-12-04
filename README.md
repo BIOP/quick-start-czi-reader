@@ -18,5 +18,16 @@ For more information see:
 
 To use this reader instead of the original one, you will need to activate the Fiji update site [Zeiss Quick Start Reader](https://imagej.net/plugins/zeiss-quick-start-reader) and by enabling the Zeiss(CZI) Quick Start reader in the Bio-Formats plugins configuration.
 
+## Regression tests
+
+Golden snapshot tests compare what the reader returns for a corpus of public CZI files with stored
+snapshots of an earlier version, so that refactorings cannot silently change series, metadata or pixels.
+See [src/test/golden/README.md](src/test/golden/README.md). Quick run, on about 1.3 GB of files
+downloaded on first use:
+
+```
+mvn test -Dtest=GoldenSnapshotTest -Dgolden.tier=small
+```
+
 Special thanks to Zeiss for [opening its file format](https://github.com/ZEISS/libczi) and allowing open source software to improve!
 

@@ -1,0 +1,225 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: 3Dexample.czi
+config: autostitch=false stitchscenes=false flattenResolutions=false
+seriesCount: 6
+usedFiles: [3Dexample.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/1 (core index 0)
+  size: X=512 Y=512 Z=4 C=2 T=1 effectiveSizeC=2 rgbChannelCount=1 imageCount=8
+  pixelType=uint8 bitsPerPixel=8 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=512x512 fillColor=0
+  czi.dimensions: {B=0, M=0, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 512x512]=fee19b14a242e7d3 [170,170 301x203]=772c3e26540b9bf6 lut8=08e10da5024a10b5 lut16=null
+  plane 4 (z=2 c=0 t=0) [0,0 512x512]=238522f8cf8be785 [170,170 301x203]=2d947cb1a95ca211 lut8=08e10da5024a10b5 lut16=null
+  plane 7 (z=3 c=1 t=0) [0,0 512x512]=f7013c9e5307d17f [170,170 301x203]=9f5888a1e92f08ff lut8=9b99ca3f778f9a7c lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 1 resolution 0/1 (core index 1)
+  size: X=512 Y=512 Z=4 C=2 T=1 effectiveSizeC=2 rgbChannelCount=1 imageCount=8
+  pixelType=uint8 bitsPerPixel=8 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=512x512 fillColor=0
+  czi.dimensions: {B=0, M=1, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 512x512]=54c237e8ad4e2b4b [170,170 301x203]=01808b9e1fad0400 lut8=08e10da5024a10b5 lut16=null
+  plane 4 (z=2 c=0 t=0) [0,0 512x512]=6a726e015d41b61b [170,170 301x203]=71d73f1d2f69bddc lut8=08e10da5024a10b5 lut16=null
+  plane 7 (z=3 c=1 t=0) [0,0 512x512]=f98cc687faae6bac [170,170 301x203]=b517160166e1873a lut8=9b99ca3f778f9a7c lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 2 resolution 0/1 (core index 2)
+  size: X=512 Y=512 Z=4 C=2 T=1 effectiveSizeC=2 rgbChannelCount=1 imageCount=8
+  pixelType=uint8 bitsPerPixel=8 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=512x512 fillColor=0
+  czi.dimensions: {B=0, M=2, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 512x512]=e017533aae418ca6 [170,170 301x203]=8e9578218f63b2dc lut8=08e10da5024a10b5 lut16=null
+  plane 4 (z=2 c=0 t=0) [0,0 512x512]=976358d5292911e9 [170,170 301x203]=90897fb4eb398605 lut8=08e10da5024a10b5 lut16=null
+  plane 7 (z=3 c=1 t=0) [0,0 512x512]=d29eeb1fc6e5e1e2 [170,170 301x203]=ceeb53b193f411a1 lut8=9b99ca3f778f9a7c lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 3 resolution 0/1 (core index 3)
+  size: X=512 Y=512 Z=4 C=2 T=1 effectiveSizeC=2 rgbChannelCount=1 imageCount=8
+  pixelType=uint8 bitsPerPixel=8 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=512x512 fillColor=0
+  czi.dimensions: {B=0, M=3, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 512x512]=19b3bacaa44df99f [170,170 301x203]=4b17bdc631fc1701 lut8=08e10da5024a10b5 lut16=null
+  plane 4 (z=2 c=0 t=0) [0,0 512x512]=94354360a30457e0 [170,170 301x203]=db5fd5a0063d4ee9 lut8=08e10da5024a10b5 lut16=null
+  plane 7 (z=3 c=1 t=0) [0,0 512x512]=b4843f4dfa2ca918 [170,170 301x203]=edc96f440ac1ae07 lut8=9b99ca3f778f9a7c lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 4 resolution 0/1 (core index 4)
+  size: X=512 Y=512 Z=4 C=2 T=1 effectiveSizeC=2 rgbChannelCount=1 imageCount=8
+  pixelType=uint8 bitsPerPixel=8 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=512x512 fillColor=0
+  czi.dimensions: {B=0, M=4, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 512x512]=2a542c4c45927e8d [170,170 301x203]=fbf3fcb751b1806c lut8=08e10da5024a10b5 lut16=null
+  plane 4 (z=2 c=0 t=0) [0,0 512x512]=51812a9ec8a7ebf2 [170,170 301x203]=016bc94d67e37800 lut8=08e10da5024a10b5 lut16=null
+  plane 7 (z=3 c=1 t=0) [0,0 512x512]=301bb76bebae3af2 [170,170 301x203]=5828a670d3cd0faf lut8=9b99ca3f778f9a7c lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 5 resolution 0/1 (core index 5)
+  size: X=512 Y=512 Z=4 C=2 T=1 effectiveSizeC=2 rgbChannelCount=1 imageCount=8
+  pixelType=uint8 bitsPerPixel=8 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=512x512 fillColor=0
+  czi.dimensions: {B=0, M=5, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 512x512]=573724535e11cc97 [170,170 301x203]=32774810bb39b8b0 lut8=08e10da5024a10b5 lut16=null
+  plane 4 (z=2 c=0 t=0) [0,0 512x512]=344fc1635cc7dacb [170,170 301x203]=dcf30748784a8600 lut8=08e10da5024a10b5 lut16=null
+  plane 7 (z=3 c=1 t=0) [0,0 512x512]=c09477ed4112dc40 [170,170 301x203]=65bca5c4824a4333 lut8=9b99ca3f778f9a7c lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 364 entries, hash f7bfb25325d18503
+
+== OME-XML
+  OME
+    Experimenter ID="Experimenter:0" UserName="zeiss"
+    Instrument ID="Instrument:0"
+      Microscope
+      Detector AmplificationGain="1" Gain="1" ID="Detector:0:0" Model="" Type="PMT" Zoom="1"
+      Detector AmplificationGain="1" Gain="580.7539114" ID="Detector:1:0" Model="" Type="PMT" Zoom="1"
+      Objective ID="Objective:0" Immersion="Air" LensNA="0.45" Model="Plan-Apochromat 10x/0.45 M27" NominalMagnification="10"
+    Image ID="Image:0" Name="Scene #1"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Air" RefractiveIndex="1"
+      StageLabel Name="Scene position #0" X="-16845.94456" XUnit="µm" Y="-31051.82228" YUnit="µm" Z="9780.92" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" PhysicalSizeX="1.660531642" PhysicalSizeXUnit="µm" PhysicalSizeY="1.660531642" PhysicalSizeYUnit="µm" PhysicalSizeZ="1" PhysicalSizeZUnit="µm" SignificantBits="8" SizeC="2" SizeT="1" SizeX="512" SizeY="512" SizeZ="4" Type="uint8"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-16776961" EmissionWavelength="622.5" EmissionWavelengthUnit="nm" ExcitationWavelength="561" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 546" ID="Channel:0:0" IlluminationType="Epifluorescence" Name="Ch2-T1" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="16711935" EmissionWavelength="524.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 488" ID="Channel:0:1" IlluminationType="Epifluorescence" Name="Ch1-T2" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:1:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9780.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9780.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9781.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9781.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="1"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9782.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9782.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="2"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9783.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9783.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="3"
+    Image ID="Image:1" Name="Scene #2"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Air" RefractiveIndex="1"
+      StageLabel Name="Scene position #0" X="-16082.1" XUnit="µm" Y="-31051.82228" YUnit="µm" Z="9780.92" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="false" PhysicalSizeX="1.660531642" PhysicalSizeXUnit="µm" PhysicalSizeY="1.660531642" PhysicalSizeYUnit="µm" PhysicalSizeZ="1" PhysicalSizeZUnit="µm" SignificantBits="8" SizeC="2" SizeT="1" SizeX="512" SizeY="512" SizeZ="4" Type="uint8"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-16776961" EmissionWavelength="622.5" EmissionWavelengthUnit="nm" ExcitationWavelength="561" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 546" ID="Channel:1:0" IlluminationType="Epifluorescence" Name="Ch2-T1" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="16711935" EmissionWavelength="524.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 488" ID="Channel:1:1" IlluminationType="Epifluorescence" Name="Ch1-T2" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:1:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9780.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9780.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9781.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9781.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="1"
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9782.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9782.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="2"
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9783.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9783.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="3"
+    Image ID="Image:2" Name="Scene #3"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Air" RefractiveIndex="1"
+      StageLabel Name="Scene position #0" X="-15318.25544" XUnit="µm" Y="-31051.82228" YUnit="µm" Z="9780.92" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:2" Interleaved="false" PhysicalSizeX="1.660531642" PhysicalSizeXUnit="µm" PhysicalSizeY="1.660531642" PhysicalSizeYUnit="µm" PhysicalSizeZ="1" PhysicalSizeZUnit="µm" SignificantBits="8" SizeC="2" SizeT="1" SizeX="512" SizeY="512" SizeZ="4" Type="uint8"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-16776961" EmissionWavelength="622.5" EmissionWavelengthUnit="nm" ExcitationWavelength="561" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 546" ID="Channel:2:0" IlluminationType="Epifluorescence" Name="Ch2-T1" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="16711935" EmissionWavelength="524.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 488" ID="Channel:2:1" IlluminationType="Epifluorescence" Name="Ch1-T2" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:1:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9780.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9780.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9781.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9781.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="1"
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9782.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9782.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="2"
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9783.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-31051.82228" PositionYUnit="µm" PositionZ="9783.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="3"
+    Image ID="Image:3" Name="Scene #4"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Air" RefractiveIndex="1"
+      StageLabel Name="Scene position #0" X="-16845.94456" XUnit="µm" Y="-30287.97772" YUnit="µm" Z="9780.92" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:3" Interleaved="false" PhysicalSizeX="1.660531642" PhysicalSizeXUnit="µm" PhysicalSizeY="1.660531642" PhysicalSizeYUnit="µm" PhysicalSizeZ="1" PhysicalSizeZUnit="µm" SignificantBits="8" SizeC="2" SizeT="1" SizeX="512" SizeY="512" SizeZ="4" Type="uint8"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-16776961" EmissionWavelength="622.5" EmissionWavelengthUnit="nm" ExcitationWavelength="561" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 546" ID="Channel:3:0" IlluminationType="Epifluorescence" Name="Ch2-T1" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="16711935" EmissionWavelength="524.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 488" ID="Channel:3:1" IlluminationType="Epifluorescence" Name="Ch1-T2" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:1:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9780.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9780.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9781.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9781.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="1"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9782.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9782.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="2"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9783.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-16845.94456" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9783.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="3"
+    Image ID="Image:4" Name="Scene #5"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Air" RefractiveIndex="1"
+      StageLabel Name="Scene position #0" X="-16082.1" XUnit="µm" Y="-30287.97772" YUnit="µm" Z="9780.92" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:4" Interleaved="false" PhysicalSizeX="1.660531642" PhysicalSizeXUnit="µm" PhysicalSizeY="1.660531642" PhysicalSizeYUnit="µm" PhysicalSizeZ="1" PhysicalSizeZUnit="µm" SignificantBits="8" SizeC="2" SizeT="1" SizeX="512" SizeY="512" SizeZ="4" Type="uint8"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-16776961" EmissionWavelength="622.5" EmissionWavelengthUnit="nm" ExcitationWavelength="561" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 546" ID="Channel:4:0" IlluminationType="Epifluorescence" Name="Ch2-T1" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="16711935" EmissionWavelength="524.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 488" ID="Channel:4:1" IlluminationType="Epifluorescence" Name="Ch1-T2" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:1:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9780.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9780.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9781.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9781.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="1"
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9782.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9782.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="2"
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9783.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-16082.1" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9783.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="3"
+    Image ID="Image:5" Name="Scene #6"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Air" RefractiveIndex="1"
+      StageLabel Name="Scene position #0" X="-15318.25544" XUnit="µm" Y="-30287.97772" YUnit="µm" Z="9780.92" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:5" Interleaved="false" PhysicalSizeX="1.660531642" PhysicalSizeXUnit="µm" PhysicalSizeY="1.660531642" PhysicalSizeYUnit="µm" PhysicalSizeZ="1" PhysicalSizeZUnit="µm" SignificantBits="8" SizeC="2" SizeT="1" SizeX="512" SizeY="512" SizeZ="4" Type="uint8"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-16776961" EmissionWavelength="622.5" EmissionWavelengthUnit="nm" ExcitationWavelength="561" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 546" ID="Channel:5:0" IlluminationType="Epifluorescence" Name="Ch2-T1" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="16711935" EmissionWavelength="524.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="Alexa Fluor 488" ID="Channel:5:1" IlluminationType="Epifluorescence" Name="Ch1-T2" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:1:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9780.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9780.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9781.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9781.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="1"
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9782.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9782.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="2"
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9783.92" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-15318.25544" PositionXUnit="µm" PositionY="-30287.97772" PositionYUnit="µm" PositionZ="9783.92" PositionZUnit="µm" TheC="1" TheT="0" TheZ="3"

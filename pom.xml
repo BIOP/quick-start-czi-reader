@@ -156,6 +156,12 @@
 
 		<!-- below: test dependencies -->
 		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
 			<groupId>ome</groupId>
 			<artifactId>formats-gpl</artifactId>
 			<version>${bf.version}</version>
