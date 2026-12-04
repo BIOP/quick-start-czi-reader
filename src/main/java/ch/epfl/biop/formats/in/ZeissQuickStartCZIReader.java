@@ -1610,7 +1610,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             int blockSizeX = block.getDimension("X").storedSize; // size in pixel
             int blockSizeY = block.getDimension("Y").storedSize;
             if (blockSizeX>maxBlockSizeX) maxBlockSizeX = blockSizeX;
-            if (blockSizeX>maxBlockSizeY) maxBlockSizeY = blockSizeY;
+            if (blockSizeY>maxBlockSizeY) maxBlockSizeY = blockSizeY;
 
             int x_min = block.getDimension("X").start/downScale;
             int x_max = x_min+blockSizeX; // size or stored size ?
