@@ -56,8 +56,6 @@ import loci.common.DateTools;
 import loci.common.Location;
 import loci.common.RandomAccessInputStream;
 import loci.common.Region;
-import loci.common.services.DependencyException;
-import loci.common.services.ServiceException;
 import loci.common.xml.XMLTools;
 import loci.formats.CoreMetadata;
 import loci.formats.FormatException;
@@ -129,6 +127,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
 import java.util.function.Function;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 import static ch.epfl.biop.formats.in.libczi.LibCZI.JPEG;
@@ -1420,13 +1419,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         }
 
         if (canReadAttachments()) { // Add extra images: Label & SlidePreview
-            List<Integer> sortedFileParts = cziPartToSegments.keySet().stream().sorted().collect(Collectors.toList());
-            try {
-                addLabelIfExists(sortedFileParts, cziPartToSegments, id);
-                addSlidePreviewIfExists(sortedFileParts, cziPartToSegments, id);
-            } catch (DependencyException | ServiceException e) {
-                throw new RuntimeException(e);
-            }
+            addAttachmentImages(cziPartToSegments);
         }
 
         LOGGER.trace("#CoreSeries = {}", core.size());
@@ -1527,64 +1520,41 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         this.isLatticeLightSheet = mi.isLatticeLightSheet;
     }
 
-    private void addLabelIfExists(List<Integer> sortedFileParts, Map<Integer, CZISegments> cziPartToSegments, String id) throws IOException, FormatException, DependencyException, ServiceException {//}, AllPositionsInformation allPositionsInformation) throws IOException, FormatException, DependencyException, ServiceException {
-        for (int filePart: sortedFileParts) {
-            byte[] bytes = LibCZI.getLabelBytes(cziPartToSegments.get(filePart).attachmentDirectory, id, BUFFER_SIZE, isLittleEndian());
-            if (bytes!=null) {
-                int nSeries = getSeriesCount();
-                ZeissQuickStartCZIReader labelReader = new ZeissQuickStartCZIReader();
-                String placeHolderName = "label.czi";
-                ByteArrayHandle stream = new ByteArrayHandle(bytes);
-                Location.mapFile(placeHolderName, stream);
-                labelReader.setMetadataStore(new DummyMetadata());
-                labelReader.setId(placeHolderName);
-
-                CoreMetadata c = labelReader.getCoreMetadataList().get(0);
-
-                if (c.sizeZ > 1 || c.sizeT > 1) {
-                    stream.close();
-                    labelReader.close();
-                    return;
-                }
-                core.add(new CoreMetadata(c));
-                core.get(core.size() - 1).thumbnail = true;
-                extraImages.add(labelReader.openBytes(0));
-                stream.close();
-                coreIndexToSeries.put(core.size() - 1, nSeries);
-                Location.mapFile(placeHolderName, null);
-                labelReader.close();
-            }
+    /**
+     * Adds the label and the slide preview images, stored as CZI attachments, as extra series
+     * (label series first). Each file part is read from its own file.
+     */
+    private void addAttachmentImages(Map<Integer, CZISegments> cziPartToSegments) throws IOException, FormatException {
+        List<Integer> sortedFileParts = cziPartToSegments.keySet().stream().sorted().collect(Collectors.toList());
+        for (int filePart : sortedFileParts) {
+            CZISegments segments = cziPartToSegments.get(filePart);
+            addAttachmentImage(LibCZI.getLabelBytes(segments.attachmentDirectory, segments.fileName, BUFFER_SIZE, isLittleEndian()));
+        }
+        for (int filePart : sortedFileParts) {
+            CZISegments segments = cziPartToSegments.get(filePart);
+            addAttachmentImage(LibCZI.getPreviewBytes(segments.attachmentDirectory, segments.fileName, BUFFER_SIZE, isLittleEndian()));
         }
     }
 
-    private void addSlidePreviewIfExists(List<Integer> sortedFileParts, Map<Integer, CZISegments> cziPartToSegments, String id) throws IOException, FormatException, DependencyException, ServiceException {//, AllPositionsInformation allPositionsInformation) throws IOException, FormatException, DependencyException, ServiceException {
-        for (int filePart: sortedFileParts) {
-            byte[] bytes = LibCZI.getPreviewBytes(cziPartToSegments.get(filePart).attachmentDirectory, id, BUFFER_SIZE, isLittleEndian());
-            if (bytes!=null) {
-                int nSeries = getSeriesCount();
-                ZeissQuickStartCZIReader slidePreviewReader = new ZeissQuickStartCZIReader();
-                String placeHolderName = "slide_preview.czi";
-                slidePreviewReader.setMetadataOptions(getMetadataOptions());
-                ByteArrayHandle stream = new ByteArrayHandle(bytes);
-                Location.mapFile(placeHolderName, stream);
-                slidePreviewReader.setMetadataStore(new DummyMetadata());
-                slidePreviewReader.setId(placeHolderName);
-
-                CoreMetadata c = slidePreviewReader.getCoreMetadataList().get(0);
-
-                if (c.sizeZ > 1 || c.sizeT > 1) {
-                    stream.close();
-                    slidePreviewReader.close();
-                    return;
-                }
-                core.add(new CoreMetadata(c));
-                core.get(core.size() - 1).thumbnail = true;
-                extraImages.add(slidePreviewReader.openBytes(0));
-                stream.close();
-                coreIndexToSeries.put(core.size() - 1, nSeries);
-                Location.mapFile(placeHolderName, null);
-                slidePreviewReader.close();
-            }
+    /** Opens an embedded CZI file and adds its first plane as an extra series, if it is a single 2D plane. */
+    private void addAttachmentImage(byte[] bytes) throws IOException, FormatException {
+        if (bytes == null) return;
+        // Unique name: Location's file map is global, and several files may be opened at the same time
+        String placeHolderName = "attachment-" + UUID.randomUUID() + ".czi";
+        Location.mapFile(placeHolderName, new ByteArrayHandle(bytes));
+        try (ZeissQuickStartCZIReader attachmentReader = new ZeissQuickStartCZIReader()) {
+            attachmentReader.setMetadataOptions(getMetadataOptions());
+            attachmentReader.setMetadataStore(new DummyMetadata());
+            attachmentReader.setId(placeHolderName);
+            CoreMetadata c = attachmentReader.getCoreMetadataList().get(0);
+            if (c.sizeZ > 1 || c.sizeT > 1) return;
+            int nSeries = getSeriesCount();
+            core.add(new CoreMetadata(c));
+            core.get(core.size() - 1).thumbnail = true;
+            extraImages.add(attachmentReader.openBytes(0));
+            coreIndexToSeries.put(core.size() - 1, nSeries);
+        } finally {
+            Location.mapFile(placeHolderName, null);
         }
     }
 
