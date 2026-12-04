@@ -1311,7 +1311,8 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
                         hasPyramid = hasPyramid || (downscalingFactor>1);
 
-                        if ((downscalingFactor==1)||(allowAutostitching())) { // All downscaled versions are discarded if autostitching is disabled
+                        // All downscaled versions are discarded if autostitching is disabled (0: PALM block, full resolution)
+                        if ((downscalingFactor<=1)||(allowAutostitch)) {
                             if ((stitchScenes)&&(downscalingFactor>maxAllowedDownscalingFactorWhenFusingAllScenes)) {
                                 // Do nothing : Crops resolution level to common downscaling factor if all scenes are fused
                             } else {
