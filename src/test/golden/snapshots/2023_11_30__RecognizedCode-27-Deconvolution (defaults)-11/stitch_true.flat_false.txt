@@ -1,0 +1,143 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: 2023_11_30__RecognizedCode-27-Deconvolution (defaults)-11.czi
+config: autostitch=true stitchscenes=false flattenResolutions=false
+seriesCount: 3
+usedFiles: [2023_11_30__RecognizedCode-27-Deconvolution (defaults)-11.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/6 (core index 0)
+  size: X=32751 Y=20684 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1504x2048 fillColor=0
+  czi.dimensions: {PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 512x512]=fbf55528c0ce412d [16119,10086 512x512]=b9feac2c8248c426 [32239,20172 512x512]=6a521e1d2a632c26(uniform 0) [10917,6894 301x203]=c78e2384e629eea3 lut8=null lut16=08c2d4fd5f2985ef
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 0 resolution 1/6 (core index 1)
+  size: X=16375 Y=10342 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1504x2048 fillColor=0
+  czi.dimensions: {PY=2, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 512x512]=793f7fd37e408e68 [7931,4915 512x512]=2a44dd7ef04162b8 [15863,9830 512x512]=7e6ae2a2a450e976 [5458,3447 301x203]=60b970994395428d lut8=null lut16=08c2d4fd5f2985ef
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 0 resolution 2/6 (core index 2)
+  size: X=8187 Y=5171 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1504x2048 fillColor=0
+  czi.dimensions: {PY=4, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 512x512]=06a6ef2899c4eadd [3837,2329 512x512]=959dfabc0ccbf339 [7675,4659 512x512]=93b233197bd4a126 [2729,1723 301x203]=84077d803e2a8c54 lut8=null lut16=08c2d4fd5f2985ef
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 0 resolution 3/6 (core index 3)
+  size: X=4093 Y=2585 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1504x2048 fillColor=0
+  czi.dimensions: {PY=8, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 512x512]=57edae15a1758afc [1790,1036 512x512]=5c1c8473f1601760 [3581,2073 512x512]=f6034b3f07de7fb0 [1364,861 301x203]=768fd4f46932c9a4 lut8=null lut16=08c2d4fd5f2985ef
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 0 resolution 4/6 (core index 4)
+  size: X=2046 Y=1292 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1504x2048 fillColor=0
+  czi.dimensions: {PY=16, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2046x1292]=e29ae33df43e8807 [682,430 301x203]=3822be3ef9e69bf7 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 0 resolution 5/6 (core index 5)
+  size: X=1023 Y=646 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1504x2048 fillColor=0
+  czi.dimensions: {PY=32, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1023x646]=a3e26aad3977292f [341,215 301x203]=1d74cecc23caadd8 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 1 resolution 0/1 (core index 6)
+  size: X=542 Y=665 Z=1 C=3 T=1 effectiveSizeC=1 rgbChannelCount=3 imageCount=1
+  pixelType=uint8 bitsPerPixel=8 rgb=true interleaved=true littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=true
+  optimalTile=1504x2048 fillColor=-1
+  czi.dimensions: {}
+  plane 0 (z=0 c=0 t=0) [0,0 542x665]=a4e10c8f45b422eb [180,221 301x203]=9a0d4b51d49ec856 lut8=c3924f38abca80bb lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 2 resolution 0/1 (core index 7)
+  size: X=1500 Y=723 Z=1 C=3 T=1 effectiveSizeC=1 rgbChannelCount=3 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=true interleaved=true littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=true
+  optimalTile=1504x2048 fillColor=-1
+  czi.dimensions: {}
+  plane 0 (z=0 c=0 t=0) [0,0 1500x723]=c42a864cd8476961 [500,241 301x203]=c541f918c2dab00d lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 10468 entries, hash 3c98c4e0e24b8b34
+
+== OME-XML
+  OME
+    Experimenter ID="Experimenter:0" UserName="zeiss"
+    Instrument ID="Instrument:0"
+      Microscope Type="Upright"
+      Detector ID="Detector:Axiocam712m" Model="Axiocam712m"
+      Detector ID="Detector:0:1" Model="MTBCamera_MTBCameraPortChanger_Left.Axiocam712m"
+      Objective ID="Objective:1" Immersion="Air" LensNA="0.8" Model="Plan-Apochromat 20x/0.8 M27" NominalMagnification="20" WorkingDistance="610" WorkingDistanceUnit="µm"
+      FilterSet ID="FilterSet:1"
+        ExcitationFilterRef ID="Filter:1"
+        DichroicRef ID="Dichroic:1"
+        EmissionFilterRef ID="Filter:2"
+      Filter ID="Filter:1"
+        TransmittanceRange CutIn="450" CutInUnit="nm" CutOut="490" CutOutUnit="nm"
+      Filter ID="Filter:2"
+        TransmittanceRange CutIn="500" CutInUnit="nm" CutOut="550" CutOutUnit="nm"
+      Dichroic ID="Dichroic:1"
+    Image ID="Image:0" Name="ScanRegion0"
+      AcquisitionDate = 2023-12-04T22:40:00.716
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:1" Medium="Air" RefractiveIndex="1.000293"
+      StageLabel Name="ScanRegion0" X="-35639.1953" XUnit="µm" Y="7270.829433" YUnit="µm" Z="4012.1892" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" PhysicalSizeX="0.3444225756" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3444225756" PhysicalSizeYUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="32751" SizeY="20684" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:0:0" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="2x2" ID="Detector:Axiocam712m"
+          FilterSetRef ID="FilterSet:1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="2.064999819" DeltaTUnit="s" ExposureTime="2.253" ExposureTimeUnit="ms" PositionX="-35639.1953" PositionXUnit="µm" PositionY="7270.829433" PositionYUnit="µm" PositionZ="4012.1892" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:1" Name="label image"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="true" SignificantBits="8" SizeC="3" SizeT="1" SizeX="542" SizeY="665" SizeZ="1" Type="uint8"
+        Channel ID="Channel:1:0" SamplesPerPixel="3"
+          LightPath
+        MetadataOnly
+        Plane TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:2" Name="macro image"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:2" Interleaved="true" SignificantBits="16" SizeC="3" SizeT="1" SizeX="1500" SizeY="723" SizeZ="1" Type="uint16"
+        Channel ID="Channel:2:0" SamplesPerPixel="3"
+          LightPath
+        MetadataOnly
+        Plane TheC="0" TheT="0" TheZ="0"

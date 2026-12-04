@@ -1,0 +1,1821 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: Kidney_RAC_3color.czi
+config: autostitch=false stitchscenes=false flattenResolutions=false
+seriesCount: 49
+usedFiles: [Kidney_RAC_3color.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/1 (core index 0)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=0, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=20bac049f764aeab [462,346 301x203]=e699f73f9234c9b9 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=4e62383a01c7f79a [462,346 301x203]=24a775d60cd3f9a4 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=76d205529f112387 [462,346 301x203]=6aab0438e56bcb43 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 1 resolution 0/1 (core index 1)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=1, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=2f2cf0fa9952ec00 [462,346 301x203]=7ae56840af203430 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=437d3ea5a2934a65 [462,346 301x203]=23c4727de4c91990 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=d2b369cde1de2a8a [462,346 301x203]=5b65cea8371f15ab lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 2 resolution 0/1 (core index 2)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=2, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=17c528c7b8d77f32 [462,346 301x203]=d3b99f4527d0d4a6 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=ac046dcccab3d9ae [462,346 301x203]=b5a43b1174c8e3a1 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=3beb0fcd5227b0c1 [462,346 301x203]=3cc48d7488446419 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 3 resolution 0/1 (core index 3)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=3, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=03c8c962e2f1b09d [462,346 301x203]=8c63b864d8ca87c6 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=2f41bb865acab39c [462,346 301x203]=6ae570e6f6b9cc7c lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=6b3cf6289c4386dd [462,346 301x203]=fa7a47e633d6e4f9 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 4 resolution 0/1 (core index 4)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=4, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=86e4e40dd4eba516 [462,346 301x203]=fd668a8434615297 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=0e65b01e04179070 [462,346 301x203]=d9fb3377ab611ca2 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=850e889519a5e138 [462,346 301x203]=85536e2bc75a53d4 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 5 resolution 0/1 (core index 5)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=5, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=8aebca1ca0b5707a [462,346 301x203]=e76256dba3c8078d lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=0ed4ba9aef5819a7 [462,346 301x203]=e9404cb223b8e2fa lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=243fd71b3d349a2d [462,346 301x203]=871bff506e0ce3a7 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 6 resolution 0/1 (core index 6)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=6, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=cf599d1cf8d001a7 [462,346 301x203]=442da79774031681 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=b015954e6bba1e66 [462,346 301x203]=2b3ecf332ba5f6d3 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=fb988bb674159712 [462,346 301x203]=54975b75364ff362 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 7 resolution 0/1 (core index 7)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=7, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=2eb54978bca9f9c4 [462,346 301x203]=b3c089912f6f5298 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=f08e2fde99ef1eb6 [462,346 301x203]=6cd46654f89604fb lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=827f5f3f07308939 [462,346 301x203]=6ba5b61e9fbf4ab1 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 8 resolution 0/1 (core index 8)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=8, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=8a4929eda8123cd9 [462,346 301x203]=3f67025b3d30bca0 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=29dee4b48c604b29 [462,346 301x203]=41342d26862ba6c3 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=0ba48ab48de1ffb1 [462,346 301x203]=1f51adcf8db7953c lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 9 resolution 0/1 (core index 9)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=9, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=3421b67e76c2efbe [462,346 301x203]=4de6d1e843f58357 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=4278284ec279e0a5 [462,346 301x203]=1e9d9b7c1b936743 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=5216eb3e9bd37309 [462,346 301x203]=b137481ea849f6ec lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 10 resolution 0/1 (core index 10)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=10, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=7ebccf81ae14f73c [462,346 301x203]=c9b7a496a0f0f2e9 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=87e7221ef035f502 [462,346 301x203]=ef7ae7f03343ac99 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=ca281a8283b72663 [462,346 301x203]=17666d7bf25376cc lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 11 resolution 0/1 (core index 11)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=11, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=7639f6fdcb6bb15f [462,346 301x203]=0f13cf3377f16bd5 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=f9b2f446ae59f9a9 [462,346 301x203]=9402890a7da1fba9 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=5b8ab79b69f6a7b8 [462,346 301x203]=3ad791c54c6a4906 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 12 resolution 0/1 (core index 12)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=12, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=29f10790a2f5ba86 [462,346 301x203]=cb5683ca049a6e4f lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=069066386c079e10 [462,346 301x203]=929b1dd596aa4bf0 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=e103ebfa71ecf3a6 [462,346 301x203]=d3a87b997f296eb3 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 13 resolution 0/1 (core index 13)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=13, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=89737fefaabf74a5 [462,346 301x203]=9da8109a26833327 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=95e9b5545024a8d1 [462,346 301x203]=228003b4b9c7ca20 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=8510eaf11d54f93c [462,346 301x203]=336ee4998d57c52e lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 14 resolution 0/1 (core index 14)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=14, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=b46c7c436d986f18 [462,346 301x203]=4f15168d7c03af54 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=4879aaa2c8d85982 [462,346 301x203]=35299b18fe43b028 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=10333f735a009323 [462,346 301x203]=fc5b1c1d7485d523 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 15 resolution 0/1 (core index 15)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=15, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=70507e431633b257 [462,346 301x203]=e18e2bd4977e76b5 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=3c8df95a40dbdddf [462,346 301x203]=d7883a1d853ffd5d lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=1c862f1d4d95d4e3 [462,346 301x203]=682fa522792a5513 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 16 resolution 0/1 (core index 16)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=16, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=6f4b5bd6e3aa03c9 [462,346 301x203]=9e3630bf05e0a967 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=4b52560280c13718 [462,346 301x203]=c0f4d48d056cd8fd lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=26b423e4ff765bf5 [462,346 301x203]=2ee07a81e6898e5f lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 17 resolution 0/1 (core index 17)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=17, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=d724a6023ccc0716 [462,346 301x203]=168a46a64013c53e lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=952800c3a01394dc [462,346 301x203]=d6c2c27da44424ed lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=ed11f26051d4408d [462,346 301x203]=7f5b2dba74d042b2 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 18 resolution 0/1 (core index 18)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=18, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=fac0b96d7518765d [462,346 301x203]=d39d14ea065c346d lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=bff1625eba95a9d6 [462,346 301x203]=57e5f81c5e9cdbcc lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=a2a94c657561771b [462,346 301x203]=bcfbaae8ef59411a lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 19 resolution 0/1 (core index 19)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=19, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=f63cd5334a48218f [462,346 301x203]=6a524a5ec5b9f945 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=b09a4e110072ff87 [462,346 301x203]=ea83aad5307f16d0 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=c990fbe0c64c466a [462,346 301x203]=937221fa52a3296e lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 20 resolution 0/1 (core index 20)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=20, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=c9db1be3b4c37eff [462,346 301x203]=de872e417654f781 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=1ccc55a08643fc88 [462,346 301x203]=1e1921fde3b2781d lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=4b50d43f98cbc032 [462,346 301x203]=10b31397d2013e76 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 21 resolution 0/1 (core index 21)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=21, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=be3d39b97fcfa4c4 [462,346 301x203]=2feb270cc67061bb lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=b7bd8147eb8a49d7 [462,346 301x203]=13214460fab3cbc1 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=3536f1dae28fb1c9 [462,346 301x203]=d84fb0c9b768c79f lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 22 resolution 0/1 (core index 22)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=22, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=db2725c785945317 [462,346 301x203]=576be13bf354026c lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=ba48feb7f4903ddb [462,346 301x203]=6c715f4f930298af lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=32818987c92e134d [462,346 301x203]=94e9fcfbc807b0ea lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 23 resolution 0/1 (core index 23)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=23, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=e4501719c9048d56 [462,346 301x203]=eb1ac40cca2bf5f2 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=de76de7816711b18 [462,346 301x203]=1a25df6a7d5a38d7 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=36223f477e383e93 [462,346 301x203]=843ec9bef0f15d6c lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 24 resolution 0/1 (core index 24)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=24, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=8be42234589c149c [462,346 301x203]=6a56ae5fd0aa2ef3 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=477498011399b408 [462,346 301x203]=f1eed7406551f7e9 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=84c6ca396652c516 [462,346 301x203]=4afc58fd191368d2 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 25 resolution 0/1 (core index 25)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=25, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=6851f49ebf5d80b5 [462,346 301x203]=eb8fb6910b07b5f2 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=3543c0813494f083 [462,346 301x203]=68dff69f99859785 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=6a068db6717e05c7 [462,346 301x203]=6c171dbfb120f82a lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 26 resolution 0/1 (core index 26)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=26, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=3d0dd510ccb4dc80 [462,346 301x203]=24edfabe8a3aca4b lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=7ea9f748a76d7705 [462,346 301x203]=181f1ab50562aeeb lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=f159dd4f74004f45 [462,346 301x203]=21ed50f91bd4b6e9 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 27 resolution 0/1 (core index 27)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=27, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=36c6fdb56b1734d7 [462,346 301x203]=ab64d9033f138b65 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=c1d5578dd0adb036 [462,346 301x203]=ce4ce10f650092cb lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=4ab337fc32441e1d [462,346 301x203]=6e248c3139c2f2d9 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 28 resolution 0/1 (core index 28)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=28, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=26950c303dc26d11 [462,346 301x203]=7c9aae1b8982c292 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=b2a124f2fbe5e898 [462,346 301x203]=05a8d02e79f0ea82 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=8ade48c42a356d2b [462,346 301x203]=2285b53efc1cdb4e lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 29 resolution 0/1 (core index 29)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=29, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=b9324b512f483678 [462,346 301x203]=5b2760578a8f3c44 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=4569a3582e1bc835 [462,346 301x203]=bfb3e7d7a3ba411d lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=7cf70136bbc1bc94 [462,346 301x203]=2f153990dcf11703 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 30 resolution 0/1 (core index 30)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=30, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=b1daa9863b0b5ffb [462,346 301x203]=bbdb218e336c2ffa lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=d2aff5a633f496af [462,346 301x203]=657daac4ca7b8dd1 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=22d0e1ff20719cef [462,346 301x203]=fd98d539c111b024 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 31 resolution 0/1 (core index 31)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=31, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=8af495d56018277b [462,346 301x203]=b2708866241314ef lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=c2740a9e5dd44933 [462,346 301x203]=67b719c7ba17476f lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=1f554701dfb6c9ad [462,346 301x203]=fb21b7429688c80e lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 32 resolution 0/1 (core index 32)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=32, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=8aff86c77b41ee6d [462,346 301x203]=9873e30b2e4976a8 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=db3192fc56f225f9 [462,346 301x203]=5a4447388623ff53 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=e429249c3b345a85 [462,346 301x203]=c32d9e0f0435dc5a lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 33 resolution 0/1 (core index 33)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=33, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=c73a942f35febba2 [462,346 301x203]=93dfc6bf5c2e1830 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=b63c686a6d844741 [462,346 301x203]=df2142baa27c720e lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=b3f7cfe69a61680f [462,346 301x203]=fafccff1b17f5aa6 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 34 resolution 0/1 (core index 34)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=34, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=36808d0530cb9368 [462,346 301x203]=ba56556897796dd9 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=68164f0fa1761f9e [462,346 301x203]=cbbb2661664d4997 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=95e32dd5865706a0 [462,346 301x203]=76af35bce3ae9ef3 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 35 resolution 0/1 (core index 35)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=35, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=724ab39f84f3c582 [462,346 301x203]=e1a11bf508080e80 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=9f34b6c1bc91b6ff [462,346 301x203]=19f53571561e0883 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=c4656090208c2be2 [462,346 301x203]=a1b5c9c5dc55d0a1 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 36 resolution 0/1 (core index 36)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=36, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=f8267df1582a984d [462,346 301x203]=e158062eefb6b283 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=b20ade810857c750 [462,346 301x203]=60f0e4e75f5f112a lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=c939d4383d45ded5 [462,346 301x203]=cec1a2a40262e15f lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 37 resolution 0/1 (core index 37)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=37, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=b00d692ed5b39ca5 [462,346 301x203]=072901721f7bc4ac lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=32d68ee6a807117e [462,346 301x203]=61d078faf8cba4ba lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=99ad097e4ca18c5c [462,346 301x203]=dec2dfcbee3703a3 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 38 resolution 0/1 (core index 38)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=38, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=b14f73816a5c0cad [462,346 301x203]=44393e703bfa497e lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=b0db17294cb6e879 [462,346 301x203]=20f8ac50a687971c lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=dbcf4da36f11ba2b [462,346 301x203]=56488a15c9efc14b lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 39 resolution 0/1 (core index 39)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=39, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=c4a9ca21c9b3287f [462,346 301x203]=342de0b0fb6d1f87 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=3095082be99292d7 [462,346 301x203]=36bc3935ff2ea152 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=83d2122a55c4fdd6 [462,346 301x203]=c06a7f0663aa254a lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 40 resolution 0/1 (core index 40)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=40, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=887c481d878e5911 [462,346 301x203]=425fccb897682ec9 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=3f9f6f2944fba861 [462,346 301x203]=1e630b75968167b9 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=d53373dc3f0f1c1e [462,346 301x203]=3fb580eab68dd698 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 41 resolution 0/1 (core index 41)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=41, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=8ef0b551e5b71156 [462,346 301x203]=9478d48efb503414 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=3b27dbef580ca59a [462,346 301x203]=253bfa6d64584fa3 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=8d92b1d45cbb8457 [462,346 301x203]=8deb9b813ae2182f lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 42 resolution 0/1 (core index 42)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=42, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=0704fbc6ddcb8993 [462,346 301x203]=f04bb3bdb4e54324 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=732ad7caa9decbf7 [462,346 301x203]=13083ca75ab61f93 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=ac874c8b25c1ec00 [462,346 301x203]=1b38e39106a49bd9 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 43 resolution 0/1 (core index 43)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=43, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=a235e22caf1956d0 [462,346 301x203]=00dfc458c726d3c6 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=c5677bd5214be89c [462,346 301x203]=799924c748ab3919 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=58f0b54182607214 [462,346 301x203]=7b7f52f2529e7580 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 44 resolution 0/1 (core index 44)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=44, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=1b848d190dd7c746 [462,346 301x203]=c161df5b7743c708 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=e1fcd522e287402f [462,346 301x203]=0ae7bcd4b4245284 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=11fca3065fffea37 [462,346 301x203]=e4e20594e5169bcf lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 45 resolution 0/1 (core index 45)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=45, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=505e628864077632 [462,346 301x203]=c39de696efecfe4b lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=464d9bafd555200e [462,346 301x203]=1ab7a6ca52722608 lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=900e5c77e6827817 [462,346 301x203]=0e4ef1475a17261c lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 46 resolution 0/1 (core index 46)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=46, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=c0be35b6c9349aa3 [462,346 301x203]=c9f3e4422dee1a35 lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=7179d98317eae2af [462,346 301x203]=3dda88b86919c0ed lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=26b760e3214238d8 [462,346 301x203]=026378dff738cf76 lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 47 resolution 0/1 (core index 47)
+  size: X=1388 Y=1040 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1388x1040 fillColor=0
+  czi.dimensions: {B=0, M=47, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=39f5b86dc649662e [462,346 301x203]=81f7ada636674c1c lut8=null lut16=null
+  plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=6412c5a56a7c8e66 [462,346 301x203]=6bd349e7254588bd lut8=null lut16=50ef3153be41473c
+  plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=292e987fcc221429 [462,346 301x203]=f4ab3de9cbaf6acd lut8=null lut16=08c2d4fd5f2985ef
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 48 resolution 0/1 (core index 48)
+  size: X=544 Y=699 Z=1 C=3 T=1 effectiveSizeC=1 rgbChannelCount=3 imageCount=1
+  pixelType=uint16 bitsPerPixel=12 rgb=true interleaved=true littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=true
+  optimalTile=1388x1040 fillColor=-1
+  czi.dimensions: {}
+  plane 0 (z=0 c=0 t=0) [0,0 544x699]=f6f018c7d2f9021e [181,233 301x203]=99272f8b089b697a lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 5587 entries, hash 65299235362ba156
+
+== OME-XML
+  OME
+    Experimenter ID="Experimenter:0" UserName="ZJTHP"
+    Instrument ID="Instrument:0"
+      Microscope Model="Axio Scan.Z1" Type="Upright"
+      Detector ID="Detector:AxioCamMR3" Model="AxioCamMR3"
+      Objective Correction="Other" ID="Objective:0:0" Immersion="Air" LensNA="0.12" Model="" NominalMagnification="2.5" SerialNumber="Objective.420120-9900-000" WorkingDistance="6300" WorkingDistanceUnit="µm"
+      Objective Correction="Other" ID="Objective:0:1" Immersion="Air" LensNA="0.45" Model="" NominalMagnification="10" SerialNumber="Objective.420640-9900-000" WorkingDistance="2100" WorkingDistanceUnit="µm"
+      Objective Correction="Other" ID="Objective:0:2" Immersion="Air" LensNA="0.8" Model="" NominalMagnification="20" SerialNumber="Objective.420650-9901-000" WorkingDistance="610" WorkingDistanceUnit="µm"
+      Objective Correction="Other" ID="Objective:0:3" Immersion="Air" LensNA="0.95" Model="" NominalMagnification="40" SerialNumber="Objective.420660-9970-000" WorkingDistance="160" WorkingDistanceUnit="µm"
+      Objective Correction="Other" ID="Objective:0:4" Immersion="Other" LensNA="0" Model="" NominalMagnification="0" SerialNumber="Objective.none" WorkingDistance="0" WorkingDistanceUnit="µm"
+      Objective Correction="Other" ID="Objective:0:5" Immersion="Other" LensNA="0" Model="" NominalMagnification="0" SerialNumber="Objective.none" WorkingDistance="0" WorkingDistanceUnit="µm"
+      Objective Correction="Other" ID="Objective:0:6" Immersion="Other" LensNA="0" Model="" NominalMagnification="0" SerialNumber="Objective.none" WorkingDistance="0" WorkingDistanceUnit="µm"
+    Image ID="Image:0" Name="ScanRegion0"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-21531.003" XUnit="µm" Y="7412.34" YUnit="µm" Z="4279.464" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:0:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:0:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:0:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:0:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="2.743999958" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-21531.003" PositionXUnit="µm" PositionY="7412.34" PositionYUnit="µm" PositionZ="4279.464" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="4.437999964" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-21531.003" PositionXUnit="µm" PositionY="7412.34" PositionYUnit="µm" PositionZ="4279.464" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="4.902999878" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-21531.003" PositionXUnit="µm" PositionY="7412.34" PositionYUnit="µm" PositionZ="4279.464" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="5.206999779" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-21531.003" PositionXUnit="µm" PositionY="7412.34" PositionYUnit="µm" PositionZ="4279.464" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:1" Name="Scene #02"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-21132.0705" XUnit="µm" Y="7412.34" YUnit="µm" Z="4279.045" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:1:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:1:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:1:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:1:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="6.90899992" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-21132.0705" PositionXUnit="µm" PositionY="7412.34" PositionYUnit="µm" PositionZ="4279.045" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="8.607999802" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-21132.0705" PositionXUnit="µm" PositionY="7412.34" PositionYUnit="µm" PositionZ="4279.045" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="9.075999975" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-21132.0705" PositionXUnit="µm" PositionY="7412.34" PositionYUnit="µm" PositionZ="4279.045" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="9.380999804" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-21132.0705" PositionXUnit="µm" PositionY="7412.34" PositionYUnit="µm" PositionZ="4279.045" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:2" Name="Scene #03"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-20728.3005" XUnit="µm" Y="7412.34" YUnit="µm" Z="4278.627" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:2" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:2:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:2:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:2:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:2:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="11.12999988" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-20728.3005" PositionXUnit="µm" PositionY="7412.34" PositionYUnit="µm" PositionZ="4278.627" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="12.83199978" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-20728.3005" PositionXUnit="µm" PositionY="7412.34" PositionYUnit="µm" PositionZ="4278.627" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="13.29799986" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-20728.3005" PositionXUnit="µm" PositionY="7412.34" PositionYUnit="µm" PositionZ="4278.627" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="13.60299993" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-20728.3005" PositionXUnit="µm" PositionY="7412.34" PositionYUnit="µm" PositionZ="4278.627" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:3" Name="Scene #04"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-20325.1755" XUnit="µm" Y="7411.695" YUnit="µm" Z="4278.208" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:3" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:3:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:3:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:3:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:3:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="15.30499983" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-20325.1755" PositionXUnit="µm" PositionY="7411.695" PositionYUnit="µm" PositionZ="4278.208" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="17.01599979" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-20325.1755" PositionXUnit="µm" PositionY="7411.695" PositionYUnit="µm" PositionZ="4278.208" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="17.48199987" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-20325.1755" PositionXUnit="µm" PositionY="7411.695" PositionYUnit="µm" PositionZ="4278.208" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="17.78999996" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-20325.1755" PositionXUnit="µm" PositionY="7411.695" PositionYUnit="µm" PositionZ="4278.208" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:4" Name="Scene #05"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19922.0505" XUnit="µm" Y="7411.695" YUnit="µm" Z="4277.789" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:4" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:4:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:4:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:4:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:4:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="19.51199985" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19922.0505" PositionXUnit="µm" PositionY="7411.695" PositionYUnit="µm" PositionZ="4277.789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="21.19400001" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19922.0505" PositionXUnit="µm" PositionY="7411.695" PositionYUnit="µm" PositionZ="4277.789" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="21.66299987" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19922.0505" PositionXUnit="µm" PositionY="7411.695" PositionYUnit="µm" PositionZ="4277.789" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="21.96799994" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19922.0505" PositionXUnit="µm" PositionY="7411.695" PositionYUnit="µm" PositionZ="4277.789" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:5" Name="Scene #06"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19518.9255" XUnit="µm" Y="7411.3725" YUnit="µm" Z="4277.37" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:5" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:5:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:5:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:5:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:5:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="23.67199993" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19518.9255" PositionXUnit="µm" PositionY="7411.3725" PositionYUnit="µm" PositionZ="4277.37" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="25.37199998" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19518.9255" PositionXUnit="µm" PositionY="7411.3725" PositionYUnit="µm" PositionZ="4277.37" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="25.83699989" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19518.9255" PositionXUnit="µm" PositionY="7411.3725" PositionYUnit="µm" PositionZ="4277.37" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="26.14199996" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19518.9255" PositionXUnit="µm" PositionY="7411.3725" PositionYUnit="µm" PositionZ="4277.37" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:6" Name="Scene #07"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19116.768" XUnit="µm" Y="7411.05" YUnit="µm" Z="4276.951" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:6" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:6:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:6:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:6:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:6:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="27.90499997" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19116.768" PositionXUnit="µm" PositionY="7411.05" PositionYUnit="µm" PositionZ="4276.951" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="29.59599996" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19116.768" PositionXUnit="µm" PositionY="7411.05" PositionYUnit="µm" PositionZ="4276.951" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="30.05999994" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19116.768" PositionXUnit="µm" PositionY="7411.05" PositionYUnit="µm" PositionZ="4276.951" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="30.36799979" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19116.768" PositionXUnit="µm" PositionY="7411.05" PositionYUnit="µm" PositionZ="4276.951" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:7" Name="Scene #08"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-18713.643" XUnit="µm" Y="7410.7275" YUnit="µm" Z="4276.533" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:7" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:7:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:7:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:7:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:7:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="32.08099985" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-18713.643" PositionXUnit="µm" PositionY="7410.7275" PositionYUnit="µm" PositionZ="4276.533" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="33.7809999" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-18713.643" PositionXUnit="µm" PositionY="7410.7275" PositionYUnit="µm" PositionZ="4276.533" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="34.25199986" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-18713.643" PositionXUnit="µm" PositionY="7410.7275" PositionYUnit="µm" PositionZ="4276.533" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="34.56099987" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-18713.643" PositionXUnit="µm" PositionY="7410.7275" PositionYUnit="µm" PositionZ="4276.533" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:8" Name="Scene #09"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-18713.9655" XUnit="µm" Y="7709.3625" YUnit="µm" Z="4276.743" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:8" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:8:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:8:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:8:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:8:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="36.29699993" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-18713.9655" PositionXUnit="µm" PositionY="7709.3625" PositionYUnit="µm" PositionZ="4276.743" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="37.99199986" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-18713.9655" PositionXUnit="µm" PositionY="7709.3625" PositionYUnit="µm" PositionZ="4276.743" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="38.45899987" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-18713.9655" PositionXUnit="µm" PositionY="7709.3625" PositionYUnit="µm" PositionZ="4276.743" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="38.76499987" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-18713.9655" PositionXUnit="µm" PositionY="7709.3625" PositionYUnit="µm" PositionZ="4276.743" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:9" Name="Scene #10"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19112.5755" XUnit="µm" Y="7709.685" YUnit="µm" Z="4277.162" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:9" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:9:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:9:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:9:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:9:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="40.46799994" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19112.5755" PositionXUnit="µm" PositionY="7709.685" PositionYUnit="µm" PositionZ="4277.162" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="42.148" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19112.5755" PositionXUnit="µm" PositionY="7709.685" PositionYUnit="µm" PositionZ="4277.162" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="42.61299992" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19112.5755" PositionXUnit="µm" PositionY="7709.685" PositionYUnit="µm" PositionZ="4277.162" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="42.91999984" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19112.5755" PositionXUnit="µm" PositionY="7709.685" PositionYUnit="µm" PositionZ="4277.162" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:10" Name="Scene #11"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19514.733" XUnit="µm" Y="7710.0075" YUnit="µm" Z="4277.581" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:10" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:10:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:10:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:10:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:10:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="44.61599994" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19514.733" PositionXUnit="µm" PositionY="7710.0075" PositionYUnit="µm" PositionZ="4277.581" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="46.30299997" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19514.733" PositionXUnit="µm" PositionY="7710.0075" PositionYUnit="µm" PositionZ="4277.581" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="46.77399993" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19514.733" PositionXUnit="µm" PositionY="7710.0075" PositionYUnit="µm" PositionZ="4277.581" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="47.07999992" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19514.733" PositionXUnit="µm" PositionY="7710.0075" PositionYUnit="µm" PositionZ="4277.581" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:11" Name="Scene #12"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19917.5355" XUnit="µm" Y="7710.33" YUnit="µm" Z="4277.999" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:11" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:11:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:11:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:11:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:11:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="48.7809999" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19917.5355" PositionXUnit="µm" PositionY="7710.33" PositionYUnit="µm" PositionZ="4277.999" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="50.49099994" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19917.5355" PositionXUnit="µm" PositionY="7710.33" PositionYUnit="µm" PositionZ="4277.999" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="50.95599985" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19917.5355" PositionXUnit="µm" PositionY="7710.33" PositionYUnit="µm" PositionZ="4277.999" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="51.26399994" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19917.5355" PositionXUnit="µm" PositionY="7710.33" PositionYUnit="µm" PositionZ="4277.999" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:12" Name="Scene #13"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-20320.6605" XUnit="µm" Y="7710.6525" YUnit="µm" Z="4278.418" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:12" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:12:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:12:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:12:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:12:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="52.9849999" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-20320.6605" PositionXUnit="µm" PositionY="7710.6525" PositionYUnit="µm" PositionZ="4278.418" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="54.68999982" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-20320.6605" PositionXUnit="µm" PositionY="7710.6525" PositionYUnit="µm" PositionZ="4278.418" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="55.16100001" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-20320.6605" PositionXUnit="µm" PositionY="7710.6525" PositionYUnit="µm" PositionZ="4278.418" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="55.46899986" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-20320.6605" PositionXUnit="µm" PositionY="7710.6525" PositionYUnit="µm" PositionZ="4278.418" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:13" Name="Scene #14"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-20723.463" XUnit="µm" Y="7710.975" YUnit="µm" Z="4278.837" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:13" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:13:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:13:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:13:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:13:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="57.18599987" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-20723.463" PositionXUnit="µm" PositionY="7710.975" PositionYUnit="µm" PositionZ="4278.837" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="58.87799978" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-20723.463" PositionXUnit="µm" PositionY="7710.975" PositionYUnit="µm" PositionZ="4278.837" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="59.34200001" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-20723.463" PositionXUnit="µm" PositionY="7710.975" PositionYUnit="µm" PositionZ="4278.837" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="59.64699984" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-20723.463" PositionXUnit="µm" PositionY="7710.975" PositionYUnit="µm" PositionZ="4278.837" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:14" Name="Scene #15"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-21126.9105" XUnit="µm" Y="7711.2975" YUnit="µm" Z="4279.256" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:14" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:14:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:14:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:14:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:14:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="61.36599994" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-21126.9105" PositionXUnit="µm" PositionY="7711.2975" PositionYUnit="µm" PositionZ="4279.256" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="63.05299997" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-21126.9105" PositionXUnit="µm" PositionY="7711.2975" PositionYUnit="µm" PositionZ="4279.256" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="63.51599979" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-21126.9105" PositionXUnit="µm" PositionY="7711.2975" PositionYUnit="µm" PositionZ="4279.256" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="63.82499981" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-21126.9105" PositionXUnit="µm" PositionY="7711.2975" PositionYUnit="µm" PositionZ="4279.256" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:15" Name="Scene #16"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-21531.003" XUnit="µm" Y="7711.62" YUnit="µm" Z="4279.675" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:15" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:15:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:15:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:15:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:15:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="65.53399992" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-21531.003" PositionXUnit="µm" PositionY="7711.62" PositionYUnit="µm" PositionZ="4279.675" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="67.2249999" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-21531.003" PositionXUnit="µm" PositionY="7711.62" PositionYUnit="µm" PositionZ="4279.675" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="67.69699979" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-21531.003" PositionXUnit="µm" PositionY="7711.62" PositionYUnit="µm" PositionZ="4279.675" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="68.00399995" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-21531.003" PositionXUnit="µm" PositionY="7711.62" PositionYUnit="µm" PositionZ="4279.675" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:16" Name="Scene #17"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-21531.003" XUnit="µm" Y="8012.835" YUnit="µm" Z="4279.885" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:16" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:16:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:16:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:16:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:16:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="69.74399996" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-21531.003" PositionXUnit="µm" PositionY="8012.835" PositionYUnit="µm" PositionZ="4279.885" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="71.43599987" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-21531.003" PositionXUnit="µm" PositionY="8012.835" PositionYUnit="µm" PositionZ="4279.885" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="71.90699983" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-21531.003" PositionXUnit="µm" PositionY="8012.835" PositionYUnit="µm" PositionZ="4279.885" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="72.21599984" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-21531.003" PositionXUnit="µm" PositionY="8012.835" PositionYUnit="µm" PositionZ="4279.885" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:17" Name="Scene #18"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-21132.0705" XUnit="µm" Y="8012.5125" YUnit="µm" Z="4279.466" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:17" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:17:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:17:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:17:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:17:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="73.91599989" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-21132.0705" PositionXUnit="µm" PositionY="8012.5125" PositionYUnit="µm" PositionZ="4279.466" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="75.61899996" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-21132.0705" PositionXUnit="µm" PositionY="8012.5125" PositionYUnit="µm" PositionZ="4279.466" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="76.08299994" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-21132.0705" PositionXUnit="µm" PositionY="8012.5125" PositionYUnit="µm" PositionZ="4279.466" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="76.38999987" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-21132.0705" PositionXUnit="µm" PositionY="8012.5125" PositionYUnit="µm" PositionZ="4279.466" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:18" Name="Scene #19"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-20728.3005" XUnit="µm" Y="8012.19" YUnit="µm" Z="4279.047" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:18" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:18:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:18:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:18:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:18:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="78.1639998" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-20728.3005" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4279.047" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="79.852" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-20728.3005" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4279.047" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="80.31599998" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-20728.3005" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4279.047" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="80.62399983" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-20728.3005" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4279.047" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:19" Name="Scene #20"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-20325.1755" XUnit="µm" Y="8012.19" YUnit="µm" Z="4278.629" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:19" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:19:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:19:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:19:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:19:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="82.31299996" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-20325.1755" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4278.629" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="84.01499987" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-20325.1755" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4278.629" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="84.48799992" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-20325.1755" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4278.629" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="84.796" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-20325.1755" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4278.629" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:20" Name="Scene #21"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19922.0505" XUnit="µm" Y="8012.19" YUnit="µm" Z="4278.21" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:20" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:20:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:20:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:20:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:20:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="86.55099988" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19922.0505" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4278.21" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="88.2349999" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19922.0505" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4278.21" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="88.7019999" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19922.0505" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4278.21" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="89.0059998" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19922.0505" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4278.21" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:21" Name="Scene #22"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19518.9255" XUnit="µm" Y="8012.19" YUnit="µm" Z="4277.791" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:21" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:21:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:21:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:21:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:21:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="90.79099989" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19518.9255" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4277.791" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="92.48399997" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19518.9255" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4277.791" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="92.96099997" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19518.9255" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4277.791" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="93.26899981" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19518.9255" PositionXUnit="µm" PositionY="8012.19" PositionYUnit="µm" PositionZ="4277.791" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:22" Name="Scene #23"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19116.768" XUnit="µm" Y="8011.8675" YUnit="µm" Z="4277.372" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:22" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:22:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:22:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:22:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:22:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="94.96700001" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19116.768" PositionXUnit="µm" PositionY="8011.8675" PositionYUnit="µm" PositionZ="4277.372" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="96.66599989" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19116.768" PositionXUnit="µm" PositionY="8011.8675" PositionYUnit="µm" PositionZ="4277.372" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="97.13199997" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19116.768" PositionXUnit="µm" PositionY="8011.8675" PositionYUnit="µm" PositionZ="4277.372" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="97.43899989" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19116.768" PositionXUnit="µm" PositionY="8011.8675" PositionYUnit="µm" PositionZ="4277.372" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:23" Name="Scene #24"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-18713.643" XUnit="µm" Y="8011.8675" YUnit="µm" Z="4276.953" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:23" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:23:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:23:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:23:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:23:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="99.24399996" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-18713.643" PositionXUnit="µm" PositionY="8011.8675" PositionYUnit="µm" PositionZ="4276.953" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="100.9359999" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-18713.643" PositionXUnit="µm" PositionY="8011.8675" PositionYUnit="µm" PositionZ="4276.953" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="101.4059999" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-18713.643" PositionXUnit="µm" PositionY="8011.8675" PositionYUnit="µm" PositionZ="4276.953" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="101.7149999" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-18713.643" PositionXUnit="µm" PositionY="8011.8675" PositionYUnit="µm" PositionZ="4276.953" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:24" Name="Scene #25"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-18713.3205" XUnit="µm" Y="8313.405" YUnit="µm" Z="4277.164" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:24" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:24:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:24:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:24:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:24:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="103.4569998" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-18713.3205" PositionXUnit="µm" PositionY="8313.405" PositionYUnit="µm" PositionZ="4277.164" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="105.148" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-18713.3205" PositionXUnit="µm" PositionY="8313.405" PositionYUnit="µm" PositionZ="4277.164" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="105.6179998" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-18713.3205" PositionXUnit="µm" PositionY="8313.405" PositionYUnit="µm" PositionZ="4277.164" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="105.925" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-18713.3205" PositionXUnit="µm" PositionY="8313.405" PositionYUnit="µm" PositionZ="4277.164" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:25" Name="Scene #26"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19111.9305" XUnit="µm" Y="8313.7275" YUnit="µm" Z="4277.583" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:25" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:25:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:25:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:25:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:25:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="107.6099999" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19111.9305" PositionXUnit="µm" PositionY="8313.7275" PositionYUnit="µm" PositionZ="4277.583" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="109.3209999" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19111.9305" PositionXUnit="µm" PositionY="8313.7275" PositionYUnit="µm" PositionZ="4277.583" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="109.793" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19111.9305" PositionXUnit="µm" PositionY="8313.7275" PositionYUnit="µm" PositionZ="4277.583" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="110.1009998" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19111.9305" PositionXUnit="µm" PositionY="8313.7275" PositionYUnit="µm" PositionZ="4277.583" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:26" Name="Scene #27"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19514.088" XUnit="µm" Y="8314.05" YUnit="µm" Z="4278.001" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:26" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:26:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:26:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:26:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:26:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="111.8369999" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19514.088" PositionXUnit="µm" PositionY="8314.05" PositionYUnit="µm" PositionZ="4278.001" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="113.5339999" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19514.088" PositionXUnit="µm" PositionY="8314.05" PositionYUnit="µm" PositionZ="4278.001" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="114.0019999" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19514.088" PositionXUnit="µm" PositionY="8314.05" PositionYUnit="µm" PositionZ="4278.001" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="114.3079998" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19514.088" PositionXUnit="µm" PositionY="8314.05" PositionYUnit="µm" PositionZ="4278.001" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:27" Name="Scene #28"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19916.8905" XUnit="µm" Y="8314.3725" YUnit="µm" Z="4278.42" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:27" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:27:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:27:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:27:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:27:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="116.0309999" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19916.8905" PositionXUnit="µm" PositionY="8314.3725" PositionYUnit="µm" PositionZ="4278.42" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="117.7219999" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19916.8905" PositionXUnit="µm" PositionY="8314.3725" PositionYUnit="µm" PositionZ="4278.42" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="118.1899998" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19916.8905" PositionXUnit="µm" PositionY="8314.3725" PositionYUnit="µm" PositionZ="4278.42" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="118.4989998" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19916.8905" PositionXUnit="µm" PositionY="8314.3725" PositionYUnit="µm" PositionZ="4278.42" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:28" Name="Scene #29"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-20320.0155" XUnit="µm" Y="8314.3725" YUnit="µm" Z="4278.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:28" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:28:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:28:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:28:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:28:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="120.2099998" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-20320.0155" PositionXUnit="µm" PositionY="8314.3725" PositionYUnit="µm" PositionZ="4278.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="121.8909998" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-20320.0155" PositionXUnit="µm" PositionY="8314.3725" PositionYUnit="µm" PositionZ="4278.839" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="122.3539999" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-20320.0155" PositionXUnit="µm" PositionY="8314.3725" PositionYUnit="µm" PositionZ="4278.839" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="122.661" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-20320.0155" PositionXUnit="µm" PositionY="8314.3725" PositionYUnit="µm" PositionZ="4278.839" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:29" Name="Scene #30"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-20722.818" XUnit="µm" Y="8314.695" YUnit="µm" Z="4279.258" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:29" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:29:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:29:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:29:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:29:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="124.3769999" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-20722.818" PositionXUnit="µm" PositionY="8314.695" PositionYUnit="µm" PositionZ="4279.258" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="126.069" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-20722.818" PositionXUnit="µm" PositionY="8314.695" PositionYUnit="µm" PositionZ="4279.258" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="126.5379999" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-20722.818" PositionXUnit="µm" PositionY="8314.695" PositionYUnit="µm" PositionZ="4279.258" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="126.846" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-20722.818" PositionXUnit="µm" PositionY="8314.695" PositionYUnit="µm" PositionZ="4279.258" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:30" Name="Scene #31"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-21126.588" XUnit="µm" Y="8314.695" YUnit="µm" Z="4279.677" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:30" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:30:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:30:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:30:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:30:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="128.5279999" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-21126.588" PositionXUnit="µm" PositionY="8314.695" PositionYUnit="µm" PositionZ="4279.677" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="130.2329998" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-21126.588" PositionXUnit="µm" PositionY="8314.695" PositionYUnit="µm" PositionZ="4279.677" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="130.704" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-21126.588" PositionXUnit="µm" PositionY="8314.695" PositionYUnit="µm" PositionZ="4279.677" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="131.0109999" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-21126.588" PositionXUnit="µm" PositionY="8314.695" PositionYUnit="µm" PositionZ="4279.677" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:31" Name="Scene #32"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-21530.6805" XUnit="µm" Y="8314.695" YUnit="µm" Z="4280.095" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:31" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:31:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:31:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:31:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:31:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="132.7019999" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-21530.6805" PositionXUnit="µm" PositionY="8314.695" PositionYUnit="µm" PositionZ="4280.095" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="134.3809998" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-21530.6805" PositionXUnit="µm" PositionY="8314.695" PositionYUnit="µm" PositionZ="4280.095" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="134.849" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-21530.6805" PositionXUnit="µm" PositionY="8314.695" PositionYUnit="µm" PositionZ="4280.095" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="135.1569998" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-21530.6805" PositionXUnit="µm" PositionY="8314.695" PositionYUnit="µm" PositionZ="4280.095" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:32" Name="Scene #33"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-21530.358" XUnit="µm" Y="8617.5225" YUnit="µm" Z="4280.306" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:32" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:32:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:32:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:32:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:32:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="136.8939998" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-21530.358" PositionXUnit="µm" PositionY="8617.5225" PositionYUnit="µm" PositionZ="4280.306" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="138.6079998" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-21530.358" PositionXUnit="µm" PositionY="8617.5225" PositionYUnit="µm" PositionZ="4280.306" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="139.0779998" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-21530.358" PositionXUnit="µm" PositionY="8617.5225" PositionYUnit="µm" PositionZ="4280.306" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="139.3859999" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-21530.358" PositionXUnit="µm" PositionY="8617.5225" PositionYUnit="µm" PositionZ="4280.306" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:33" Name="Scene #34"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-21131.103" XUnit="µm" Y="8617.5225" YUnit="µm" Z="4279.887" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:33" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:33:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:33:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:33:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:33:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="141.089" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-21131.103" PositionXUnit="µm" PositionY="8617.5225" PositionYUnit="µm" PositionZ="4279.887" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="142.7779999" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-21131.103" PositionXUnit="µm" PositionY="8617.5225" PositionYUnit="µm" PositionZ="4279.887" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="143.2429998" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-21131.103" PositionXUnit="µm" PositionY="8617.5225" PositionYUnit="µm" PositionZ="4279.887" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="143.55" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-21131.103" PositionXUnit="µm" PositionY="8617.5225" PositionYUnit="µm" PositionZ="4279.887" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:34" Name="Scene #35"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-20727.333" XUnit="µm" Y="8617.2" YUnit="µm" Z="4279.468" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:34" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:34:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:34:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:34:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:34:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="145.3109999" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-20727.333" PositionXUnit="µm" PositionY="8617.2" PositionYUnit="µm" PositionZ="4279.468" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="146.9959998" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-20727.333" PositionXUnit="µm" PositionY="8617.2" PositionYUnit="µm" PositionZ="4279.468" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="147.4589999" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-20727.333" PositionXUnit="µm" PositionY="8617.2" PositionYUnit="µm" PositionZ="4279.468" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="147.7659998" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-20727.333" PositionXUnit="µm" PositionY="8617.2" PositionYUnit="µm" PositionZ="4279.468" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:35" Name="Scene #36"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-20324.208" XUnit="µm" Y="8616.8775" YUnit="µm" Z="4279.049" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:35" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:35:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:35:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:35:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:35:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="149.5369999" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-20324.208" PositionXUnit="µm" PositionY="8616.8775" PositionYUnit="µm" PositionZ="4279.049" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="151.224" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-20324.208" PositionXUnit="µm" PositionY="8616.8775" PositionYUnit="µm" PositionZ="4279.049" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="151.6959999" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-20324.208" PositionXUnit="µm" PositionY="8616.8775" PositionYUnit="µm" PositionZ="4279.049" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="152.0009999" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-20324.208" PositionXUnit="µm" PositionY="8616.8775" PositionYUnit="µm" PositionZ="4279.049" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:36" Name="Scene #37"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19921.083" XUnit="µm" Y="8616.8775" YUnit="µm" Z="4278.631" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:36" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:36:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:36:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:36:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:36:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="153.8149998" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19921.083" PositionXUnit="µm" PositionY="8616.8775" PositionYUnit="µm" PositionZ="4278.631" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="155.51" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19921.083" PositionXUnit="µm" PositionY="8616.8775" PositionYUnit="µm" PositionZ="4278.631" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="155.974" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19921.083" PositionXUnit="µm" PositionY="8616.8775" PositionYUnit="µm" PositionZ="4278.631" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="156.2779999" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19921.083" PositionXUnit="µm" PositionY="8616.8775" PositionYUnit="µm" PositionZ="4278.631" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:37" Name="Scene #38"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19517.958" XUnit="µm" Y="8616.555" YUnit="µm" Z="4278.212" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:37" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:37:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:37:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:37:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:37:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="158.053" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19517.958" PositionXUnit="µm" PositionY="8616.555" PositionYUnit="µm" PositionZ="4278.212" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="159.7589998" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19517.958" PositionXUnit="µm" PositionY="8616.555" PositionYUnit="µm" PositionZ="4278.212" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="160.2259998" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19517.958" PositionXUnit="µm" PositionY="8616.555" PositionYUnit="µm" PositionZ="4278.212" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="160.5379999" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19517.958" PositionXUnit="µm" PositionY="8616.555" PositionYUnit="µm" PositionZ="4278.212" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:38" Name="Scene #39"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19115.8005" XUnit="µm" Y="8616.2325" YUnit="µm" Z="4277.793" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:38" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:38:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:38:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:38:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:38:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="162.2329998" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19115.8005" PositionXUnit="µm" PositionY="8616.2325" PositionYUnit="µm" PositionZ="4277.793" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="163.928" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19115.8005" PositionXUnit="µm" PositionY="8616.2325" PositionYUnit="µm" PositionZ="4277.793" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="164.3969998" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19115.8005" PositionXUnit="µm" PositionY="8616.2325" PositionYUnit="µm" PositionZ="4277.793" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="164.7019999" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19115.8005" PositionXUnit="µm" PositionY="8616.2325" PositionYUnit="µm" PositionZ="4277.793" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:39" Name="Scene #40"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-18712.6755" XUnit="µm" Y="8615.91" YUnit="µm" Z="4277.374" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:39" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:39:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:39:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:39:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:39:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="166.5" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-18712.6755" PositionXUnit="µm" PositionY="8615.91" PositionYUnit="µm" PositionZ="4277.374" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="168.2059999" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-18712.6755" PositionXUnit="µm" PositionY="8615.91" PositionYUnit="µm" PositionZ="4277.374" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="168.6689999" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-18712.6755" PositionXUnit="µm" PositionY="8615.91" PositionYUnit="µm" PositionZ="4277.374" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="168.9749999" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-18712.6755" PositionXUnit="µm" PositionY="8615.91" PositionYUnit="µm" PositionZ="4277.374" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:40" Name="Scene #41"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-18712.353" XUnit="µm" Y="8917.4475" YUnit="µm" Z="4277.585" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:40" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:40:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:40:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:40:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:40:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="170.6969998" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-18712.353" PositionXUnit="µm" PositionY="8917.4475" PositionYUnit="µm" PositionZ="4277.585" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="172.411" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-18712.353" PositionXUnit="µm" PositionY="8917.4475" PositionYUnit="µm" PositionZ="4277.585" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="172.8779998" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-18712.353" PositionXUnit="µm" PositionY="8917.4475" PositionYUnit="µm" PositionZ="4277.585" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="173.181" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-18712.353" PositionXUnit="µm" PositionY="8917.4475" PositionYUnit="µm" PositionZ="4277.585" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:41" Name="Scene #42"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19110.963" XUnit="µm" Y="8917.77" YUnit="µm" Z="4278.003" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:41" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:41:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:41:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:41:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:41:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="174.8859999" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19110.963" PositionXUnit="µm" PositionY="8917.77" PositionYUnit="µm" PositionZ="4278.003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="176.579" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19110.963" PositionXUnit="µm" PositionY="8917.77" PositionYUnit="µm" PositionZ="4278.003" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="177.05" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19110.963" PositionXUnit="µm" PositionY="8917.77" PositionYUnit="µm" PositionZ="4278.003" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="177.3599999" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19110.963" PositionXUnit="µm" PositionY="8917.77" PositionYUnit="µm" PositionZ="4278.003" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:42" Name="Scene #43"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19513.1205" XUnit="µm" Y="8918.0925" YUnit="µm" Z="4278.422" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:42" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:42:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:42:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:42:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:42:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="179.0579998" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19513.1205" PositionXUnit="µm" PositionY="8918.0925" PositionYUnit="µm" PositionZ="4278.422" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="180.7529998" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19513.1205" PositionXUnit="µm" PositionY="8918.0925" PositionYUnit="µm" PositionZ="4278.422" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="181.2179999" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19513.1205" PositionXUnit="µm" PositionY="8918.0925" PositionYUnit="µm" PositionZ="4278.422" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="181.5239999" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19513.1205" PositionXUnit="µm" PositionY="8918.0925" PositionYUnit="µm" PositionZ="4278.422" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:43" Name="Scene #44"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-19915.923" XUnit="µm" Y="8918.415" YUnit="µm" Z="4278.841" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:43" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:43:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:43:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:43:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:43:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="183.4619999" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-19915.923" PositionXUnit="µm" PositionY="8918.415" PositionYUnit="µm" PositionZ="4278.841" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="185.1619999" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-19915.923" PositionXUnit="µm" PositionY="8918.415" PositionYUnit="µm" PositionZ="4278.841" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="185.6269999" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-19915.923" PositionXUnit="µm" PositionY="8918.415" PositionYUnit="µm" PositionZ="4278.841" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="185.9319999" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-19915.923" PositionXUnit="µm" PositionY="8918.415" PositionYUnit="µm" PositionZ="4278.841" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:44" Name="Scene #45"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-20319.048" XUnit="µm" Y="8918.7375" YUnit="µm" Z="4279.26" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:44" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:44:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:44:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:44:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:44:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="187.6919999" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-20319.048" PositionXUnit="µm" PositionY="8918.7375" PositionYUnit="µm" PositionZ="4279.26" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="189.3799999" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-20319.048" PositionXUnit="µm" PositionY="8918.7375" PositionYUnit="µm" PositionZ="4279.26" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="189.8449998" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-20319.048" PositionXUnit="µm" PositionY="8918.7375" PositionYUnit="µm" PositionZ="4279.26" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="190.1529999" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-20319.048" PositionXUnit="µm" PositionY="8918.7375" PositionYUnit="µm" PositionZ="4279.26" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:45" Name="Scene #46"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-20721.8505" XUnit="µm" Y="8919.06" YUnit="µm" Z="4279.679" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:45" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:45:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:45:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:45:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:45:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="191.908" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-20721.8505" PositionXUnit="µm" PositionY="8919.06" PositionYUnit="µm" PositionZ="4279.679" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="193.6009998" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-20721.8505" PositionXUnit="µm" PositionY="8919.06" PositionYUnit="µm" PositionZ="4279.679" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="194.0669999" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-20721.8505" PositionXUnit="µm" PositionY="8919.06" PositionYUnit="µm" PositionZ="4279.679" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="194.3709998" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-20721.8505" PositionXUnit="µm" PositionY="8919.06" PositionYUnit="µm" PositionZ="4279.679" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:46" Name="Scene #47"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-21125.6205" XUnit="µm" Y="8919.3825" YUnit="µm" Z="4280.097" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:46" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:46:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:46:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:46:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:46:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="196.2189999" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-21125.6205" PositionXUnit="µm" PositionY="8919.3825" PositionYUnit="µm" PositionZ="4280.097" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="197.9069998" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-21125.6205" PositionXUnit="µm" PositionY="8919.3825" PositionYUnit="µm" PositionZ="4280.097" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="198.3709998" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-21125.6205" PositionXUnit="µm" PositionY="8919.3825" PositionYUnit="µm" PositionZ="4280.097" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="198.6769998" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-21125.6205" PositionXUnit="µm" PositionY="8919.3825" PositionYUnit="µm" PositionZ="4280.097" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:47" Name="Scene #48"
+      AcquisitionDate = 2012-11-25T09:08:25.992
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0:2"
+      StageLabel Name="ScanRegion0" X="-21529.713" XUnit="µm" Y="8919.3825" YUnit="µm" Z="4280.516" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:47" Interleaved="false" PhysicalSizeX="0.3225" PhysicalSizeXUnit="µm" PhysicalSizeY="0.3225" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1388" SizeY="1040" SizeZ="1" Type="uint16"
+        Channel AcquisitionMode="WideField" Fluor="TL Brightfield" ID="Channel:47:0" IlluminationType="Transmitted" Name="RAC" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:47:1" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="-16771841" EmissionWavelength="673" EmissionWavelengthUnit="nm" ExcitationWavelength="650" ExcitationWavelengthUnit="nm" Fluor="Cy5" ID="Channel:47:2" IlluminationType="Epifluorescence" Name="Cy5" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:47:3" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="200.3869998" DeltaTUnit="s" ExposureTime="1" ExposureTimeUnit="ms" PositionX="-21529.713" PositionXUnit="µm" PositionY="8919.3825" PositionYUnit="µm" PositionZ="4280.516" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane DeltaT="202.0799999" DeltaTUnit="s" ExposureTime="100" ExposureTimeUnit="ms" PositionX="-21529.713" PositionXUnit="µm" PositionY="8919.3825" PositionYUnit="µm" PositionZ="4280.516" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane DeltaT="202.546" DeltaTUnit="s" ExposureTime="200" ExposureTimeUnit="ms" PositionX="-21529.713" PositionXUnit="µm" PositionY="8919.3825" PositionYUnit="µm" PositionZ="4280.516" PositionZUnit="µm" TheC="2" TheT="0" TheZ="0"
+        Plane DeltaT="202.8529999" DeltaTUnit="s" ExposureTime="5" ExposureTimeUnit="ms" PositionX="-21529.713" PositionXUnit="µm" PositionY="8919.3825" PositionYUnit="µm" PositionZ="4280.516" PositionZUnit="µm" TheC="3" TheT="0" TheZ="0"
+    Image ID="Image:48" Name="label image"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:48" Interleaved="true" SignificantBits="12" SizeC="3" SizeT="1" SizeX="544" SizeY="699" SizeZ="1" Type="uint16"
+        Channel ID="Channel:48:0" SamplesPerPixel="3"
+          LightPath
+        MetadataOnly
+        Plane TheC="0" TheT="0" TheZ="0"

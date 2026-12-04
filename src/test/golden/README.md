@@ -41,8 +41,15 @@ are covered too. Timings are not part of the snapshot: they go to `target/golden
 
 ## Corpus
 
-[`corpus.txt`](corpus.txt) lists the files, in three cumulative tiers: `small` (about 1.3 GB,
-covering all features), `medium` (files up to about 1 GB) and `full` (about 45 GB). Files are
+[`corpus.txt`](corpus.txt) lists the files, in three cumulative tiers, all with golden snapshots:
+
+| Tier | Files | Download |
+|---|---|---|
+| `small` | 62, covering all features | 1.2 GB |
+| `medium` | 84, files up to about 1 GB | 8.8 GB |
+| `full` | 93, all the files of `CompareReader` | 33 GB |
+
+Once the files are downloaded, `small` runs in about 25 s and `full` in about 4 minutes. Files are
 downloaded on first use into `~/CachedSamples`, the folder `CompareReader` already uses.
 
 ## Running

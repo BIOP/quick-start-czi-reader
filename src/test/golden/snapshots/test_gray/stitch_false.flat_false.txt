@@ -1,0 +1,737 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: test_gray.czi
+config: autostitch=false stitchscenes=false flattenResolutions=false
+seriesCount: 36
+usedFiles: [test_gray.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/1 (core index 0)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=0, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=c131a8a827e004fe [682,682 301x203]=c1cdb46444419ba0 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 1 resolution 0/1 (core index 1)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=1, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=c131a8a827e004fe [682,682 301x203]=c1cdb46444419ba0 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 2 resolution 0/1 (core index 2)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=2, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=c131a8a827e004fe [682,682 301x203]=c1cdb46444419ba0 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 3 resolution 0/1 (core index 3)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=3, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=c131a8a827e004fe [682,682 301x203]=c1cdb46444419ba0 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 4 resolution 0/1 (core index 4)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=4, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=84ffdb69cfadfc27 [682,682 301x203]=5f29695c1ecc681c lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 5 resolution 0/1 (core index 5)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=5, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=84ffdb69cfadfc27 [682,682 301x203]=5f29695c1ecc681c lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 6 resolution 0/1 (core index 6)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=6, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=84ffdb69cfadfc27 [682,682 301x203]=5f29695c1ecc681c lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 7 resolution 0/1 (core index 7)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=7, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=84ffdb69cfadfc27 [682,682 301x203]=5f29695c1ecc681c lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 8 resolution 0/1 (core index 8)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=8, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=e8fa613b7a78de2d [682,682 301x203]=469d574f2a2b9cdc lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 9 resolution 0/1 (core index 9)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=9, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=e8fa613b7a78de2d [682,682 301x203]=469d574f2a2b9cdc lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 10 resolution 0/1 (core index 10)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=10, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=e8fa613b7a78de2d [682,682 301x203]=469d574f2a2b9cdc lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 11 resolution 0/1 (core index 11)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=11, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=e8fa613b7a78de2d [682,682 301x203]=469d574f2a2b9cdc lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 12 resolution 0/1 (core index 12)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=12, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=1a0aa6d3ac66a0d1 [682,682 301x203]=d00707ccc70fe7cc lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 13 resolution 0/1 (core index 13)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=13, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=1a0aa6d3ac66a0d1 [682,682 301x203]=d00707ccc70fe7cc lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 14 resolution 0/1 (core index 14)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=14, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=1a0aa6d3ac66a0d1 [682,682 301x203]=d00707ccc70fe7cc lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 15 resolution 0/1 (core index 15)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=15, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=1a0aa6d3ac66a0d1 [682,682 301x203]=d00707ccc70fe7cc lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 16 resolution 0/1 (core index 16)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=16, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=f298aaf472e5e99c [682,682 301x203]=8941a8a9853d7a61 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 17 resolution 0/1 (core index 17)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=17, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=f298aaf472e5e99c [682,682 301x203]=8941a8a9853d7a61 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 18 resolution 0/1 (core index 18)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=18, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=f298aaf472e5e99c [682,682 301x203]=8941a8a9853d7a61 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 19 resolution 0/1 (core index 19)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=19, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=f298aaf472e5e99c [682,682 301x203]=8941a8a9853d7a61 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 20 resolution 0/1 (core index 20)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=20, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=eac4243fbb382e9e [682,682 301x203]=96af8607564d461b lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 21 resolution 0/1 (core index 21)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=21, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=eac4243fbb382e9e [682,682 301x203]=96af8607564d461b lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 22 resolution 0/1 (core index 22)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=22, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=eac4243fbb382e9e [682,682 301x203]=96af8607564d461b lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 23 resolution 0/1 (core index 23)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=23, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=eac4243fbb382e9e [682,682 301x203]=96af8607564d461b lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 24 resolution 0/1 (core index 24)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=24, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=b318d7018064045c [682,682 301x203]=31db76987d9128f3 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 25 resolution 0/1 (core index 25)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=25, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=b318d7018064045c [682,682 301x203]=31db76987d9128f3 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 26 resolution 0/1 (core index 26)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=26, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=b318d7018064045c [682,682 301x203]=31db76987d9128f3 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 27 resolution 0/1 (core index 27)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=27, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=b318d7018064045c [682,682 301x203]=31db76987d9128f3 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 28 resolution 0/1 (core index 28)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=28, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=55f9da31f7989f00 [682,682 301x203]=93ad47f166abe4fb lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 29 resolution 0/1 (core index 29)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=29, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=55f9da31f7989f00 [682,682 301x203]=93ad47f166abe4fb lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 30 resolution 0/1 (core index 30)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=30, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=55f9da31f7989f00 [682,682 301x203]=93ad47f166abe4fb lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 31 resolution 0/1 (core index 31)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=31, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=55f9da31f7989f00 [682,682 301x203]=93ad47f166abe4fb lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 32 resolution 0/1 (core index 32)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=32, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=84da51ef442afd95 [682,682 301x203]=8fe2d6e4ca8a4d49 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 33 resolution 0/1 (core index 33)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=33, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=84da51ef442afd95 [682,682 301x203]=8fe2d6e4ca8a4d49 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 34 resolution 0/1 (core index 34)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=34, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=84da51ef442afd95 [682,682 301x203]=8fe2d6e4ca8a4d49 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 35 resolution 0/1 (core index 35)
+  size: X=2048 Y=2048 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=2048x2048 fillColor=0
+  czi.dimensions: {M=35, PY=1, S=0}
+  plane 0 (z=0 c=0 t=0) [0,0 2048x2048]=84da51ef442afd95 [682,682 301x203]=8fe2d6e4ca8a4d49 lut8=null lut16=null
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 28 entries, hash 9e6bccbf4db5ef48
+
+== OME-XML
+  OME
+    Experimenter ID="Experimenter:0"
+    Instrument ID="Instrument:0"
+    Image ID="Image:0" Name="Scene #01"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="0" XUnit="reference frame" Y="0" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:0:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="0" PositionXUnit="reference frame" PositionY="0" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:1" Name="Scene #02"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="2048" XUnit="reference frame" Y="0" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:1:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="2048" PositionXUnit="reference frame" PositionY="0" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:2" Name="Scene #03"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="0" XUnit="reference frame" Y="2048" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:2" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:2:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="0" PositionXUnit="reference frame" PositionY="2048" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:3" Name="Scene #04"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="2048" XUnit="reference frame" Y="2048" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:3" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:3:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="2048" PositionXUnit="reference frame" PositionY="2048" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:4" Name="Scene #05"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="0" XUnit="reference frame" Y="900" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:4" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:4:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="0" PositionXUnit="reference frame" PositionY="900" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:5" Name="Scene #06"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="2048" XUnit="reference frame" Y="900" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:5" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:5:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="2048" PositionXUnit="reference frame" PositionY="900" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:6" Name="Scene #07"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="0" XUnit="reference frame" Y="2948" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:6" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:6:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="0" PositionXUnit="reference frame" PositionY="2948" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:7" Name="Scene #08"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="2048" XUnit="reference frame" Y="2948" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:7" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:7:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="2048" PositionXUnit="reference frame" PositionY="2948" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:8" Name="Scene #09"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="0" XUnit="reference frame" Y="1800" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:8" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:8:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="0" PositionXUnit="reference frame" PositionY="1800" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:9" Name="Scene #10"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="2048" XUnit="reference frame" Y="1800" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:9" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:9:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="2048" PositionXUnit="reference frame" PositionY="1800" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:10" Name="Scene #11"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="0" XUnit="reference frame" Y="3848" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:10" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:10:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="0" PositionXUnit="reference frame" PositionY="3848" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:11" Name="Scene #12"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="2048" XUnit="reference frame" Y="3848" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:11" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:11:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="2048" PositionXUnit="reference frame" PositionY="3848" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:12" Name="Scene #13"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="300" XUnit="reference frame" Y="0" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:12" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:12:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="300" PositionXUnit="reference frame" PositionY="0" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:13" Name="Scene #14"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="2348" XUnit="reference frame" Y="0" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:13" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:13:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="2348" PositionXUnit="reference frame" PositionY="0" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:14" Name="Scene #15"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="4396" XUnit="reference frame" Y="0" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:14" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:14:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="4396" PositionXUnit="reference frame" PositionY="0" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:15" Name="Scene #16"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="6444" XUnit="reference frame" Y="0" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:15" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:15:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="6444" PositionXUnit="reference frame" PositionY="0" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:16" Name="Scene #17"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="300" XUnit="reference frame" Y="900" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:16" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:16:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="300" PositionXUnit="reference frame" PositionY="900" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:17" Name="Scene #18"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="2348" XUnit="reference frame" Y="900" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:17" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:17:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="2348" PositionXUnit="reference frame" PositionY="900" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:18" Name="Scene #19"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="4396" XUnit="reference frame" Y="900" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:18" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:18:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="4396" PositionXUnit="reference frame" PositionY="900" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:19" Name="Scene #20"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="6444" XUnit="reference frame" Y="900" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:19" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:19:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="6444" PositionXUnit="reference frame" PositionY="900" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:20" Name="Scene #21"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="300" XUnit="reference frame" Y="1800" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:20" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:20:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="300" PositionXUnit="reference frame" PositionY="1800" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:21" Name="Scene #22"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="2348" XUnit="reference frame" Y="1800" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:21" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:21:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="2348" PositionXUnit="reference frame" PositionY="1800" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:22" Name="Scene #23"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="4396" XUnit="reference frame" Y="1800" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:22" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:22:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="4396" PositionXUnit="reference frame" PositionY="1800" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:23" Name="Scene #24"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="6444" XUnit="reference frame" Y="1800" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:23" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:23:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="6444" PositionXUnit="reference frame" PositionY="1800" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:24" Name="Scene #25"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="600" XUnit="reference frame" Y="0" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:24" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:24:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="600" PositionXUnit="reference frame" PositionY="0" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:25" Name="Scene #26"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="2648" XUnit="reference frame" Y="0" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:25" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:25:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="2648" PositionXUnit="reference frame" PositionY="0" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:26" Name="Scene #27"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="4696" XUnit="reference frame" Y="0" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:26" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:26:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="4696" PositionXUnit="reference frame" PositionY="0" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:27" Name="Scene #28"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="6744" XUnit="reference frame" Y="0" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:27" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:27:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="6744" PositionXUnit="reference frame" PositionY="0" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:28" Name="Scene #29"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="600" XUnit="reference frame" Y="900" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:28" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:28:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="600" PositionXUnit="reference frame" PositionY="900" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:29" Name="Scene #30"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="2648" XUnit="reference frame" Y="900" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:29" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:29:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="2648" PositionXUnit="reference frame" PositionY="900" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:30" Name="Scene #31"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="4696" XUnit="reference frame" Y="900" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:30" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:30:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="4696" PositionXUnit="reference frame" PositionY="900" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:31" Name="Scene #32"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="6744" XUnit="reference frame" Y="900" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:31" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:31:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="6744" PositionXUnit="reference frame" PositionY="900" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:32" Name="Scene #33"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="600" XUnit="reference frame" Y="1800" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:32" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:32:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="600" PositionXUnit="reference frame" PositionY="1800" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:33" Name="Scene #34"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="2648" XUnit="reference frame" Y="1800" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:33" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:33:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="2648" PositionXUnit="reference frame" PositionY="1800" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:34" Name="Scene #35"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="4696" XUnit="reference frame" Y="1800" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:34" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:34:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="4696" PositionXUnit="reference frame" PositionY="1800" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"
+    Image ID="Image:35" Name="Scene #36"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      StageLabel Name="Scene position #0" X="6744" XUnit="reference frame" Y="1800" YUnit="reference frame"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:35" Interleaved="false" SignificantBits="16" SizeC="1" SizeT="1" SizeX="2048" SizeY="2048" SizeZ="1" Type="uint16"
+        Channel ID="Channel:35:0" Name="" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane DeltaT="0" DeltaTUnit="s" PositionX="6744" PositionXUnit="reference frame" PositionY="1800" PositionYUnit="reference frame" TheC="0" TheT="0" TheZ="0"

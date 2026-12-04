@@ -1,0 +1,1454 @@
+# Golden snapshot of ZeissQuickStartCZIReader, see src/test/golden/README.md
+file: 2021-02-25-tulip_unprocessed-Airyscan.czi
+config: autostitch=true stitchscenes=false flattenResolutions=false
+seriesCount: 32
+usedFiles: [2021-02-25-tulip_unprocessed-Airyscan.czi]
+latticeLightSheet: false
+labels.rotation: null
+labels.illumination: null
+labels.phase: null
+
+== series 0 resolution 0/1 (core index 0)
+  size: X=1024 Y=1024 Z=21 C=2 T=1 effectiveSizeC=2 rgbChannelCount=1 imageCount=42
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=0, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=9a909d47611fe5b4 [341,341 301x203]=1d1485bb19a5ed81 lut8=null lut16=ad5bc545f9e77edf
+  plane 21 (z=10 c=1 t=0) [0,0 1024x1024]=0965b990eb307421 [341,341 301x203]=eefc6b9734903e53 lut8=null lut16=ad5bc545f9e77edf
+  plane 41 (z=20 c=1 t=0) [0,0 1024x1024]=544178cd94541d24 [341,341 301x203]=2a36f2d4e64a7b56 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 1 resolution 0/1 (core index 1)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=1, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=91bba83eee6f1ea0 [341,341 301x203]=8dd83f2fda14f81b lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=8bc74869f4de07b9 [341,341 301x203]=a6d680746dde566f lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=7875d0bc7c9e141d [341,341 301x203]=362b148e0b4866b4 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 2 resolution 0/1 (core index 2)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=2, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=e6949e82f38507ba [341,341 301x203]=29aa91c5e40c8e6e lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=1c8ad5f886527acb [341,341 301x203]=ecfa016c0ebe45f2 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=6463e6bc6d7c8107 [341,341 301x203]=b6e74c8d323b7d42 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 3 resolution 0/1 (core index 3)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=3, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=851062259e124d82 [341,341 301x203]=88f634520e267f91 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=7a9b958eafca7b4e [341,341 301x203]=12214c0aa0540593 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=763bf0f4faf6ecb7 [341,341 301x203]=08238f1c87afe2b3 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 4 resolution 0/1 (core index 4)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=4, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=1744c43e5d4aafa3 [341,341 301x203]=a89eb372a14f5fce lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=6e21560fad4235d8 [341,341 301x203]=edb2635dcc6f29b6 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=c788976b86ecb007 [341,341 301x203]=eb4ba6a1a80f5a1c lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 5 resolution 0/1 (core index 5)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=5, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=4c6ee70877309c94 [341,341 301x203]=4c1e99f49072e29a lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=07954838761d1843 [341,341 301x203]=8fca892e7126a13b lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=689991c466d8665f [341,341 301x203]=7066a8a20ecb1cc6 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 6 resolution 0/1 (core index 6)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=6, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=9e08c400d64722af [341,341 301x203]=fded4806a525289f lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=5f75460467e6765e [341,341 301x203]=72639ae4aff5d40a lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=0866d9e29e4cd893 [341,341 301x203]=5d205b1a3a71e3d4 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 7 resolution 0/1 (core index 7)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=7, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=876dc7b3dbb4717b [341,341 301x203]=465bfefd0926fe10 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=eb5f099243ccc5ec [341,341 301x203]=48e4f7211b23c8a8 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=07ea32e481f09195 [341,341 301x203]=4d7ef71719654bbf lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 8 resolution 0/1 (core index 8)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=8, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=4528d8be30952c80 [341,341 301x203]=1b8040b8ede9ae7a lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=fc36e5132a5feb35 [341,341 301x203]=0f0a1268a0077f06 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=3c0401631888dbb9 [341,341 301x203]=63b0ea88c28e232f lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 9 resolution 0/1 (core index 9)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=9, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=090730e72a2f2283 [341,341 301x203]=bdc62da12e391173 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=e7923ae16a9e4cbd [341,341 301x203]=bda9b3a4ed04457c lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=3b37b4aa548aa55e [341,341 301x203]=9df8e94dcd75f31d lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 10 resolution 0/1 (core index 10)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=10, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=dd436b1f4db9320a [341,341 301x203]=fa19e9d0b5a8780f lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=9a4de536484280de [341,341 301x203]=db91d87f3f76f79e lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=a322830e001a36d4 [341,341 301x203]=85ba537be026ac04 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 11 resolution 0/1 (core index 11)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=11, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=0ea90d7ecb0b2fe6 [341,341 301x203]=9d30ae49ef596be8 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=e0bc8ff3185704b6 [341,341 301x203]=64c480609aee8142 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=127180b32a572e93 [341,341 301x203]=8ddc124048fcee3f lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 12 resolution 0/1 (core index 12)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=12, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=ce5a1fb5c12e208e [341,341 301x203]=710e871961ccba7e lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=d2b77efe52b5d31f [341,341 301x203]=80d276d7d5ae5b19 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=801fdc34af383cd2 [341,341 301x203]=74738a059dad58d2 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 13 resolution 0/1 (core index 13)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=13, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=4a800d0494a3c1dc [341,341 301x203]=dabdd435d6d88f49 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=4d42a21719b1b508 [341,341 301x203]=4725dbebddb5eaca lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=be06cbf0e5ca404c [341,341 301x203]=e5c42dbb0e7297a8 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 14 resolution 0/1 (core index 14)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=14, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=3d0395ebae433f37 [341,341 301x203]=0dbb1ed9680d92ac lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=2d317ba70629fd1b [341,341 301x203]=fbc1fc1bbe8aa921 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=0ad3b8cc8c1d2114 [341,341 301x203]=e514184f3ccf4e0d lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 15 resolution 0/1 (core index 15)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=15, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=facf12c7555b7ac1 [341,341 301x203]=117a3911db6b5554 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=6b0287aa829beadd [341,341 301x203]=73cf7e97935861cc lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=379a56bbb627600a [341,341 301x203]=c1402475e6855948 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 16 resolution 0/1 (core index 16)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=16, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=cac06b93af075806 [341,341 301x203]=a39c94acda38be00 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=922c6c0d4ce55521 [341,341 301x203]=48600a4691ee91a9 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=704cb41cb1312f09 [341,341 301x203]=2f2489555b6c913c lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 17 resolution 0/1 (core index 17)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=17, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=67bcc9a454a011ff [341,341 301x203]=3a45048ad033ddf5 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=849f2b5c4c26ec50 [341,341 301x203]=e53c9f15c919ec32 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=571962ff5ed678a9 [341,341 301x203]=eba4db3a246d2627 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 18 resolution 0/1 (core index 18)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=18, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=cdd9af6fb2a30d25 [341,341 301x203]=cada480bb3956c49 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=35f76918b9e86a2b [341,341 301x203]=6bd0fefbff1330c2 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=e372f5eadb88c399 [341,341 301x203]=e3390c914f92f814 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 19 resolution 0/1 (core index 19)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=19, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=67574fe3fa26466e [341,341 301x203]=8003d51ce540339b lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=2691e9e477d4381a [341,341 301x203]=2c1294043566e2d6 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=1bed791f1e70b3fa [341,341 301x203]=447420f4cd8396ba lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 20 resolution 0/1 (core index 20)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=20, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=fe49d0461e669153 [341,341 301x203]=301969e4747d6102 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=78e8860ff94699d2 [341,341 301x203]=134df7a3fb240460 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=7ddf5c1749e170de [341,341 301x203]=25eb99c57096edbc lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 21 resolution 0/1 (core index 21)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=21, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=c91479fb2a836349 [341,341 301x203]=be46976ae0d85b82 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=d2b8b7d66fc393ea [341,341 301x203]=46472ccf22ee1838 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=a3af8e9b4d9e896f [341,341 301x203]=8377a0986b64c1bc lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 22 resolution 0/1 (core index 22)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=22, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=8fab7e992a71ff88 [341,341 301x203]=077928c013bda4c7 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=c344aca9585980c6 [341,341 301x203]=1f29077d9f05cfd8 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=4a789d5030326cda [341,341 301x203]=61ac44666a48eaf0 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 23 resolution 0/1 (core index 23)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=23, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=68d86e18a3e113f9 [341,341 301x203]=bd087ffc72569142 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=b737e87e47739dbf [341,341 301x203]=95a8e052deab9cc5 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=3b5ecf726adc590c [341,341 301x203]=f9112b9e944e9354 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 24 resolution 0/1 (core index 24)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=24, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=27858911bd9cc936 [341,341 301x203]=8c0497d19d900972 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=0d9e90b0fbf393e9 [341,341 301x203]=022a9695585528a3 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=121093d2f13e350a [341,341 301x203]=f771d5493dd0f1e0 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 25 resolution 0/1 (core index 25)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=25, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=91731f58a4b373da [341,341 301x203]=fbea9159b5bd1ea0 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=a041eff4e972f727 [341,341 301x203]=ebdf01ccbbdfe72a lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=ab0db259001f5050 [341,341 301x203]=04aa0ddc532fca59 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 26 resolution 0/1 (core index 26)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=26, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=b7f722727d2fa039 [341,341 301x203]=2328c74f1ce08c17 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=0d906859af3fbee2 [341,341 301x203]=545b9d5e3a21be2a lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=b61c182dcb274f53 [341,341 301x203]=7b8f787e9c183ace lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 27 resolution 0/1 (core index 27)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=27, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=334aed80cc0a3001 [341,341 301x203]=db23fd638d1642a2 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=922d65ed1e2b5376 [341,341 301x203]=3445b9af9f75f89c lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=64c6c00733113625 [341,341 301x203]=54dd505aa130ecb2 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 28 resolution 0/1 (core index 28)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=28, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=1550a856254d1876 [341,341 301x203]=995f928656f08c37 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=914483a62f7afd1c [341,341 301x203]=84e161060de4aa28 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=5de042b641b48128 [341,341 301x203]=d7cbb805e44d9226 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 29 resolution 0/1 (core index 29)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=29, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=700d59aa8a6665e0 [341,341 301x203]=de53a2c7e7e7659f lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=6fcb5856fba96759 [341,341 301x203]=ad94510fca065036 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=6af08bc02351e351 [341,341 301x203]=cad7daf3ce68f593 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 30 resolution 0/1 (core index 30)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=30, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=7a96d521f463a3c5 [341,341 301x203]=0e3d6bca379eb463 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=2ed6849176164678 [341,341 301x203]=2e661a64fb2c5a74 lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=131e639c39fced30 [341,341 301x203]=353eb695f4ebdb40 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== series 31 resolution 0/1 (core index 31)
+  size: X=1024 Y=1024 Z=21 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=21
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  dimensionOrder=XYCZT orderCertain=true thumbnail=false
+  optimalTile=1024x1024 fillColor=0
+  czi.dimensions: {B=0, H=31, PY=1, V=0}
+  plane 0 (z=0 c=0 t=0) [0,0 1024x1024]=a3b798267a799b7d [341,341 301x203]=102b1bfaabf165e3 lut8=null lut16=ad5bc545f9e77edf
+  plane 10 (z=10 c=0 t=0) [0,0 1024x1024]=6393bcda17a1afea [341,341 301x203]=2f815ef1928821af lut8=null lut16=ad5bc545f9e77edf
+  plane 20 (z=20 c=0 t=0) [0,0 1024x1024]=2aff4dd169cbe733 [341,341 301x203]=ca9a44c42408d2a7 lut8=null lut16=ad5bc545f9e77edf
+  callerBuffer: consistent
+  copy from series 0: same pixels
+  copy from here: same pixels
+
+== original metadata
+  global: 290 entries, hash fa75ef27374123cb
+
+== OME-XML
+  OME
+    Experimenter ID="Experimenter:0" UserName="LSM User"
+    Instrument ID="Instrument:0"
+      Microscope
+      Detector AmplificationGain="1" Gain="1" ID="Detector:0:0" Model="" Type="Other" Zoom="1"
+      Objective ID="Objective:0" Immersion="Oil" LensNA="1.4" Model="Plan-Apochromat 63x/1.4 Oil DIC M27" NominalMagnification="63"
+      FilterSet ID="FilterSet:0:0:0"
+        EmissionFilterRef ID="Filter:0:0:0"
+      Filter ID="Filter:0:0:0"
+    Image ID="Image:0" Name="Scene #01"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:0" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="2" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:0:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        Channel Color="-1" ID="Channel:0:1" Name="ChA#" SamplesPerPixel="1"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="1" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="1" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="1" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="1" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="1" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="1" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="1" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="1" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="1" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="1" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="1" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="1" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="1" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="1" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="1" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="1" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="1" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="1" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="1" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="1" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="1" TheT="0" TheZ="20"
+    Image ID="Image:1" Name="Scene #02"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:1:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:2" Name="Scene #03"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:2" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:2:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:3" Name="Scene #04"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:3" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:3:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:4" Name="Scene #05"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:4" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:4:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:5" Name="Scene #06"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:5" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:5:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:6" Name="Scene #07"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:6" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:6:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:7" Name="Scene #08"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:7" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:7:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:8" Name="Scene #09"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:8" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:8:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:9" Name="Scene #10"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:9" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:9:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:10" Name="Scene #11"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:10" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:10:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:11" Name="Scene #12"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:11" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:11:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:12" Name="Scene #13"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:12" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:12:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:13" Name="Scene #14"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:13" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:13:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:14" Name="Scene #15"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:14" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:14:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:15" Name="Scene #16"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:15" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:15:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:16" Name="Scene #17"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:16" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:16:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:17" Name="Scene #18"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:17" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:17:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:18" Name="Scene #19"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:18" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:18:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:19" Name="Scene #20"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:19" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:19:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:20" Name="Scene #21"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:20" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:20:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:21" Name="Scene #22"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:21" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:21:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:22" Name="Scene #23"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:22" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:22:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:23" Name="Scene #24"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:23" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:23:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:24" Name="Scene #25"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:24" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:24:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:25" Name="Scene #26"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:25" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:25:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:26" Name="Scene #27"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:26" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:26:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:27" Name="Scene #28"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:27" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:27:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:28" Name="Scene #29"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:28" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:28:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:29" Name="Scene #30"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:29" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:29:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:30" Name="Scene #31"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:30" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:30:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
+    Image ID="Image:31" Name="Scene #32"
+      ExperimenterRef ID="Experimenter:0"
+      InstrumentRef ID="Instrument:0"
+      ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
+      StageLabel Name="Scene position #0" X="-33280.5" XUnit="µm" Y="1262.37" YUnit="µm" Z="705.839" ZUnit="µm"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:31" Interleaved="false" PhysicalSizeX="0.04392940852" PhysicalSizeXUnit="µm" PhysicalSizeY="0.04392940852" PhysicalSizeYUnit="µm" PhysicalSizeZ="0.1867357339" PhysicalSizeZUnit="µm" SignificantBits="16" SizeC="1" SizeT="1" SizeX="1024" SizeY="1024" SizeZ="21" Type="uint16"
+        Channel AcquisitionMode="LaserScanningConfocalMicroscopy" Color="-1" EmissionWavelength="522.5" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" ID="Channel:31:0" IlluminationType="Epifluorescence" Name="ChA" SamplesPerPixel="1"
+          DetectorSettings Binning="1x1" ID="Detector:0:0"
+          LightPath
+        MetadataOnly
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="705.839" PositionZUnit="µm" TheC="0" TheT="0" TheZ="0"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.0257357" PositionZUnit="µm" TheC="0" TheT="0" TheZ="1"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.2124715" PositionZUnit="µm" TheC="0" TheT="0" TheZ="2"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.3992072" PositionZUnit="µm" TheC="0" TheT="0" TheZ="3"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.5859429" PositionZUnit="µm" TheC="0" TheT="0" TheZ="4"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.7726787" PositionZUnit="µm" TheC="0" TheT="0" TheZ="5"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="706.9594144" PositionZUnit="µm" TheC="0" TheT="0" TheZ="6"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.1461501" PositionZUnit="µm" TheC="0" TheT="0" TheZ="7"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.3328859" PositionZUnit="µm" TheC="0" TheT="0" TheZ="8"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.5196216" PositionZUnit="µm" TheC="0" TheT="0" TheZ="9"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.7063573" PositionZUnit="µm" TheC="0" TheT="0" TheZ="10"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="707.8930931" PositionZUnit="µm" TheC="0" TheT="0" TheZ="11"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.0798288" PositionZUnit="µm" TheC="0" TheT="0" TheZ="12"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.2665645" PositionZUnit="µm" TheC="0" TheT="0" TheZ="13"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.4533003" PositionZUnit="µm" TheC="0" TheT="0" TheZ="14"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.640036" PositionZUnit="µm" TheC="0" TheT="0" TheZ="15"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="708.8267717" PositionZUnit="µm" TheC="0" TheT="0" TheZ="16"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.0135075" PositionZUnit="µm" TheC="0" TheT="0" TheZ="17"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.2002432" PositionZUnit="µm" TheC="0" TheT="0" TheZ="18"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.3869789" PositionZUnit="µm" TheC="0" TheT="0" TheZ="19"
+        Plane PositionX="-33280.5" PositionXUnit="µm" PositionY="1262.37" PositionYUnit="µm" PositionZ="709.5737147" PositionZUnit="µm" TheC="0" TheT="0" TheZ="20"
