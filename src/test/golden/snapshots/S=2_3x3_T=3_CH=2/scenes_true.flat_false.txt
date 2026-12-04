@@ -30,7 +30,7 @@ labels.phase: null
   plane 3 (z=0 c=1 t=1) [0,0 512x512]=18275785e5982e74 [22692,192 512x512]=2e000fa7e85759c7(uniform 0) [45384,384 512x512]=f6adda9c17d2acd9 [15298,298 301x203]=bc38c77c76a22a66(uniform 0) lut8=c3924f38abca80bb lut16=null
   plane 5 (z=0 c=1 t=2) [0,0 512x512]=9e98ce0c6f739d91 [22692,192 512x512]=2e000fa7e85759c7(uniform 0) [45384,384 512x512]=c8ac2dba49ae4c3b [15298,298 301x203]=bc38c77c76a22a66(uniform 0) lut8=c3924f38abca80bb lut16=null
   copy from series 0: same pixels
-  copy from here: ERROR java.lang.IllegalArgumentException: Invalid resolution: 1
+  copy from here: same pixels
 
 == original metadata
   global: 10987 entries, hash c42b9f0096df8440

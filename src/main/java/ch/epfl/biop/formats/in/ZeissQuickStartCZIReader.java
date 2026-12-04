@@ -407,8 +407,12 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         this.indexedAsRGB = that.indexedAsRGB;
         this.normalizeData = that.normalizeData;
 
-        // Set state, just in case
-        this.setCoreIndex(that.getCoreIndex());
+        // Same position as the original. Not with setCoreIndex: FormatReader computes the resolution level
+        // from the current (series, resolution) pair, which is (0, 0) here, and the copy would end up at
+        // the right core index but with resolution 0, unable to change resolution level
+        this.series = that.series;
+        this.resolution = that.resolution;
+        this.coreIndex = that.coreIndex;
     }
 
     /* @see loci.formats.IFormatReader#close(boolean) */

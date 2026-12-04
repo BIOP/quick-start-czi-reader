@@ -28,7 +28,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1472x1722]=7e8bccda43689d09 [490,574 301x203]=58163d5a6802e833 lut8=69c13e0a3707e0be lut16=null
   callerBuffer: consistent
   copy from series 0: same pixels
-  copy from here: ERROR loci.formats.FormatException: Invalid tile size: x=0, y=0, w=1472, h=1722
+  copy from here: same pixels
 
 == series 0 resolution 2/3 (core index 2)
   size: X=736 Y=861 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
@@ -39,7 +39,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 736x861]=ffb696b6fad79199 [245,287 301x203]=4d24dfd93c1a760e lut8=69c13e0a3707e0be lut16=null
   callerBuffer: consistent
   copy from series 0: same pixels
-  copy from here: ERROR java.lang.IllegalArgumentException: Invalid resolution: 2
+  copy from here: same pixels
 
 == series 1 resolution 0/3 (core index 3)
   size: X=2944 Y=3444 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
@@ -61,7 +61,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1472x1722]=76a4dbf8ab59a378 [490,574 301x203]=c5b185cb17d5dccd lut8=69c13e0a3707e0be lut16=null
   callerBuffer: consistent
   copy from series 0: same pixels
-  copy from here: ERROR loci.formats.FormatException: Invalid tile size: x=0, y=0, w=1472, h=1722
+  copy from here: same pixels
 
 == series 1 resolution 2/3 (core index 5)
   size: X=736 Y=861 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
@@ -72,7 +72,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 736x861]=e83a000caf2fb37d [245,287 301x203]=0a74ccdad3948606 lut8=69c13e0a3707e0be lut16=null
   callerBuffer: consistent
   copy from series 0: same pixels
-  copy from here: ERROR java.lang.IllegalArgumentException: Invalid resolution: 2
+  copy from here: same pixels
 
 == original metadata
   global: 11235 entries, hash 9e19531293541e2b

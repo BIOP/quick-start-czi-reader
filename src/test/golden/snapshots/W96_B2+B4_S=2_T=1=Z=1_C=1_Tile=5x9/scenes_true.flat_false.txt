@@ -26,7 +26,7 @@ labels.phase: null
   czi.dimensions: {H=0, PY=2}
   plane 0 (z=0 c=0 t=0) [0,0 512x512]=0e4f6222f8743390 [11730,605 512x512]=2e000fa7e85759c7(uniform 0) [23460,1210 512x512]=c5208cba47fff49e [7990,574 301x203]=bc38c77c76a22a66(uniform 0) lut8=69c13e0a3707e0be lut16=null
   copy from series 0: same pixels
-  copy from here: DIFFERENT pixels b619844b52f23dfe
+  copy from here: same pixels
 
 == series 0 resolution 2/3 (core index 2)
   size: X=11986 Y=861 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
@@ -37,7 +37,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 11986x861]=d63341958a08dc4b [3995,287 301x203]=bc38c77c76a22a66(uniform 0) lut8=69c13e0a3707e0be lut16=null
   callerBuffer: consistent
   copy from series 0: same pixels
-  copy from here: ERROR java.lang.IllegalArgumentException: Invalid resolution: 2
+  copy from here: same pixels
 
 == original metadata
   global: 11235 entries, hash 9e19531293541e2b

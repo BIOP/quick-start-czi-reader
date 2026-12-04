@@ -32,7 +32,7 @@ labels.phase: null
   plane 23 (z=3 c=1 t=2) [0,0 896x896]=69a2d17fd02f6808 [298,298 301x203]=9c91d29dacccd2d3 lut8=c3924f38abca80bb lut16=null
   callerBuffer: consistent
   copy from series 0: same pixels
-  copy from here: ERROR java.lang.IllegalArgumentException: Invalid resolution: 1
+  copy from here: same pixels
 
 == original metadata
   global: 10960 entries, hash efe7465e01c50a27

@@ -30,7 +30,7 @@ labels.phase: null
   plane 2 (z=0 c=2 t=0) [0,0 512x512]=4d88bf9f22e5cbcb [1650,1647 512x512]=19882bfa9b353b4a [3301,3294 512x512]=da3437cd41e026fe [1271,1268 301x203]=b282537bf31d7fe4 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 512x512]=52637d7dc5b562d4 [1650,1647 512x512]=4b62ee89e6cd6cd8 [3301,3294 512x512]=5937d47d2edd1bcc [1271,1268 301x203]=a4e6f55108e4d13f lut8=null lut16=null
   copy from series 0: same pixels
-  copy from here: DIFFERENT pixels 6cb16600154a2687
+  copy from here: same pixels
 
 == series 0 resolution 2/4 (core index 2)
   size: X=1906 Y=1903 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
@@ -43,7 +43,7 @@ labels.phase: null
   plane 3 (z=0 c=3 t=0) [0,0 1906x1903]=0484c3c80d38f150 [635,634 301x203]=bc5791702b83750a lut8=null lut16=null
   callerBuffer: consistent
   copy from series 0: same pixels
-  copy from here: ERROR java.lang.IllegalArgumentException: Invalid resolution: 2
+  copy from here: same pixels
 
 == series 0 resolution 3/4 (core index 3)
   size: X=953 Y=951 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
@@ -56,7 +56,7 @@ labels.phase: null
   plane 3 (z=0 c=3 t=0) [0,0 953x951]=55355a0804249d9a [317,317 301x203]=05f36ce937247483 lut8=null lut16=null
   callerBuffer: consistent
   copy from series 0: same pixels
-  copy from here: ERROR java.lang.IllegalArgumentException: Invalid resolution: 3
+  copy from here: same pixels
 
 == series 1 resolution 0/1 (core index 4)
   size: X=584 Y=683 Z=1 C=3 T=1 effectiveSizeC=1 rgbChannelCount=3 imageCount=1

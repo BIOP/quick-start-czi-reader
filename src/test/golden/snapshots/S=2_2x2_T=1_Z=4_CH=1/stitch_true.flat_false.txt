@@ -32,7 +32,7 @@ labels.phase: null
   plane 3 (z=3 c=0 t=0) [0,0 243x243]=9d3ee675ac1ed72b [81,81 162x162]=035b8552841a31d1 lut8=null lut16=08c2d4fd5f2985ef
   callerBuffer: consistent
   copy from series 0: same pixels
-  copy from here: ERROR java.lang.IllegalArgumentException: Invalid resolution: 1
+  copy from here: same pixels
 
 == series 1 resolution 0/2 (core index 2)
   size: X=486 Y=486 Z=4 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=4
@@ -58,7 +58,7 @@ labels.phase: null
   plane 3 (z=3 c=0 t=0) [0,0 243x243]=5d25b46ead345b83 [81,81 162x162]=2f4a4bc2201320f4 lut8=null lut16=08c2d4fd5f2985ef
   callerBuffer: consistent
   copy from series 0: same pixels
-  copy from here: ERROR java.lang.IllegalArgumentException: Invalid resolution: 1
+  copy from here: same pixels
 
 == original metadata
   global: 11654 entries, hash 0e2c9f91cc72aae8
