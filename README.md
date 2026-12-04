@@ -3,7 +3,7 @@
 
 # Zeiss Quick start CZI Reader
 
-This reader can be used starting from Bio-Formats version 7.1.0 and above.
+This reader can be used starting from Bio-Formats version 7.1.0 and above, and requires Java 21 or above (Fiji ships with Java 21).
 
 # Quick start Bio-Formats CZI reader
 
