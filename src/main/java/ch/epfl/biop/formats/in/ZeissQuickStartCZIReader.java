@@ -675,13 +675,41 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             buf = new byte[(int) blockDataSize];
         }
         if (tile != null) {
-            readPlane(s, tile.x, tile.y, tile.width, tile.height,0,storedSizeX,storedSizeY,buf);
+            readRegion(s, tile, storedSizeX, storedSizeY, totalBpp, buf);
         }
         else {
             s.readFully(buf);
         }
         swapRGBIfnecessary(buf, UNCOMPRESSED, bpp, totalBpp);
         return buf;
+    }
+
+    /**
+     * Extra bytes per row worth reading to save one read call: reading a few KB more costs less than a call,
+     * and much less than a network round trip.
+     */
+    private static final int MAX_SKIPPED_BYTES_PER_ROW = 32 * 1024;
+
+    /**
+     * Reads a region of an uncompressed sub-block whose pixel data starts at the position of the stream.
+     * The rows of the region are read in a single call when their unused part is small; otherwise row by row.
+     */
+    private void readRegion(RandomAccessInputStream s, Region tile, int storedSizeX, int storedSizeY,
+                            int totalBpp, byte[] buf) throws IOException {
+        long rowBytes = (long) storedSizeX * totalBpp;
+        int tileRowBytes = tile.width * totalBpp;
+        if (tile.width == storedSizeX || rowBytes - tileRowBytes > MAX_SKIPPED_BYTES_PER_ROW
+                || rowBytes * tile.height > Integer.MAX_VALUE) {
+            readPlane(s, tile.x, tile.y, tile.width, tile.height, 0, storedSizeX, storedSizeY, buf);
+            return;
+        }
+        byte[] rows = new byte[(int) (rowBytes * tile.height)];
+        s.skipBytes(tile.y * rowBytes);
+        s.readFully(rows);
+        int offset = tile.x * totalBpp;
+        for (int row = 0; row < tile.height; row++) {
+            System.arraycopy(rows, (int) (row * rowBytes) + offset, buf, row * tileRowBytes, tileRowBytes);
+        }
     }
 
     /** Reads and decompresses a whole compressed sub-block into a new array. */
