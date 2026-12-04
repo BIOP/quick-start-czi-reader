@@ -119,16 +119,12 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
-import java.util.function.Function;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 import static ch.epfl.biop.formats.in.libczi.LibCZI.JPEG;
 import static ch.epfl.biop.formats.in.libczi.LibCZI.JPEGXR;
@@ -162,17 +158,17 @@ import static ch.epfl.biop.formats.in.libczi.LibCZI.ZSTD_1;
  * For convenience, this reader adds the downscaling factor as an extra dimension named 'PY'
  * <p>
  * A CZI file consists of several segments. The majority of segments are data subblocks, as described before. But other
- * segments are present. Essentially this reader reads the {@link LibCZI.FileHeaderSegment} that
- * contains some metadata as well as the location of the {@link LibCZI.SubBlockDirectorySegment}
+ * segments are present. Essentially this reader reads the {@link LibCZI.FileHeader} that
+ * contains some metadata as well as the location of the sub-block directory ({@link LibCZI#readSubBlockDirectory})
  *
- * The SubBlockDirectorySegment is a critical segment because it contains the dimension indices and file location of all
+ * The sub-block directory is a critical segment because it contains the dimension indices and file location of all
  * data subblocks. Thus, by reading this segment only, there is no need to go through all file segments while
  * initializing the reader.
  * <p>
  * Using this initial reading of the directory segment, all dimensions and all dimension ranges are known in advance.
  * This is used to compute the number of core series of the reader, as well as the resolution levels. This is done
- * by creating a core series signature {@link CoreSignature} where the dimension are sorted according to a priority
- * {@link ZeissQuickStartCZIReader#dimensionPriority(String)}. If autostitching is true, all mosaics belong to the same core
+ * by creating a core series key {@link SeriesKey} from the indices of each sub-block along the dimensions that split
+ * series, in a fixed order. If autostitching is true, all mosaics belong to the same core
  * series. If autostitching is false, each mosaic is split into different core series.
  * <p>
  * (core series (or core index) = series + resolution level)
@@ -188,7 +184,7 @@ import static ch.epfl.biop.formats.in.libczi.LibCZI.ZSTD_1;
  * czi size files. To save memory, the data structures used for reading are trimmed to the minimal amount of data
  * necessary for the reading after the reader has been initialized To illustrate this point, for a 6Tb dataset, each 'int'
  * saved per block saves 7Mb (in RAM and in memo file). Trimming down libczi dimension entries
- * to {@link MinDimEntry} leads to a memo file of around 100Mb for a 4Tb czi file. Its initialisation
+ * to {@link SubBlock} leads to a memo file of around 100Mb for a 4Tb czi file. Its initialisation
  * takes below a minute, with memo building. Then a few seconds to generate a new reader from a memo file is sufficient.
  * <p>
  * 4. Even with memoization, at runtime, a reader for a multi Tb file will take around 300Mb on the heap. While this
@@ -251,9 +247,6 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     // at least not written as a dimension entry
     private static final String RESOLUTION_LEVEL_DIMENSION = "PY";
 
-    // A string identifier for an extra dimension: the file part. It's not directly part of the CZI format,
-    // at least not written as a dimension entry
-    private static final String FILE_PART_DIMENSION = "PA";
 
     // -- Fields --
 
@@ -271,7 +264,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
     // bio-formats core index the compression factor of the series.
     @CopyByRef
-    private List<CoreSignature> coreIndexToSignature = new ArrayList<>();
+    private List<SeriesKey> coreIndexToSignature = new ArrayList<>();
 
     // bio-formats core index the downscaling factor of the series.
     @CopyByRef
@@ -309,7 +302,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     @CopyByRef
     private List< // CoreIndex
             HashMap<CZTKey, // CZT
-                    List<MinDimEntry>>>
+                    List<SubBlock>>>
             coreIndexToTZCToMinimalBlocks = new ArrayList<>();
 
     @CopyByRef
@@ -341,7 +334,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
      * is decoding waits for this result instead of decoding the block a second time.
      */
     @CopyByRef
-    transient ConcurrentHashMap<MinDimEntry, CompletableFuture<byte[]>> subBlocksCurrentlyLoading = new ConcurrentHashMap<>();
+    transient ConcurrentHashMap<SubBlock, CompletableFuture<byte[]>> subBlocksCurrentlyLoading = new ConcurrentHashMap<>();
 
     @CopyByRef
     transient boolean useCache = true;
@@ -614,7 +607,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
      */
     private byte[] readRawPixelData(
                                     CZTKey key,
-                                    MinDimEntry block,
+                                    SubBlock block,
                                     int compression,
                                     int storedSizeX,
                                     int storedSizeY,
@@ -664,16 +657,16 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         }
     }
 
-    private byte[] readUncompressedPixelData(CZTKey key, MinDimEntry block,
+    private byte[] readUncompressedPixelData(CZTKey key, SubBlock block,
                                              int storedSizeX, int storedSizeY,
                                              RandomAccessInputStream s, Region tile, byte[] buf,
                                              int bpp, int totalBpp) throws FormatException, IOException {
-        LibCZI.SubBlockSegment subBlock = LibCZI.getBlock(s, block.filePosition);
-        long blockDataOffset = subBlock.dataOffset;
-        long blockDataSize = subBlock.data.dataSize;
+        LibCZI.SubBlockHeader subBlock = LibCZI.readSubBlockHeader(s, block.filePosition());
+        long blockDataOffset = subBlock.dataOffset();
+        long blockDataSize = subBlock.dataSize();
 
-        if ((key.t!=block.dimensionStartT)||(key.z!=block.dimensionStartZ)) { // Line scan with multiple T or Z per subblock
-            blockDataOffset+= (long) ((key.t - block.dimensionStartT) + (key.z - block.dimensionStartZ)) *totalBpp*Math.max(storedSizeX,storedSizeY);
+        if ((key.t()!=block.startT())||(key.z()!=block.startZ())) { // Line scan with multiple T or Z per subblock
+            blockDataOffset+= (long) ((key.t() - block.startT()) + (key.z() - block.startZ())) *totalBpp*Math.max(storedSizeX,storedSizeY);
         }
 
         s.seek(blockDataOffset);
@@ -692,15 +685,15 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     }
 
     /** Reads and decompresses a whole compressed sub-block into a new array. */
-    private byte[] decodeSubBlock(CZTKey key, MinDimEntry block, int compression,
+    private byte[] decodeSubBlock(CZTKey key, SubBlock block, int compression,
                                   int storedSizeX, int storedSizeY,
                                   RandomAccessInputStream s,
                                   int bpp, int totalBpp) throws FormatException, IOException {
-        LibCZI.SubBlockSegment subBlock = LibCZI.getBlock(s, block.filePosition);
-        long blockDataOffset = subBlock.dataOffset;
-        long blockDataSize = subBlock.data.dataSize;
+        LibCZI.SubBlockHeader subBlock = LibCZI.readSubBlockHeader(s, block.filePosition());
+        long blockDataOffset = subBlock.dataOffset();
+        long blockDataSize = subBlock.dataSize();
 
-        if ((key.t!=block.dimensionStartT)||(key.z!=block.dimensionStartZ)) { // Line scan with multiple T or Z per subblock
+        if ((key.t()!=block.startT())||(key.z()!=block.startZ())) { // Line scan with multiple T or Z per subblock
             throw new FormatException("Compression is not supported with line scans.");
         }
 
@@ -714,7 +707,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         options.interleaved = isInterleaved();
         options.littleEndian = isLittleEndian();
         options.bitsPerSample = bytesPerPixel * 8;
-        options.maxBytes = block.storedSizeX * block.storedSizeY * getRGBChannelCount() * bytesPerPixel; // The maximal size is the one of the subblock
+        options.maxBytes = block.storedSizeX() * block.storedSizeY() * getRGBChannelCount() * bytesPerPixel; // The maximal size is the one of the subblock
 
         switch (compression) {
             case JPEG:
@@ -730,8 +723,8 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 try {
                     byte[] decompressed = new JPEGXRCodec().decompress(data, options);
                     data = fixUnexpectedJPEGXRDimensions(data, decompressed,
-                            block.storedSizeX,
-                            block.storedSizeY,
+                            block.storedSizeX(),
+                            block.storedSizeY(),
                             totalBpp, getFillColor());
                 }
                 catch (FormatException e) {
@@ -1019,20 +1012,20 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         Arrays.fill(buf, getFillColor());
 
         // The data is somewhere in these blocks
-        List<MinDimEntry> blocks = coreIndexToTZCToMinimalBlocks.get(currentIndex).get(key);
+        List<SubBlock> blocks = coreIndexToTZCToMinimalBlocks.get(currentIndex).get(key);
 
         if (blocks == null) return buf; // No block found -> empty image. TODO : black or white ?
 
-        for (MinDimEntry block : blocks) {
+        for (SubBlock block : blocks) {
             Region blockRegion = new Region(
-                    block.dimensionStartX/ coreIndexToDownscaleFactor.get(coreIndex) - coreIndexToOx.get(coreIndex),
-                    block.dimensionStartY/ coreIndexToDownscaleFactor.get(coreIndex) - coreIndexToOy.get(coreIndex),
-                    block.storedSizeX,
-                    block.storedSizeY
+                    block.startX()/ coreIndexToDownscaleFactor.get(coreIndex) - coreIndexToOx.get(coreIndex),
+                    block.startY()/ coreIndexToDownscaleFactor.get(coreIndex) - coreIndexToOy.get(coreIndex),
+                    block.storedSizeX(),
+                    block.storedSizeY()
             );
 
             if (image.intersects(blockRegion)) {
-                RandomAccessInputStream stream = getStream(block.filePart);
+                RandomAccessInputStream stream = getStream(block.filePart());
 
                 if (image.equals(blockRegion) && blocks.size()==1) { // THE SECOND TEST IS NECESSARY BECAUSE OTHER BLOCKS CAN INTERSECT!
                     // Best case scenario: reads and returns full subblock
@@ -1040,8 +1033,8 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                             key,
                             block,
                             coreIndexToCompression.get(coreIndex),
-                            block.storedSizeX,
-                            block.storedSizeY,
+                            block.storedSizeX(),
+                            block.storedSizeY(),
                             stream,null,buf, bpp, bytesPerPixel);
                     if (blockData != buf) {
                         // Decoded block, possibly shared through the cache: the caller's buffer is filled with a copy
@@ -1068,8 +1061,8 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                             key,
                             block,
                             compression,
-                            block.storedSizeX,
-                            block.storedSizeY,
+                            block.storedSizeX(),
+                            block.storedSizeY(),
                             stream, compression==UNCOMPRESSED? tileInBlock: null, // can't really optimize with compressed block
                             compression==UNCOMPRESSED? DataTools.allocate(tileInBlock.width, tileInBlock.height, nCh, bpp): null,
                             bpp, bytesPerPixel);
@@ -1166,12 +1159,11 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             base = base.substring(0, lastDot);
         }
 
-        // Map file part and CZI segments found in the file
-        // but only the segments needed for the file initialisation...
-        Map<Integer, CZISegments> cziPartToSegments = new HashMap<>();
-        cziPartToSegments.put(0, new CZISegments(id, isLittleEndian())); // CZISegments constructor parses CZI file segments
+        // Reads the segments needed for the initialisation, for each file part (sorted)
+        Map<Integer, CziPart> cziParts = new TreeMap<>();
+        cziParts.put(0, CziPart.read(id));
         filePartToFileName.add(id);
-        // And we the additional parts.
+        // And the additional parts.
         Location parent = file.getParentFile();
         String[] list = parent.list(true);
         for (String f : list) {
@@ -1179,8 +1171,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 String part = f.substring(f.lastIndexOf("(") + 1, f.lastIndexOf(")"));
                 try {
                     String filePartPath = new Location(parent, f).getAbsolutePath();
-                    cziPartToSegments.put(Integer.parseInt(part),
-                            new CZISegments(filePartPath, isLittleEndian()));
+                    cziParts.put(Integer.parseInt(part), CziPart.read(filePartPath));
                     filePartToFileName.add(filePartPath);
                 } catch (NumberFormatException e) {
                     LOGGER.debug("{} not included in multi-file dataset", f);
@@ -1188,159 +1179,45 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             }
         }
 
-        // How many dimensions exist for CZI ? A lot
-        //Z The Z-dimension.
-        //C The C-dimension ("channel").
-        //T The T-dimension ("time").
-        //R The R-dimension ("rotation").
-        //S The S-dimension ("scene").
-        //I The I-dimension ("illumination").
-        //H The H-dimension ("phase").
-        //V The V-dimension ("view").
-        //B The B-dimension ("block") - its use is deprecated.
-        //M The M-dimension ("mosaic") -> why there's no trace of it in libczi ???
-
-        // Then, we add two extra dimensions for convenience:
-        // PY, which identifies the pyramidal level (RESOLUTION_LEVEL_DIMENSION)
-        // PA, which identifies the file part (FILE_PART_DIMENSION)
-
-        // To collect the subblocks involved in one series / core index, one should:
-        // - Split subblocks according to view, phase, illumination, rotation, scene indices
-        // - Merge according to Z, T indices
-        // - Merge according to C indices, except if pixels types are different (unimplemented, case not found in tested images. But is it possible?)
-        // - Merge according to M indices if autostitch is true
-        // - Split according to M indices if autostitch is false
-
-        // Adding the extra dimension in each subblock : part, and resolution level
-
-        // What do I want to do ?
-        // I want to find the number of series. For that, I make a unique String signature
-        // of each subblock with its dimension signature, then count the number of
-        // signature in the signature set.
-        // For the series order, each dimension has a priority, set by the method dimensionPriority
-
-        // The signature alphabetical order will be used for the ordering of the series
-        // Here's some example signatures:
-        // H0S04PY00001
-        // H0S03PY00001
-        // H0S02PY00001 -> phase 0, scene 2, pyramidal level 1 (highest resolution)
-        // H0S01PY00001
-        // H0S00PY00001
-        // PY is always last, that's how bio-formats work: resolution levels of a series always follow each other (core indices)
-
-        Map<String, Integer> maxValuePerDimension = new HashMap<>();
-
-        // Then we look at the max value in each dimension, to know how many digits are needed to write the signature
-        // and proper alphabetical ordering
-
-        AtomicReference<Integer> maxDownscalingFactor = new AtomicReference<>(1);
-
-        // To enable the support of all scenes fused into a single image, we need to collect
-        // the resolution level attained for all scenes (a big scene may reach a downscaling
-        // factor bigger than a small scene). If this is the case we get rid of these big
-        // downscaling because we want all blocks to be present at all scales
-
-        Map<Integer, Integer> maxDownScalingPerScene = new HashMap<>();
-
-        cziPartToSegments.forEach((part, cziSegments) -> { // For each part
-            if (cziSegments.subBlockDirectory!=null) {
-                Arrays.asList(cziSegments.subBlockDirectory.data.entries).forEach( // and each entry
-                    entry -> {
-                        int iScene = -1;
-
-                        for (LibCZI.SubBlockSegment.SubBlockSegmentData.SubBlockDirectoryEntryDV.DimensionEntry dimEntry : entry.getDimensionEntries()) {
-                            //int nDigits = String.valueOf(dimEntry.start).length(); // TODO: Can this be negative ?
-                            int val = dimEntry.start;
-                            if (!maxValuePerDimension.containsKey(dimEntry.dimension)) {
-                                maxValuePerDimension.put(dimEntry.dimension, dimEntry.start);
-                            } else {
-                                int curMax = maxValuePerDimension.get(dimEntry.dimension);
-                                if (val>curMax) {
-                                    maxValuePerDimension.put(dimEntry.dimension, val);
-                                }
-                            }
-                            if (dimEntry.dimension.equals("S")) {
-                                iScene = dimEntry.start;
-                            }
-                        }
-
-                        // Collects the max downscaling factor per scene
-                        double doubleDownscalingFactor = (double)(entry.getDimension("X").size) / (double)(entry.getDimension("X").storedSize);
-                        int downScalingFactor = (int) Math.round(doubleDownscalingFactor);
-                        if (doubleDownscalingFactor> maxDownscalingFactor.get()) maxDownscalingFactor.set(downScalingFactor);
-                        if (iScene!=-1) {
-                            if (!maxDownScalingPerScene.containsKey(iScene)) {
-                                maxDownScalingPerScene.put(iScene, downScalingFactor);
-                            } else if (maxDownScalingPerScene.get(iScene) < downScalingFactor) {
-                                maxDownScalingPerScene.put(iScene, downScalingFactor);
-                            }
-                        }
-                    }
-                );
-            }
-        });
-
-        // Collect the min of max downscaling factors for all scenes
-
-        Optional<Integer> optMinDownscaling = maxDownScalingPerScene.values().stream().min(Integer::compareTo);
-
-        int maxAllowedDownscalingFactorWhenFusingAllScenes = optMinDownscaling.orElse(1);
-
-        Map<String, Integer> maxDigitPerDimension = new HashMap<>();
-
-        int maxDigitDownscalingFactor = String.valueOf(maxDownscalingFactor.get()).length();
-
-        maxDigitPerDimension.put(RESOLUTION_LEVEL_DIMENSION,maxDigitDownscalingFactor);
-
-        maxValuePerDimension.keySet().forEach(dim -> maxDigitPerDimension.put(dim, String.valueOf(maxValuePerDimension.get(dim)).length()));
-
-        // Ready to build the signature
-        Map<CoreSignature, List<DimensionEntries>> coreSignatureToBlocks = new HashMap<>();
-        maxDigitPerDimension.put(FILE_PART_DIMENSION, String.valueOf(cziPartToSegments.size()).length());
+        // Sub-blocks are grouped into core series (one series at one resolution level) according to their
+        // SeriesKey: their indices along the dimensions that split series (rotation, illumination, phase, view,
+        // block, scene unless scenes are stitched, mosaic unless tiles are autostitched), then their downscaling
+        // factor. Core series are ordered by their key. See SeriesKey.
 
         final boolean allowAutostitch = allowAutostitching();
         final boolean stitchScenes = stitchScenes();
-        // Write all signatures
-        cziPartToSegments.forEach((part, cziSegments) -> { // For each part
-            if (cziSegments.subBlockDirectory!=null) {
-                Arrays.asList(cziSegments.subBlockDirectory.data.entries).forEach( // and each entry
-                    entry -> {
-                        double doubleDownscalingFactor = (double)(entry.getDimension("X").size) / (double)(entry.getDimension("X").storedSize);
-                        if (doubleDownscalingFactor<1) {
-                            // PALM dataset -> forcing pyramid level to 0 will lead to create a new series
-                            doubleDownscalingFactor = 0;
-                        }
-                        int downscalingFactor = (int) Math.round(doubleDownscalingFactor);
 
-                        hasPyramid = hasPyramid || (downscalingFactor>1);
-
-                        // All downscaled versions are discarded if autostitching is disabled (0: PALM block, full resolution)
-                        if ((downscalingFactor<=1)||(allowAutostitch)) {
-                            if ((stitchScenes)&&(downscalingFactor>maxAllowedDownscalingFactorWhenFusingAllScenes)) {
-                                // Do nothing : Crops resolution level to common downscaling factor if all scenes are fused
-                            } else {
-                                // Split by resolution level if flattenedResolutions is true
-                                DimensionEntries moduloEntry = new DimensionEntries(entry, part);
-
-                                CoreSignature coreSignature = new CoreSignature(moduloEntry,
-                                        RESOLUTION_LEVEL_DIMENSION,
-                                        downscalingFactor,//getDownSampling(entry),
-                                        maxDigitPerDimension::get,
-                                        allowAutostitch, stitchScenes, part);
-                                if (!coreSignatureToBlocks.containsKey(coreSignature)) {
-                                    coreSignatureToBlocks.put(coreSignature, new ArrayList<>());
-                                }
-                                coreSignatureToBlocks.get(coreSignature).add(moduloEntry);
-                            }
-                        }
-                    }
-                );
+        // To fuse all scenes into a single image, all scenes must exist at all resolution levels: levels beyond the
+        // smallest of the maximal downscaling factors of the scenes are dropped.
+        Map<Integer, Integer> maxDownScalingPerScene = new HashMap<>();
+        for (CziPart part : cziParts.values()) {
+            for (LibCZI.SubBlockEntry entry : part.subBlocks()) {
+                if (entry.has('S')) {
+                    maxDownScalingPerScene.merge(entry.start('S'), (int) Math.round(downscaling(entry)), Math::max);
+                }
             }
-        });
+        }
+        int maxAllowedDownscalingFactorWhenFusingAllScenes =
+                maxDownScalingPerScene.values().stream().min(Integer::compareTo).orElse(1);
 
-        // Sort them
-        List<CoreSignature> orderedCoreSignatureList = coreSignatureToBlocks.keySet().stream().sorted().collect(Collectors.toList());
-        // orderedCoreSignatureList.forEach(System.out::println);
+        Map<SeriesKey, CoreBlocks> seriesKeyToBlocks = new HashMap<>();
+        for (Map.Entry<Integer, CziPart> part : cziParts.entrySet()) {
+            for (LibCZI.SubBlockEntry entry : part.getValue().subBlocks()) {
+                double doubleDownscalingFactor = downscaling(entry);
+                // PALM sub-blocks are stored larger than their size: a factor of 0 puts them in their own series
+                int downscalingFactor = doubleDownscalingFactor < 1 ? 0 : (int) Math.round(doubleDownscalingFactor);
+                hasPyramid = hasPyramid || (downscalingFactor > 1);
+                // Without autostitching, lower resolution levels are dropped
+                if ((downscalingFactor > 1) && (!allowAutostitch)) continue;
+                // When all scenes are fused, levels that not all scenes have are dropped
+                if ((stitchScenes) && (downscalingFactor > maxAllowedDownscalingFactorWhenFusingAllScenes)) continue;
+                SeriesKey key = SeriesKey.of(entry, downscalingFactor, allowAutostitch, stitchScenes);
+                seriesKeyToBlocks.computeIfAbsent(key, k -> new CoreBlocks(entry)).add(entry, part.getKey());
+            }
+        }
+        cziParts.values().forEach(CziPart::releaseSubBlocks); // Not needed anymore, and can be large
+
+        List<SeriesKey> orderedSeriesKeys = seriesKeyToBlocks.keySet().stream().sorted().toList();
         // We now know how many core index are present in the image... except for extra images!
 
         core = new ArrayList<>();
@@ -1349,31 +1226,32 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         // These variables (idxCoreResolutionLevelStart and idxSeries) roles are to keep track of the previous highest
         // resolution level, and thus to abide by the rule nPixres0 = nPixres_i * downsampling_i
         int previousMinX_maxRes = -1, previousMinY_maxRes = -1, previousPixX_maxRes = -1, previousPixY_maxRes = -1;
-        for (int iCore = 0; iCore<orderedCoreSignatureList.size(); iCore++) {
+        for (int iCore = 0; iCore<orderedSeriesKeys.size(); iCore++) {
             CoreMetadata core_i = new CoreMetadata();
 
             core.add(core_i);
             core_i.orderCertain = true;
             core_i.dimensionOrder = "XYCZT";
             core_i.littleEndian = true;
-            CoreSignature coreSignature = orderedCoreSignatureList.get(iCore);
-            DimensionEntries model = coreSignatureToBlocks.get(coreSignature).get(0);
-            int[] coordsOrigin = setOriginAndSize(core_i,
-                    coreSignatureToBlocks.get(coreSignature),
+            SeriesKey seriesKey = orderedSeriesKeys.get(iCore);
+            CoreBlocks blocks = seriesKeyToBlocks.get(seriesKey);
+            int[] coordsOrigin = blocks.setOriginAndSize(core_i, allowAutostitch,
                     previousMinX_maxRes,
                     previousMinY_maxRes,
                     previousPixX_maxRes,
                     previousPixY_maxRes);
-            if (model.downSampling == 1) {
+            if (blocks.downSampling == 1) {
                 previousMinX_maxRes = coordsOrigin[0];
                 previousMinY_maxRes = coordsOrigin[1];
                 previousPixX_maxRes = core_i.sizeX;
                 previousPixY_maxRes = core_i.sizeY;
             }
-            convertPixelType(core_i, model.getPixelType());
-            coreIndexToCompression.add(model.getCompression());
+            maxBlockSizeX = Math.max(maxBlockSizeX, blocks.maxBlockSizeX);
+            maxBlockSizeY = Math.max(maxBlockSizeY, blocks.maxBlockSizeY);
+            convertPixelType(core_i, blocks.pixelType);
+            coreIndexToCompression.add(blocks.compression);
             coreIndex = iCore;
-            coreIndexToDownscaleFactor.add(model.getDownSampling());
+            coreIndexToDownscaleFactor.add(blocks.downSampling);
 
             coreIndexToOx.add(coordsOrigin[0]);
             coreIndexToOy.add(coordsOrigin[1]);
@@ -1388,7 +1266,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             // When a change is noticed, all previous core indices belong to the same series (unless flat resolution == false.
             // see FormatReader#getSeriesToCoreIndex
 
-            if (model.getDownSampling()==1) {
+            if (blocks.downSampling==1) {
                 if (idxCoreResolutionLevelStart==-1) {
                     idxCoreResolutionLevelStart = iCore;
                     if (!hasFlattenedResolutions()) idxSeries++;
@@ -1401,10 +1279,10 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 }
             } else {
                 // Let's close the loop
-                if (iCore==orderedCoreSignatureList.size()-1) {
+                if (iCore==orderedSeriesKeys.size()-1) {
                     // Let's finish
-                    for (int j = idxCoreResolutionLevelStart; j<orderedCoreSignatureList.size(); j++) {
-                        core.get(j).resolutionCount = orderedCoreSignatureList.size()-j;
+                    for (int j = idxCoreResolutionLevelStart; j<orderedSeriesKeys.size(); j++) {
+                        core.get(j).resolutionCount = orderedSeriesKeys.size()-j;
                     }
                 }
             }
@@ -1415,104 +1293,42 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 coreIndexToSeries.put(iCore, idxSeries);
             }
 
-            coreIndexToSignature.add(coreSignature);
+            coreIndexToSignature.add(seriesKey);
+            // The sub-blocks of each plane: blocks.get(coreIndex).get(key(c,z,t)) -> blocks which differ only by X and Y
+            coreIndexToTZCToMinimalBlocks.add(blocks.blocksPerPlane);
         }
 
         if (canReadAttachments()) { // Add extra images: Label & SlidePreview
-            addAttachmentImages(cziPartToSegments);
+            addAttachmentImages(cziParts);
         }
 
-        LOGGER.trace("#CoreSeries = {}", core.size());
-
-        for (int i = 0; i<core.size(); i++) { // Logs all series info
-            setCoreIndex(i);
-            LOGGER.trace("Series = {}", getSeries());
-            LOGGER.trace("\tSize X = {}", getSizeX());
-            LOGGER.trace("\tSize Y = {}", getSizeY());
-            LOGGER.trace("\tSize Z = {}", getSizeZ());
-            LOGGER.trace("\tSize C = {}", getSizeC());
-            LOGGER.trace("\tSize T = {}", getSizeT());
-            LOGGER.trace("\tis RGB = {}", isRGB());
-            LOGGER.trace("\tcalculated image count = {}", getCurrentCore().imageCount);
-            if (!core.get(i).thumbnail) {
-                CoreSignature usl = orderedCoreSignatureList.get(i);
-                LOGGER.trace("Core Series signature = "+usl);
-                LOGGER.trace("\tnBlocks in CZI File = {}", coreSignatureToBlocks.get(usl).size());
-            } else {
-                LOGGER.trace("Thumbnail");
+        if (LOGGER.isTraceEnabled()) {
+            LOGGER.trace("#CoreSeries = {}", core.size());
+            for (int i = 0; i < core.size(); i++) { // Logs all series info
+                setCoreIndex(i);
+                LOGGER.trace("Series = {}", getSeries());
+                LOGGER.trace("\tSize X = {}", getSizeX());
+                LOGGER.trace("\tSize Y = {}", getSizeY());
+                LOGGER.trace("\tSize Z = {}", getSizeZ());
+                LOGGER.trace("\tSize C = {}", getSizeC());
+                LOGGER.trace("\tSize T = {}", getSizeT());
+                LOGGER.trace("\tis RGB = {}", isRGB());
+                LOGGER.trace("\tcalculated image count = {}", getCurrentCore().imageCount);
+                if (!core.get(i).thumbnail) {
+                    SeriesKey key = orderedSeriesKeys.get(i);
+                    LOGGER.trace("Core Series key = {}", key);
+                    LOGGER.trace("\tnBlocks in CZI File = {}", seriesKeyToBlocks.get(key).nBlocks);
+                } else {
+                    LOGGER.trace("Thumbnail");
+                }
             }
         }
 
         setCoreIndex(0); // Fresh start
-        // Ok, now let's sort all subblocks from a core index into hashmaps
-        // Idea: subblocks.get(coreIndex).get(key(c,z,t)) -> returns a list of blocks which
-        // differs only by X and Y coordinates.
-        // This structure will be trimmed down in size and stored in the mapCoreTZCToMinimalBlocks field
-        List< // CoreIndex
-                HashMap<CZTKey, // CZT
-                        List<MinDimEntry>>>
-                mapCoreTZCToBlocks = new ArrayList<>();
-
-        for (int iCoreIndex = 0; iCoreIndex<core.size(); iCoreIndex++) {
-            if (core.get(iCoreIndex).thumbnail) continue; // skips extra images
-            CoreSignature coreSignature = orderedCoreSignatureList.get(iCoreIndex);
-            mapCoreTZCToBlocks.add(iCoreIndex, new HashMap<>());
-            coreIndexToTZCToMinimalBlocks.add(iCoreIndex, new HashMap<>());
-            HashMap<CZTKey, List<MinDimEntry>> blocksInCore = mapCoreTZCToBlocks.get(iCoreIndex);
-            HashMap<CZTKey, List<MinDimEntry>> minimalBlocksInCore = coreIndexToTZCToMinimalBlocks.get(iCoreIndex);
-            for (DimensionEntries block: coreSignatureToBlocks.get(coreSignature)) {
-                int c = (block.hasDimension("C"))? block.getDimension("C").start: 0;
-                int z = (block.hasDimension("Z"))? block.getDimension("Z").start: 0;
-                int t = (block.hasDimension("T"))? block.getDimension("T").start: 0;
-                CZTKey k = new CZTKey(c,z,t);
-                if (!minimalBlocksInCore.containsKey(k)) {
-                    blocksInCore.put(k, new ArrayList<>());
-                    minimalBlocksInCore.put(k, new ArrayList<>());
-                }
-                MinDimEntry mde = new MinDimEntry(block); // Makes a trimmed down version of the block in order to reduce the reader memory footprint getMinimalEntry(block);//
-                blocksInCore.get(k).add(mde);
-                minimalBlocksInCore.get(k).add(mde);
-
-                // Need to handle LineScans: there may be multiple Z or T per subblock
-                // We add the same MinDimEntry with all keys that need to access the same block
-                // We can retrieve the z or t offset thanks to the difference between the key
-                // and the startdimension. The offset is taken into account into the readrawdata method
-                if (block.hasDimension("Z")) {
-                    int sizeZ = block.getDimension("Z").storedSize;
-                    if (sizeZ>1) {
-                        logger.debug("Multiple Z found in a single sub-block.");
-                        for (int zi = z+1; zi < z+sizeZ; zi++) {
-                            k = new CZTKey(c,zi,t);
-                            if (!minimalBlocksInCore.containsKey(k)) {
-                                blocksInCore.put(k, new ArrayList<>());
-                                minimalBlocksInCore.put(k, new ArrayList<>());
-                            }
-                            blocksInCore.get(k).add(mde);
-                            minimalBlocksInCore.get(k).add(mde);
-                        }
-                    }
-                }
-                if (block.hasDimension("T")) {
-                    int sizeT = block.getDimension("T").storedSize;
-                    if (sizeT>1) {
-                        logger.debug("Multiple T found in a single sub-block.");
-                        for (int ti = t+1; ti < t+sizeT; ti++) {
-                            k = new CZTKey(c,z,ti);
-                            if (!minimalBlocksInCore.containsKey(k)) {
-                                blocksInCore.put(k, new ArrayList<>());
-                                minimalBlocksInCore.put(k, new ArrayList<>());
-                            }
-                            blocksInCore.get(k).add(mde);
-                            minimalBlocksInCore.get(k).add(mde);
-                        }
-                    }
-                }
-            } //In the end, there are 'blocksInCore.values().size()' blocks in the core 'iCoreIndex'
-        }
 
         // Initialize the reader store, and basically all metadata
         MetadataInitializer mi = new MetadataInitializer(this);
-        mi.initializeMetadata(cziPartToSegments, mapCoreTZCToBlocks);
+        mi.initializeMetadata(cziParts, coreIndexToTZCToMinimalBlocks);
         channels.addAll(mi.channels);
         this.rotationLabels = mi.rotationLabels;
         this.illuminationLabels = mi.illuminationLabels;
@@ -1524,15 +1340,13 @@ public class ZeissQuickStartCZIReader extends FormatReader {
      * Adds the label and the slide preview images, stored as CZI attachments, as extra series
      * (label series first). Each file part is read from its own file.
      */
-    private void addAttachmentImages(Map<Integer, CZISegments> cziPartToSegments) throws IOException, FormatException {
-        List<Integer> sortedFileParts = cziPartToSegments.keySet().stream().sorted().collect(Collectors.toList());
-        for (int filePart : sortedFileParts) {
-            CZISegments segments = cziPartToSegments.get(filePart);
-            addAttachmentImage(LibCZI.getLabelBytes(segments.attachmentDirectory, segments.fileName, BUFFER_SIZE, isLittleEndian()));
+    private void addAttachmentImages(Map<Integer, CziPart> cziParts) throws IOException, FormatException {
+        // cziParts is sorted by file part
+        for (CziPart part : cziParts.values()) {
+            addAttachmentImage(part.readEmbeddedCzi("Label"));
         }
-        for (int filePart : sortedFileParts) {
-            CZISegments segments = cziPartToSegments.get(filePart);
-            addAttachmentImage(LibCZI.getPreviewBytes(segments.attachmentDirectory, segments.fileName, BUFFER_SIZE, isLittleEndian()));
+        for (CziPart part : cziParts.values()) {
+            addAttachmentImage(part.readEmbeddedCzi("SlidePreview"));
         }
     }
 
@@ -1564,89 +1378,6 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         return coreIndexToSeries.get(index);
     }
 
-    /*
-    This method goes through all subblocks of a particular core index and finds the
-    X, Y, Z, C, T bounds of these subblocks.
-     */
-    private int[] setOriginAndSize(CoreMetadata ms0,
-                                   List<DimensionEntries> blocks,
-                                   int minX_maxRes, int minY_maxRes, int nPixX_maxRes, int nPixY_maxRes) {
-        int minX = Integer.MAX_VALUE;
-        int minY = Integer.MAX_VALUE;
-        int minZ = Integer.MAX_VALUE;
-        int minC = Integer.MAX_VALUE;
-        int minT = Integer.MAX_VALUE;
-        int maxX = -Integer.MAX_VALUE;
-        int maxY = -Integer.MAX_VALUE;
-        int maxZ = -Integer.MAX_VALUE;
-        int maxC = -Integer.MAX_VALUE;
-        int maxT = -Integer.MAX_VALUE;
-        int downScale = blocks.get(0).getDownSampling();
-
-        for (DimensionEntries block: blocks) {
-            int blockSizeX = block.getDimension("X").storedSize; // size in pixel
-            int blockSizeY = block.getDimension("Y").storedSize;
-            if (blockSizeX>maxBlockSizeX) maxBlockSizeX = blockSizeX;
-            if (blockSizeY>maxBlockSizeY) maxBlockSizeY = blockSizeY;
-
-            int x_min = block.getDimension("X").start/downScale;
-            int x_max = x_min+blockSizeX; // size or stored size ?
-            int y_min = block.getDimension("Y").start/downScale;
-            int y_max = y_min+blockSizeY;
-            int z_min = 0;
-            int z_max = 1;
-            if (block.hasDimension("Z")) {
-                z_min = block.getDimension("Z").start;
-                z_max = z_min + block.getDimension("Z").storedSize;
-            }
-            int c_min = 0;
-            int c_max = 1;
-            if (block.hasDimension("C")) {
-                c_min = block.getDimension("C").start;
-                c_max = c_min + block.getDimension("C").storedSize;
-            }
-            int t_min = 0;
-            int t_max = 1;
-            if (block.hasDimension("T")) {
-                t_min = block.getDimension("T").start;
-                t_max = t_min + block.getDimension("T").storedSize;
-            }
-            if (maxX<x_max) maxX = x_max;
-            if (maxY<y_max) maxY = y_max;
-            if (maxZ<z_max) maxZ = z_max;
-            if (maxC<c_max) maxC = c_max;
-            if (maxT<t_max) maxT = t_max;
-            if (minX>x_min) minX = x_min;
-            if (minY>y_min) minY = y_min;
-            if (minZ>z_min) minZ = z_min;
-            if (minC>c_min) minC = c_min;
-            if (minT>t_min) minT = t_min;
-        }
-
-        if (minZ!=0) logger.warn("No block found with Z = 0, first Z block found at Z = "+minZ);
-        if (minC!=0) logger.warn("No block found with C = 0, first C block found at C = "+minC);
-        if (minT!=0) logger.warn("No block found with T = 0, first T block found at T = "+minT);
-
-        ms0.sizeZ = maxZ;
-        ms0.sizeC = maxC;
-        ms0.sizeT = maxT;
-
-        if ((downScale!=1)&&(allowAutostitching())) {
-            ms0.sizeX = nPixX_maxRes/downScale;
-            ms0.sizeY = nPixY_maxRes/downScale;
-            int[] originCoordinates = new int[2];
-            originCoordinates[0] = minX_maxRes/downScale;
-            originCoordinates[1] = minY_maxRes/downScale;
-            return originCoordinates;
-        } else {
-            ms0.sizeX = maxX - minX;
-            ms0.sizeY = maxY - minY;
-            int[] originCoordinates = new int[2];
-            originCoordinates[0] = minX;
-            originCoordinates[1] = minY;
-            return originCoordinates;
-        }
-    }
 
     private static void convertPixelType(CoreMetadata ms0, int pixelType) throws FormatException {
         ms0.rgb = false;
@@ -1695,341 +1426,189 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         ms0.interleaved = ms0.rgb;
     }
 
-    /*
-     * This is a very important method which role is crucial to understand this reader.
-     * It basically defines which dimensions matter for merging or splitting subblocks
-     * between core series
-     *
-     * So, for instance, when the X or Y coordinates differ between 2 subblocks, they may still
-     * belong to the same core index.
-     *
-     * The M dimension 'mosaic' will split subblocks between cores only if autostitch is false.
-     *
-     * Actually, transforming the reader to allow it to merge all scenes together is as simple as
-     * returning true for the dimension "S"
-     */
-    private static boolean ignoreDimForSeries(String dimension, boolean autostitch, boolean stitchScenes) {
-        switch (dimension) {
-            case "X"://
-            case "Y":
-            case "Z":
-            case "T":
-            case "C":
-            case FILE_PART_DIMENSION:
-                return true;
-            case "S":
-                return stitchScenes;
-            case "M":
-                return autostitch;
-            default:
-                return false;
-        }
-    }
-
-    /*
-     * Defines how dimension are sorted for series / core
-     * This sets in which order the series are created depending on their dimension
-     * This order has been set to match the original ZeissCZIReader
-     */
-    private static int dimensionPriority(String dimension) {
-        switch (dimension) {
-            case "X":
-                return 0;
-            case "Y":
-                return 1;
-            case "Z":
-                return 2;
-            case "T":
-                return 3;
-            case RESOLUTION_LEVEL_DIMENSION:
-                return 4;
-            case "C": // Channel
-                return 5;
-            case "R": // Rotation
-                return 6;
-            case "I": // Illumination
-                return 7;
-            case "H": // Phase
-                return 8;
-            case "V": // View : = Angle
-                return 9;
-            case "B": // Block - deprecated
-                return 10;
-            case "S": // Scene // That's weird the priority between scene on mosaic, I need to understand a bit better
-                return 11;
-            case "M": // Mosaic
-                return 12;
-            case FILE_PART_DIMENSION: // File part : number one
-                return 13;
-            default:
-                throw new UnsupportedOperationException("Unknown dimension "+dimension);
-        }
-    }
-
     // ------------- Extra classes
 
+    /** @return the ratio between the size and the stored size of a sub-block along X: its downscaling factor */
+    private static double downscaling(LibCZI.SubBlockEntry entry) {
+        return (double) entry.size('X') / (double) entry.storedSize('X');
+    }
+
     /**
-     * What is this class ? It is a class that builds a String signature,
-     * that will be unique for each core index of the reader. This signature is built from
-     * the subblock dimension entries. Essentially, because the XYZCT dimension belong to the same core,
-     * these dimensions will be ignored in the signature -> this will make all sub-blocks belong to the
-     * same series.
+     * Identifies the core series (one series at one resolution level) a sub-block belongs to.
      * <p>
-     * If auto-stitching is true, the mosaic dimension is also ignored, and this will fuse all mosaic blocks
-     * into a single core series, effectively merging mosaic into a single image.
+     * The key holds the indices of the sub-block along the dimensions that split series, in this order:
+     * R (rotation), I (illumination), H (phase), V (view), B (block), S (scene, unless all scenes are
+     * stitched) and M (mosaic tile, unless tiles are autostitched); then its downscaling factor, written PY.
+     * X, Y, Z, C and T never split series: they are positions within a series.
      * <p>
-     * Also, the signature is made with ordering of the dimension, this will allow to sort series according
-     * to the String signature possible.
-     * <p>
-     * To avoid issues with ordering, the maximal number of digits per dimension should be known in advance.
+     * Core series are sorted by key, dimension after dimension, as in the original Bio-Formats reader:
+     * the resolution levels of a series follow each other.
      */
-    static class CoreSignature implements Comparable<CoreSignature> {
-        final String signature;
+    record SeriesKey(String dimensions, int[] values, int downscaling) implements Comparable<SeriesKey> {
 
-        final int hashCode;
+        /** The dimensions that can split series, in the order in which they sort series */
+        private static final String SPLITTING_DIMENSIONS = "RIHVBSM";
+        /** All the dimensions a sub-block can have */
+        private static final String KNOWN_DIMENSIONS = "XYZCT" + SPLITTING_DIMENSIONS;
 
-        final int filePart;
-
-        public CoreSignature(DimensionEntries entries,
-                             String pyramidLevelDimension, int pyramidLevelValue,
-                             Function<String, Integer> maxDigitPerDimension, boolean autostitch,
-                             boolean stitchScenes, int filePartValue) {
-            this.filePart = filePartValue;
-            final StringBuilder signatureBuilder = new StringBuilder();
-            //signatureBuilder.append(filePartDimension);
-            //String digitFormat = "%0"+maxDigitPerDimension.apply(filePartDimension)+"d";
-            //signatureBuilder.append(String.format(digitFormat, filePartValue));
-            entries.getList().stream()
-                    .sorted(Comparator.comparing(e -> dimensionPriority(e.getDimension())))
-                    .forEachOrdered(e -> {
-                        if (!ignoreDimForSeries(e.getDimension(), autostitch, stitchScenes)) {
-                            String digitFormat_inner = "%0"+maxDigitPerDimension.apply(e.getDimension())+"d";
-                            signatureBuilder.append(e.getDimension())
-                                    .append(String.format(digitFormat_inner, e.getStart()));
-                        }
-                    });
-            // TODO : put this as a dimension entry directly
-            signatureBuilder.append(pyramidLevelDimension);
-            String digitFormat = "%0"+maxDigitPerDimension.apply(pyramidLevelDimension)+"d";
-            signatureBuilder.append(String.format(digitFormat, pyramidLevelValue));
-            signature = signatureBuilder.toString();
-            hashCode = Objects.hash(signature); // final, so let's precompute the hashcode
+        static SeriesKey of(LibCZI.SubBlockEntry entry, int downscaling, boolean autostitch, boolean stitchScenes)
+                throws FormatException {
+            for (int i = 0; i < entry.dimensionCount(); i++) {
+                if (KNOWN_DIMENSIONS.indexOf(entry.dimension(i)) < 0) {
+                    throw new FormatException("Unknown dimension " + entry.dimension(i));
+                }
+            }
+            StringBuilder dimensions = new StringBuilder(SPLITTING_DIMENSIONS.length());
+            int[] values = new int[SPLITTING_DIMENSIONS.length()];
+            for (int i = 0; i < SPLITTING_DIMENSIONS.length(); i++) {
+                char d = SPLITTING_DIMENSIONS.charAt(i);
+                if (!entry.has(d) || (d == 'S' && stitchScenes) || (d == 'M' && autostitch)) continue;
+                values[dimensions.length()] = entry.start(d);
+                dimensions.append(d);
+            }
+            return new SeriesKey(dimensions.toString(), Arrays.copyOf(values, dimensions.length()), downscaling);
         }
 
+        /** @return the index of the series along each splitting dimension, and its downscaling factor as PY */
         public Map<String, Integer> getDimensions() {
-            Map<String, Integer> resultMap = new HashMap<>();
-
-            // Iterate over the characters in the input string
-            int startIndex = 0;
-            int endIndex = startIndex+1;
-            //for (int i = 0; i < signature.length(); i++) {
-            while (startIndex<signature.length()) {
-                //char currentChar = signature.charAt(startIndex);
-                // Check if the current character is alphabetical
-                //assert Character.isLetter(currentChar);
-
-                // Find the index of the digit character after the alphabetical characters
-                while (endIndex < signature.length() && !Character.isDigit(signature.charAt(endIndex))) {
-                    endIndex++;
-                }
-
-                // Extract the dimension substring and convert it to an integer value
-                String dimension = signature.substring(startIndex, endIndex);
-                startIndex = endIndex;
-
-                while (endIndex < signature.length() && Character.isDigit(signature.charAt(endIndex))) {
-                    endIndex++;
-                }
-
-                String numberString = signature.substring(startIndex, endIndex);
-                int number = Integer.parseInt(numberString);
-
-                startIndex = endIndex;
-
-                // Add the alphabetical character and the associated integer to the map
-                resultMap.put(dimension, number);
-
+            Map<String, Integer> dimensionToIndex = new HashMap<>();
+            for (int i = 0; i < dimensions.length(); i++) {
+                dimensionToIndex.put(String.valueOf(dimensions.charAt(i)), values[i]);
             }
-            return resultMap;
+            dimensionToIndex.put(RESOLUTION_LEVEL_DIMENSION, downscaling);
+            return dimensionToIndex;
+        }
+
+        @Override
+        public int compareTo(SeriesKey o) {
+            int n = Math.min(dimensions.length(), o.dimensions.length());
+            for (int i = 0; i < n; i++) {
+                int c = Character.compare(dimensions.charAt(i), o.dimensions.charAt(i));
+                if (c != 0) return c;
+                c = Integer.compare(values[i], o.values[i]);
+                if (c != 0) return c;
+            }
+            if (dimensions.length() != o.dimensions.length()) {
+                // One key has more dimensions: compare its next dimension with the 'P' of PY in the other
+                char a = n < dimensions.length() ? dimensions.charAt(n) : 'P';
+                char b = n < o.dimensions.length() ? o.dimensions.charAt(n) : 'P';
+                return Character.compare(a, b);
+            }
+            return Integer.compare(downscaling, o.downscaling);
         }
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
-            CoreSignature that = (CoreSignature) o;
-            return signature.equals(that.signature);
+            return o instanceof SeriesKey k && downscaling == k.downscaling
+                    && dimensions.equals(k.dimensions) && Arrays.equals(values, k.values);
         }
 
         @Override
         public int hashCode() {
-            return hashCode;
-        }
-
-        @Override
-        public int compareTo(CoreSignature o) {
-            return this.signature.compareTo(o.signature); // Sort based on string
+            return 31 * (31 * dimensions.hashCode() + Arrays.hashCode(values)) + downscaling;
         }
 
         @Override
         public String toString() {
-            return signature;
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < dimensions.length(); i++) sb.append(dimensions.charAt(i)).append(values[i]);
+            return sb.append(RESOLUTION_LEVEL_DIMENSION).append(downscaling).toString();
         }
-
     }
 
-    static class DimensionEntries {
-
-        final List<DimensionEntry> entryList = new ArrayList<>();
-        final int filePart;
-
-        public DimensionEntries(LibCZI.SubBlockDirectorySegment.SubBlockDirectorySegmentData.SubBlockDirectoryEntry entry,
-                                int filePart) {
-            this.filePart = filePart;
-            this.pixelType = entry.getPixelType();
-            this.compression = entry.getCompression();
-            int ds = (int) Math.round((double)(entry.getDimension("X").size)/(double)(entry.getDimension("X").storedSize));
-            this.downSampling = Math.max(ds,1); // The downsampling factor could go below 1 for PALM dataset, but within the block, the real data is such that there's no downsampling - just the pixel size changes
-            this.filePosition = entry.getFilePosition();
-
-            LibCZI.SubBlockSegment.SubBlockSegmentData.SubBlockDirectoryEntryDV.DimensionEntry[] entries = entry.getDimensionEntries();
-
-            for (LibCZI.SubBlockSegment.SubBlockSegmentData.SubBlockDirectoryEntryDV.DimensionEntry dimensionEntry : entries) {
-                entryList.add(new DimensionEntry(dimensionEntry.dimension, dimensionEntry.start, dimensionEntry.storedSize));
-            }
-        }
-
-        public Collection<DimensionEntry> getList() {
-            return entryList;
-        }
-
-        final int pixelType;
-
-        public int getPixelType() {
-            return pixelType;
-        }
-
-        final int compression;
-        public Integer getCompression() {
-            return compression;
-        }
-
+    /**
+     * The sub-blocks of one core series, and their bounds, collected while reading the sub-block directory.
+     */
+    private static final class CoreBlocks {
+        final int pixelType, compression;
+        /** Downscaling factor of the resolution level, at least 1 */
         final int downSampling;
-        public int getDownSampling() {
-            return downSampling;
+        int nBlocks;
+        int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE,
+                minC = Integer.MAX_VALUE, minT = Integer.MAX_VALUE;
+        int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE,
+                maxC = Integer.MIN_VALUE, maxT = Integer.MIN_VALUE;
+        int maxBlockSizeX = -1, maxBlockSizeY = -1;
+        /** The sub-blocks of each plane: they differ only by X and Y */
+        final HashMap<CZTKey, List<SubBlock>> blocksPerPlane = new HashMap<>();
+
+        /** @param first the first sub-block of the core series, which gives its pixel type and compression */
+        CoreBlocks(LibCZI.SubBlockEntry first) {
+            pixelType = first.pixelType();
+            compression = first.compression();
+            // Can be below 1 for PALM data, but the stored pixels are not downscaled: only the pixel size changes
+            downSampling = Math.max((int) Math.round(downscaling(first)), 1);
         }
 
-        public DimensionEntry getDimension(String dim) {
-            for (DimensionEntry entry:getList()) {
-                if (entry.dimension.equals(dim)) {
-                    return entry;
-                }
-            }
-            throw new IllegalArgumentException("No dimension "+dim+" found");
+        void add(LibCZI.SubBlockEntry entry, int filePart) {
+            nBlocks++;
+            int sizeX = entry.storedSize('X'), sizeY = entry.storedSize('Y');
+            maxBlockSizeX = Math.max(maxBlockSizeX, sizeX);
+            maxBlockSizeY = Math.max(maxBlockSizeY, sizeY);
+            int x = entry.start('X') / downSampling, y = entry.start('Y') / downSampling;
+            int z = entry.start('Z'), c = entry.start('C'), t = entry.start('T');
+            int sizeZ = entry.storedSize('Z'), sizeT = entry.storedSize('T');
+            minX = Math.min(minX, x);
+            maxX = Math.max(maxX, x + sizeX);
+            minY = Math.min(minY, y);
+            maxY = Math.max(maxY, y + sizeY);
+            minZ = Math.min(minZ, z);
+            maxZ = Math.max(maxZ, z + sizeZ);
+            minC = Math.min(minC, c);
+            maxC = Math.max(maxC, c + entry.storedSize('C'));
+            minT = Math.min(minT, t);
+            maxT = Math.max(maxT, t + sizeT);
+
+            SubBlock block = new SubBlock(filePart, entry.filePosition(),
+                    entry.start('X'), entry.start('Y'), z, t, sizeX, sizeY);
+            addToPlane(new CZTKey(c, z, t), block);
+            // Line scans: a sub-block can hold several Z or T. It is listed in each plane it holds, and the
+            // offset of the plane in the sub-block is the difference with the sub-block start (see readRawPixelData)
+            for (int zi = z + 1; zi < z + sizeZ; zi++) addToPlane(new CZTKey(c, zi, t), block);
+            for (int ti = t + 1; ti < t + sizeT; ti++) addToPlane(new CZTKey(c, z, ti), block);
         }
 
-        final long filePosition;
-        public long getFilePosition() {
-            return filePosition;
+        private void addToPlane(CZTKey key, SubBlock block) {
+            blocksPerPlane.computeIfAbsent(key, k -> new ArrayList<>()).add(block);
         }
 
-        public boolean hasDimension(String dim) {
-            for (DimensionEntry entry:getList()) {
-                if (entry.dimension.equals(dim)) {
-                    return true;
-                }
-            }
-            return false;
-        }
+        /**
+         * Sets the size of the core series from the bounds of its sub-blocks. Lower resolution levels of an
+         * autostitched image take the size and origin of the full resolution level, divided by their downscaling.
+         *
+         * @return the origin (x, y) of the core series in the coordinates of its sub-blocks
+         */
+        int[] setOriginAndSize(CoreMetadata ms0, boolean autostitch,
+                               int minX_maxRes, int minY_maxRes, int nPixX_maxRes, int nPixY_maxRes) {
+            if (minZ != 0) logger.warn("No block found with Z = 0, first Z block found at Z = " + minZ);
+            if (minC != 0) logger.warn("No block found with C = 0, first C block found at C = " + minC);
+            if (minT != 0) logger.warn("No block found with T = 0, first T block found at T = " + minT);
 
-        static class DimensionEntry {
-            //LibCZI.SubBlockSegment.SubBlockSegmentData.SubBlockDirectoryEntryDV.DimensionEntry entry;
-            final String dimension;
-            final int start;
-            final int storedSize;
-            public DimensionEntry(String dimension, int start, int storedSize) {
-                this.dimension = dimension;
-                this.start = start;
-                this.storedSize = storedSize;
-            }
+            ms0.sizeZ = maxZ;
+            ms0.sizeC = maxC;
+            ms0.sizeT = maxT;
 
-            public String getDimension() {
-                return dimension;
-            }
-
-            public int getStart() {
-                return start;
+            if ((downSampling != 1) && autostitch) {
+                ms0.sizeX = nPixX_maxRes / downSampling;
+                ms0.sizeY = nPixY_maxRes / downSampling;
+                return new int[]{minX_maxRes / downSampling, minY_maxRes / downSampling};
+            } else {
+                ms0.sizeX = maxX - minX;
+                ms0.sizeY = maxY - minY;
+                return new int[]{minX, minY};
             }
         }
     }
+
+    /** Index of a plane: channel, z and time point */
+    record CZTKey(int c, int z, int t) {}
 
     /**
-     * This is a class that wraps three numbers c,z,t and an object
-     * can be used as a key in a hashmap.
-     * <p>
-     * It's used to create a Map from CZTKey to Blocks instead of
-     * Map from C to Map from Z to Map from T to Blocks
+     * A sub-block, as kept by the reader to read pixels. There is one per sub-block of the file, so it must stay
+     * small. Starts are in the pixels of the full resolution level, sizes in the stored pixels.
      */
-    static class CZTKey {
-        public final int c,z,t;
-        public final int hashCode;
-        public CZTKey(int c, int z, int t) {
-            this.c = c;
-            this.z = z;
-            this.t = t;
-            hashCode = Objects.hash(c,z,t);
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
-            CZTKey that = (CZTKey) o;
-            return (that.z == this.z)&&(that.c == this.c)&&(that.t == this.t);
-        }
-        @Override
-        public int hashCode() {
-            return hashCode;
-        }
-
-        @Override
-        public String toString() {
-            return "C:"+c+"; Z:"+z+"; T:"+t;
-        }
-    }
-
-    /**
-     * A stripped down version of
-     * {@link LibCZI.SubBlockDirectorySegment.SubBlockDirectorySegmentData.SubBlockDirectoryEntry}
-     * Because we have really many of these objects, and it's critical to keep these objects as small as possible
-     */
-    static class MinDimEntry {
-        final long filePosition;
-        final int dimensionStartX, dimensionStartY;
-        final int storedSizeX, storedSizeY;
-        final int dimensionStartZ;
-        final int dimensionStartT;
-        final int filePart;
-        public MinDimEntry(DimensionEntries entry) {
-            filePosition = entry.getFilePosition();
-            dimensionStartX = entry.getDimension("X").start;
-            dimensionStartY = entry.getDimension("Y").start;
-            if (entry.hasDimension("Z")) {
-                dimensionStartZ = entry.getDimension("Z").start;
-            } else {
-                dimensionStartZ = 0;
-            }
-            if (entry.hasDimension("T")) {
-                dimensionStartT = entry.getDimension("T").start;
-            } else {
-                dimensionStartT = 0;
-            }
-            storedSizeX = entry.getDimension("X").storedSize;
-            storedSizeY = entry.getDimension("Y").storedSize;
-            filePart = entry.filePart;
-        }
-
-    }
+    record SubBlock(int filePart, long filePosition, int startX, int startY, int startZ, int startT,
+                    int storedSizeX, int storedSizeY) {}
 
     /** Duplicates this reader for parallel reading.
      * Creating a reader with this method allows to keep a very low memory footprint
@@ -2049,30 +1628,59 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     }
 
     /**
-     * A structure that helps to group all CZI segments
-     * that are used in the file initialization
+     * The segments of one file of a CZI dataset that the initialisation needs, read with a single stream.
      */
-    private static class CZISegments {
-        final LibCZI.FileHeaderSegment fileHeader;
-        final LibCZI.SubBlockDirectorySegment subBlockDirectory; // Some multipart files could have a part without this segment
-        final LibCZI.AttachmentDirectorySegment attachmentDirectory;
-        final LibCZI.MetaDataSegment metadata;
-        final double[] timeStamps;
+    private static final class CziPart {
         final String fileName;
-        public CZISegments(String id, boolean littleEndian) throws IOException {
-            this.fileName = id;
-            this.fileHeader = LibCZI.getFileHeaderSegment(id, BUFFER_SIZE, littleEndian);
-            this.subBlockDirectory = LibCZI.getSubBlockDirectorySegment(this.fileHeader.data.subBlockDirectoryPosition, id, BUFFER_SIZE, littleEndian);
-            this.attachmentDirectory = LibCZI.getAttachmentDirectorySegment(this.fileHeader.data.attachmentDirectoryPosition, id, BUFFER_SIZE, littleEndian);
+        final LibCZI.AttachmentEntry[] attachments;
+        final LibCZI.MetadataSegment metadata;
+        final double[] timeStamps; // in seconds, empty if there are none
+        private LibCZI.SubBlockEntry[] subBlocks; // empty if this part has no sub-block directory
 
-            // For searching of blocks at the end of the file, just in case the metadata subblock has been deleted
-            long lastBlockPosition = subBlockDirectory!=null?LibCZI.getPositionLastBlock(subBlockDirectory):0;
-            this.metadata = LibCZI.getMetaDataSegment(this.fileHeader.data.metadataPosition, id, BUFFER_SIZE, littleEndian, lastBlockPosition);
+        private CziPart(String fileName, LibCZI.SubBlockEntry[] subBlocks, LibCZI.AttachmentEntry[] attachments,
+                        LibCZI.MetadataSegment metadata, double[] timeStamps) {
+            this.fileName = fileName;
+            this.subBlocks = subBlocks;
+            this.attachments = attachments;
+            this.metadata = metadata;
+            this.timeStamps = timeStamps;
+        }
 
-            if (attachmentDirectory!=null) {
-                this.timeStamps = LibCZI.getTimeStamps(this.attachmentDirectory, id, BUFFER_SIZE, littleEndian);
-            } else {
-                this.timeStamps = new double[0];
+        static CziPart read(String fileName) throws IOException {
+            try (RandomAccessInputStream in = new RandomAccessInputStream(fileName, BUFFER_SIZE)) {
+                LibCZI.FileHeader header = LibCZI.readFileHeader(in);
+                LibCZI.SubBlockEntry[] subBlocks = LibCZI.readSubBlockDirectory(in, header.subBlockDirectoryPosition());
+                // Where to search for the metadata segment, in case it was deleted and rewritten after the sub-blocks
+                long lastBlockPosition = 0;
+                if (subBlocks == null) {
+                    subBlocks = new LibCZI.SubBlockEntry[0]; // Some parts of multi-part files have no directory
+                } else {
+                    lastBlockPosition = -1;
+                    for (LibCZI.SubBlockEntry entry : subBlocks) {
+                        lastBlockPosition = Math.max(lastBlockPosition, entry.filePosition());
+                    }
+                }
+                LibCZI.AttachmentEntry[] attachments = LibCZI.readAttachmentDirectory(in, header.attachmentDirectoryPosition());
+                LibCZI.MetadataSegment metadata = LibCZI.readMetadata(in, header.metadataPosition(), lastBlockPosition);
+                double[] timeStamps = LibCZI.readTimeStamps(in, attachments);
+                return new CziPart(fileName, subBlocks, attachments, metadata, timeStamps);
+            }
+        }
+
+        LibCZI.SubBlockEntry[] subBlocks() {
+            return subBlocks;
+        }
+
+        /** The directory entries are only needed to build the core series, and there can be millions */
+        void releaseSubBlocks() {
+            subBlocks = null;
+        }
+
+        /** @return the bytes of a CZI file embedded as an attachment ("Label", "SlidePreview"), or null */
+        byte[] readEmbeddedCzi(String name) throws IOException {
+            if (attachments.length == 0) return null;
+            try (RandomAccessInputStream in = new RandomAccessInputStream(fileName, BUFFER_SIZE)) {
+                return LibCZI.readEmbeddedCzi(in, attachments, name);
             }
         }
     }
@@ -2082,7 +1690,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
      * when only subregions are requested.
      */
     static class SubBlockLRUCache extends
-            LinkedHashMap<MinDimEntry, SoftReference<byte[]>>
+            LinkedHashMap<SubBlock, SoftReference<byte[]>>
     {
 
         private static final long serialVersionUID = 1L;
@@ -2091,7 +1699,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
         AtomicLong totalWeight = new AtomicLong();
 
-        HashMap<MinDimEntry, Long> cost = new HashMap<>();
+        HashMap<SubBlock, Long> cost = new HashMap<>();
 
         public SubBlockLRUCache(final int iniSize, final long maxCost) {
             super(iniSize, 0.75f, true);
@@ -2112,7 +1720,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
         @Override
         protected boolean removeEldestEntry(
-                final Map.Entry<MinDimEntry, SoftReference<byte[]>> eldest)
+                final Map.Entry<SubBlock, SoftReference<byte[]>> eldest)
         {
             if (totalWeight.get() > maxCost) {
                 totalWeight.addAndGet(-cost.get(eldest.getKey()));
@@ -2127,12 +1735,12 @@ public class ZeissQuickStartCZIReader extends FormatReader {
          * @return the cached block, or null if it is not in the cache or was garbage collected.
          * Synchronized because a get in an access-ordered LinkedHashMap modifies it.
          */
-        synchronized byte[] getBlock(final MinDimEntry key) {
+        synchronized byte[] getBlock(final SubBlock key) {
             final SoftReference<byte[]> ref = get(key);
             return ref == null ? null : ref.get();
         }
 
-        synchronized public void touch(final MinDimEntry key,
+        synchronized public void touch(final SubBlock key,
                                        final byte[] value)
         {
             final SoftReference<byte[]> ref = get(key);
@@ -2185,11 +1793,11 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             this.reader = reader;
         }
 
-        void initializeMetadata(Map<Integer, CZISegments> cziPartToSegments,
+        void initializeMetadata(Map<Integer, CziPart> cziPartToSegments,
                                 List< // CoreIndex
                                         HashMap<CZTKey, // CZT
-                                                // List<LibCZI.SubBlockDirectorySegment.SubBlockDirectorySegmentData.SubBlockDirectoryEntry>>>
-                                                List<MinDimEntry>>>
+                                                
+                                                List<SubBlock>>>
                                         mapCoreTZCToBlocks) throws FormatException, IOException {
             // MetaData from xml file
             DocumentBuilder parser = XMLTools.createBuilder();
@@ -2197,7 +1805,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             // But is everything in the master file ??? TODO: verify whether all xml metadata are in the master file
             readXMLMetadata(cziPartToSegments.get(0).metadata, parser);
 
-            // Timestamps are already read when creating the CZISegments objects
+            // Timestamps are already read when reading the CziPart objects
             MetadataTools.populatePixels(reader.store, reader, true);
 
             // Needs to set the instrument reference before calling the next method, assumed only one per czi file (or fileset for multi-series files)
@@ -2353,8 +1961,8 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             }
         }
 
-        private void readXMLMetadata(LibCZI.MetaDataSegment metaDataSegment, DocumentBuilder parser) throws FormatException, IOException {
-            String xml = metaDataSegment.data.xml;
+        private void readXMLMetadata(LibCZI.MetadataSegment metaDataSegment, DocumentBuilder parser) throws FormatException, IOException {
+            String xml = metaDataSegment.xml();
             xml = XMLTools.sanitizeXML(xml);
             //System.out.println(xml);
             translateMetadata(xml, parser);
@@ -3144,25 +2752,25 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         private LibCZI.SubBlockMeta getSubBlockMeta(int c, int z, int t, int coreIdx,
                                                     List< // CoreIndex
                                                             HashMap<CZTKey, // CZT
-                                                                    List<MinDimEntry>>>
+                                                                    List<SubBlock>>>
                                                             mapCoreCZTToBlocks,
                                                     DocumentBuilder parser) throws IOException {
             CZTKey czt = new CZTKey(c,z,t);
-            List<MinDimEntry> blocks = mapCoreCZTToBlocks.get(coreIdx).get(czt);
+            List<SubBlock> blocks = mapCoreCZTToBlocks.get(coreIdx).get(czt);
             if ((blocks==null) || (blocks.isEmpty())) return null;
-            LibCZI.SubBlockSegment block = LibCZI.getBlock(reader.getStream(blocks.get(0).filePart), blocks.get(0).filePosition);
-            return LibCZI.readSubBlockMeta(reader.getStream(blocks.get(0).filePart), block, parser);
+            LibCZI.SubBlockHeader block = LibCZI.readSubBlockHeader(reader.getStream(blocks.get(0).filePart()), blocks.get(0).filePosition());
+            return LibCZI.readSubBlockMeta(reader.getStream(blocks.get(0).filePart()), block, parser);
         }
 
         private class Corner {
             Length x, y, z;
 
-            Corner fromSubBlockMeta(Collection<MinDimEntry> blocks, Unit<Length> unitLength, DocumentBuilder parser) {
+            Corner fromSubBlockMeta(Collection<SubBlock> blocks, Unit<Length> unitLength, DocumentBuilder parser) {
 
-                for (MinDimEntry iBlock : blocks) {
+                for (SubBlock iBlock : blocks) {
                     try {
-                        LibCZI.SubBlockSegment block = LibCZI.getBlock(reader.getStream(iBlock.filePart), iBlock.filePosition);
-                        LibCZI.SubBlockMeta sbm = LibCZI.readSubBlockMeta(reader.getStream(iBlock.filePart), block, parser);
+                        LibCZI.SubBlockHeader block = LibCZI.readSubBlockHeader(reader.getStream(iBlock.filePart()), iBlock.filePosition());
+                        LibCZI.SubBlockMeta sbm = LibCZI.readSubBlockMeta(reader.getStream(iBlock.filePart()), block, parser);
 
                         if (sbm.stageX != null) {
                             //  if true, the unit is micrometer
@@ -3190,23 +2798,23 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 return this;
             }
 
-            Corner fromBlocks(Collection<MinDimEntry> blocks, int iCoreIndex, Unit<Length> unitLength) {
-                for (MinDimEntry iBlock : blocks) {
-                    Length posX = new Length((double) iBlock.dimensionStartX/(double) reader.coreIndexToDownscaleFactor.get(iCoreIndex)
+            Corner fromBlocks(Collection<SubBlock> blocks, int iCoreIndex, Unit<Length> unitLength) {
+                for (SubBlock iBlock : blocks) {
+                    Length posX = new Length((double) iBlock.startX()/(double) reader.coreIndexToDownscaleFactor.get(iCoreIndex)
                             *coreToPixSizeX.get(iCoreIndex).value(unitLength).doubleValue(), unitLength);
                     if ((x == null)||(x.value().doubleValue()>posX.value(unitLength).doubleValue())) {
                         x = posX;
                     }
 
                     // UnitLength in Y may be Reference Frames for Line scans
-                    Length posY = new Length((double) iBlock.dimensionStartY/(double) reader.coreIndexToDownscaleFactor.get(iCoreIndex)
+                    Length posY = new Length((double) iBlock.startY()/(double) reader.coreIndexToDownscaleFactor.get(iCoreIndex)
                             *coreToPixSizeY.get(iCoreIndex).value(coreToPixSizeY.get(iCoreIndex).unit()).doubleValue(), coreToPixSizeY.get(iCoreIndex).unit());
                     if ((y == null)||(y.value().doubleValue()>posY.value(unitLength).doubleValue())) {
                         y = posY;
                     }
                     if (!coreToPixSizeZ.isEmpty()) {
                         if (coreToPixSizeZ.get(iCoreIndex).unit().equals(unitLength)) { // Sometimes, x and y are in um while z is undef
-                            Length posZ = new Length((double) iBlock.dimensionStartZ
+                            Length posZ = new Length((double) iBlock.startZ()
                                     * coreToPixSizeZ.get(iCoreIndex).value(unitLength).doubleValue(), unitLength);
                             if ((z == null) || (z.value().doubleValue() > posZ.value(unitLength).doubleValue())) {
                                 z = posZ;
@@ -3222,9 +2830,9 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         private void setSpaceAndTimeInformation( // of series and of planes
                                                  List< // CoreIndex
                                                          HashMap<CZTKey, // CZT
-                                                                 List<MinDimEntry>>>
+                                                                 List<SubBlock>>>
                                                          mapCoreCZTToBlocks,
-                                                 DocumentBuilder parser, CZISegments cziSegments) throws IOException {
+                                                 DocumentBuilder parser, CziPart cziSegments) throws IOException {
 
             // Time : timestamp storing when each series was acquired
             Timestamp[] coreIndexTimeStamp = new Timestamp[reader.core.size()];
@@ -3252,18 +2860,18 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
             int coreUsedForXYOffset = 0;
 
-            final Comparator<CZTKey> keyComparator = Comparator.comparingInt((CZTKey p) -> p.t)
-                    .thenComparingInt(p -> p.c)
-                    .thenComparingInt(p -> p.z);
+            final Comparator<CZTKey> keyComparator = Comparator.comparingInt((CZTKey p) -> p.t())
+                    .thenComparingInt(p -> p.c())
+                    .thenComparingInt(p -> p.z());
 
-            HashMap<CZTKey, List<MinDimEntry>> blocksForXYOffset = mapCoreCZTToBlocks.get(coreUsedForXYOffset);
+            HashMap<CZTKey, List<SubBlock>> blocksForXYOffset = mapCoreCZTToBlocks.get(coreUsedForXYOffset);
             CZTKey cztKeyForXYOffset = blocksForXYOffset.keySet().stream().min(keyComparator).get();
 
-            MinDimEntry firstSubBlock = blocksForXYOffset
+            SubBlock firstSubBlock = blocksForXYOffset
                     .get(cztKeyForXYOffset).get(0);
 
-            LibCZI.SubBlockSegment block = LibCZI.getBlock(reader.getStream(firstSubBlock.filePart), firstSubBlock.filePosition);
-            LibCZI.SubBlockMeta sbm = LibCZI.readSubBlockMeta(reader.getStream(firstSubBlock.filePart), block, parser);
+            LibCZI.SubBlockHeader block = LibCZI.readSubBlockHeader(reader.getStream(firstSubBlock.filePart()), firstSubBlock.filePosition());
+            LibCZI.SubBlockMeta sbm = LibCZI.readSubBlockMeta(reader.getStream(firstSubBlock.filePart()), block, parser);
             // Here we assume the first core is not a special weird image like label or overview
             // - Is there any valid metadata tags for the stage position ?
             if (((sbm.stageX!=null)&&(sbm.stageX.unit().equals(UNITS.MICROMETER)))&&
@@ -3272,8 +2880,8 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                     (coreToPixSizeY.get(coreUsedForXYOffset).unit().equals(UNITS.MICROMETER))) {
                 // Yes! Let's apply Strategy 1
                 // What is the block coordinates in pixel?
-                int coordX = firstSubBlock.dimensionStartX;
-                int coordY = firstSubBlock.dimensionStartY;
+                int coordX = firstSubBlock.startX();
+                int coordY = firstSubBlock.startY();
                 // Let's compute this block coordinates in micrometer
                 double pixSizeXMicrometer = coreToPixSizeX.get(coreUsedForXYOffset).value(UNITS.MICROMETER).doubleValue();
                 double pixSizeYMicrometer = coreToPixSizeY.get(coreUsedForXYOffset).value(UNITS.MICROMETER).doubleValue();
@@ -3345,7 +2953,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 // not generated from a microscope) or, micrometers in the other cases
                 Unit<Length> unitLength = coreToPixSizeX.get(iCoreIndex).unit();
 
-                CoreSignature signature = reader.coreIndexToSignature.get(iCoreIndex);
+                SeriesKey signature = reader.coreIndexToSignature.get(iCoreIndex);
 
                 // Set stage name
                 String sceneName;
@@ -3378,7 +2986,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 }
 
                 int nChannels = reader.getSizeC();
-                List<MinDimEntry> blocks;
+                List<SubBlock> blocks;
 
                 Length planePosX, planePosY, planePosZ = null; // plane position of the current coreindex - do not vary over z and t, but that could happen
 
