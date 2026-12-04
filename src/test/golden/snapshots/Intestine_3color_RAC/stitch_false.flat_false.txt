@@ -17,7 +17,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=2473ffbd37505089 [462,346 301x203]=293781563806e531 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=d8fbed94db2152de [462,346 301x203]=812fc632bd996b43 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=418ccc0cebc9cb99 [462,346 301x203]=7065dd5fa32b6aaf lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -30,7 +30,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=a8ddfb8f3e560638 [462,346 301x203]=6c36a27afbbaac71 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=a9455693f889df29 [462,346 301x203]=f0a9a362c3d023b3 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=d55d7b9d074ecb9c [462,346 301x203]=f68f9daa17fb20e0 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -43,7 +43,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=b4f7dac6bf121c6d [462,346 301x203]=ba2d7af74b423432 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=6c68b9e5ce30e903 [462,346 301x203]=dcd9b18ea15c3d76 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=5934cc90b31efb0f [462,346 301x203]=805cfa917b049250 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -56,7 +56,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=c122941b0c2081e7 [462,346 301x203]=b82bbc75ab6dd874 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=1805d3601d76ceb9 [462,346 301x203]=a10b27d15769f95a lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=ce385c4299668331 [462,346 301x203]=29bf79b45842c342 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -69,7 +69,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=6d2f86292fa2c8c3 [462,346 301x203]=2fc3bef86e3569db lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=c00922ae4c9a4344 [462,346 301x203]=c0100a5dcd957712 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=33daa0fa3208a29c [462,346 301x203]=fc0b0989409b8885 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -82,7 +82,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=b6ce603e4e72fe39 [462,346 301x203]=9ff97274ab4fdcf2 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=5cbf3436c4c0fb09 [462,346 301x203]=7994b7f6602ddcc7 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=58739ad8ef79f03e [462,346 301x203]=41efc68ccffdf1eb lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -95,7 +95,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=f6411d11f816335c [462,346 301x203]=85e4367526f7e592 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=105739e2c1d67836 [462,346 301x203]=eb37a53319d98573 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=5912da64164ac146 [462,346 301x203]=df1a4577d43b2e70 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -108,7 +108,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=9fe74d3b3e2eba2d [462,346 301x203]=d30b24aba120b8c9 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=be7b6f808f452ba9 [462,346 301x203]=11e43c716b85cb38 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=a8008296f82a9aef [462,346 301x203]=cad315efe5fbbf11 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -121,7 +121,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=adf761e226d437fc [462,346 301x203]=d3bcc63c2906491a lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=e534276aea804fb2 [462,346 301x203]=de386342aad3c078 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=8e2a379766ac3ea8 [462,346 301x203]=cb2bc676a3ad6e27 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -134,7 +134,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=f81c46bf89a7d772 [462,346 301x203]=98504cff45ec2db6 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=ac2dac7e8b3fe09e [462,346 301x203]=346b1d774e7fe830 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=4349dd67eb7255d8 [462,346 301x203]=518aa397b5f7db12 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -147,7 +147,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=c577f65797f21515 [462,346 301x203]=9b43ac2f22cfe0f2 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=2b4318799326894f [462,346 301x203]=090589125201c3ef lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=3e007e4f4c9cb989 [462,346 301x203]=8fca433661b8dccd lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -160,7 +160,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=1696272d3c08c4b3 [462,346 301x203]=60de8892f291c20a lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=6180169b916b8fbc [462,346 301x203]=43ba47706b2bfe99 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=5a068300254ebed1 [462,346 301x203]=e56e711f70f7d35c lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -173,7 +173,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=a6c48872b0fe1377 [462,346 301x203]=0daf36a209cffeab lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=019900690bf20c60 [462,346 301x203]=70f836e592f8278f lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=385e335cb1d60dea [462,346 301x203]=958778dbfa8e4f03 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -186,7 +186,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=92fed3f31a647f52 [462,346 301x203]=7dd43129b2250856 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=ff3002d9c92f6002 [462,346 301x203]=e860eb4f047c40be lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=d604e373d4551804 [462,346 301x203]=819b921d515b785f lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -199,7 +199,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=42d4be321b5d460f [462,346 301x203]=df918df841510492 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=1600e215854f93bc [462,346 301x203]=326b6008b3356e32 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=431e79a74b17f5c7 [462,346 301x203]=59cd750273d17086 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -212,7 +212,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=78cb6dd0e2e87fba [462,346 301x203]=75d6089798627d29 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=e532be23d3ab9c73 [462,346 301x203]=cbc4fe111b7d9eaa lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=31919253f5526486 [462,346 301x203]=47d23d6724e07703 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -225,7 +225,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=e72189c625849fe2 [462,346 301x203]=7ee23390e0681226 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=c8e8a2eb116773c9 [462,346 301x203]=a1beda042045345a lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=256d8be2ffb335d7 [462,346 301x203]=40e47f3241053971 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -238,7 +238,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=4bd067141bb5a1b2 [462,346 301x203]=bf9d513f3391d406 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=11da7752002247b4 [462,346 301x203]=7e75afd88197cbdc lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=85e5679ec392100a [462,346 301x203]=0ee657b6d562a3a1 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -251,7 +251,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=458546bf1861cad2 [462,346 301x203]=cf7705c8cccdc209 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=cc05230954abbe97 [462,346 301x203]=c1274c90d44f2e8e lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=2050bca30ae06ae0 [462,346 301x203]=5d2fae1c9f4a4937 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -264,7 +264,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=a50ad3f0ae30b106 [462,346 301x203]=18fc3e6c7cd38459 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=fd691ad581323bd8 [462,346 301x203]=59d9a9cfd6c3f3c4 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=00841f0465dbb850 [462,346 301x203]=91e3c772dd4bda83 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -277,7 +277,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=a5aebb7ee414af68 [462,346 301x203]=548a285a7e167e41 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=626ed124ec8e07e4 [462,346 301x203]=9c1f9939c461bafb lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=b6e7a4dd9c4cd3bf [462,346 301x203]=e52ddf0f63f19606 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -290,7 +290,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=94305ccec95a1b93 [462,346 301x203]=c6d1cd93b515f696 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=06d8ce036f866155 [462,346 301x203]=244814ec62749d71 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=a489388d6c5c398f [462,346 301x203]=ab3e8cefb4567ab2 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -303,7 +303,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=463180117bb5ffe1 [462,346 301x203]=bf7279b30a2b718c lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=60eed7887830743e [462,346 301x203]=aea15e2a589378cf lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=ecdce7c5c6cdc566 [462,346 301x203]=310b4e422a1d5267 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -316,7 +316,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=15cb55be6e7a0cde [462,346 301x203]=ec16eff61a38ca74 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=ab54fe189d1dfd95 [462,346 301x203]=41f4042281ffd4da lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=2843941795198e52 [462,346 301x203]=e8acadd2776e33da lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -329,7 +329,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=46f7a7a20c280812 [462,346 301x203]=a0a627182fea1549 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=1267c35c36c0ca51 [462,346 301x203]=82b23e219d8e9cbb lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=f0c20d0b2e609e1d [462,346 301x203]=20a247b941150e18 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -342,7 +342,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=4f00abcdb16f258f [462,346 301x203]=97cdbba4091edc43 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=71534fe9963b23c4 [462,346 301x203]=dbb34663fe5bb915 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=c94e69ed0442edc3 [462,346 301x203]=57b17580673011dc lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -355,7 +355,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=b08387c6358db7f7 [462,346 301x203]=4f990343fa73cc8b lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=16c7d96b3d3bfb52 [462,346 301x203]=0b71986d7f046e63 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=1bd9e5f739f04395 [462,346 301x203]=d042ae2b3a629d15 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -368,7 +368,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=9b981ef5c339ef24 [462,346 301x203]=9b0f52e696430374 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=af6e361c57875460 [462,346 301x203]=c69df6c3cef87bf5 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=486f9432e1e0b273 [462,346 301x203]=de14e4be57cbfb23 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -381,7 +381,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=7c77d9d9d9a23335 [462,346 301x203]=0806f7d04e8f3d28 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=997eecdf0d98d626 [462,346 301x203]=584cd7c74861aa1b lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=c3ca32a8bf4c9f8c [462,346 301x203]=8249022c28d2fe4d lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 
@@ -394,7 +394,7 @@ labels.phase: null
   plane 0 (z=0 c=0 t=0) [0,0 1388x1040]=f39f77bf240eb507 [462,346 301x203]=cc56901b7338d963 lut8=null lut16=bb7014ef8189f5b9
   plane 2 (z=0 c=2 t=0) [0,0 1388x1040]=5d8434ec95d0d06d [462,346 301x203]=40dbb47803a0bdd7 lut8=null lut16=8e5e7517712cc37d
   plane 3 (z=0 c=3 t=0) [0,0 1388x1040]=cdee932db3235d36 [462,346 301x203]=c3c6608c2357a8b9 lut8=null lut16=null
-  callerBuffer: INCONSISTENT (plane 0 into buffer: WRONG, plane 3 into same buffer: WRONG, plane 0 read again: ok)
+  callerBuffer: consistent
   copy from series 0: same pixels
   copy from here: same pixels
 

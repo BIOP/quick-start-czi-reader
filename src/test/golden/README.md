@@ -80,3 +80,10 @@ Other properties:
 Private or very large local files can be tested the same way: list their paths in a corpus file
 of your own, and keep their golden snapshots outside the repository with `golden.corpus` and
 `golden.dir`.
+
+## Shared cache test
+
+`SharedCacheConcurrencyTest` reads the same compressed planes from 8 readers obtained with `copy()`,
+in parallel threads that reuse their buffers, and compares them with a single-threaded read. It runs
+with the normal `mvn test`, in a few seconds, when `Intestine_3color_RAC.czi` is in the sample cache,
+and is skipped otherwise.

@@ -104,6 +104,7 @@ import javax.xml.parsers.DocumentBuilder;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.ref.SoftReference;
@@ -122,11 +123,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.concurrent.locks.Lock;
-import java.util.concurrent.locks.ReentrantLock;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -336,11 +337,12 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     @CopyByRef
     transient SubBlockLRUCache subBlockLRUCache = new SubBlockLRUCache(10 * 1024 * 1024, 400 * 1024 * 1024 );
 
+    /**
+     * Sub-blocks being decoded, with the result they will have. A reader that needs a block another reader
+     * is decoding waits for this result instead of decoding the block a second time.
+     */
     @CopyByRef
-    transient Lock cacheLock = new ReentrantLock();
-
-    @CopyByRef
-    transient Set<MinDimEntry> subBlocksCurrentlyLoading = new HashSet<>();
+    transient ConcurrentHashMap<MinDimEntry, CompletableFuture<byte[]>> subBlocksCurrentlyLoading = new ConcurrentHashMap<>();
 
     @CopyByRef
     transient boolean useCache = true;
@@ -426,10 +428,8 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             coreIndexToSeries.clear();
             coreIndexToTZCToMinimalBlocks.clear(); // The big one!
             extraImages.clear(); // Can be big as well
-            cacheLock.lock();
             subBlockLRUCache.clear();
             subBlocksCurrentlyLoading.clear();
-            cacheLock.unlock();
         }
     }
 
@@ -595,6 +595,16 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         }
     }
 
+    /**
+     * Reads the pixels of a sub-block.
+     * <ul>
+     *     <li>Uncompressed sub-block: reads the region {@code tile} of the block (the whole block if null)
+     *     into {@code buf}, allocated if null, and returns it.</li>
+     *     <li>Compressed sub-block: returns the whole decoded block, which can come from the cache shared
+     *     with copies of this reader. {@code tile} and {@code buf} are ignored: the returned array must
+     *     not be modified, and it is never the caller's buffer.</li>
+     * </ul>
+     */
     private byte[] readRawPixelData(
                                     CZTKey key,
                                     MinDimEntry block,
@@ -605,81 +615,89 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                                     int bpp, int totalBpp) throws FormatException, IOException {
         //s.order(isLittleEndian()); -> unnecessary because it is already set when calling the method
 
-        if ((useCache)&&(compression!=UNCOMPRESSED)) {
-            cacheLock.lock(); // acquires lock -> it will be the only thread reading cache properties below
-            if (subBlockLRUCache.containsKey(block)) {
-                byte[] bytes = subBlockLRUCache.get(block).get();
-                if (bytes!=null) {
-                    // - cache hit for block
-                    subBlockLRUCache.touch(block, bytes); // Updates order
-                    cacheLock.unlock();
-                    return bytes;
-                }
-            }
-
-            // - block not in cache
-            if (subBlocksCurrentlyLoading.contains(block)) {
-                // There's already, in a different thread, a reader instance
-                // computing the same block. We need to wait for it to finish
-                try {
-                    do {
-                        // - waiting for block to be computed
-                        cacheLock.unlock();
-                        synchronized (subBlocksCurrentlyLoading) {
-                            subBlocksCurrentlyLoading.wait();
-                        }
-                        cacheLock.lock();
-                        // - is the right block being computed ?
-                    } while (subBlocksCurrentlyLoading.contains(block));
-                    // Yes -> the right block has been computed
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-                byte[] bytes = subBlockLRUCache.get(block).get();
-                if (bytes!=null) {
-                    // - the block has been computed
-                    subBlockLRUCache.touch(block, bytes); // put on top, for LRU cache
-                    cacheLock.unlock();
-                    return bytes;
-                } else {
-                    // weird: the block is not there in the end... maybe it's been removed from the cache
-                    synchronized (subBlocksCurrentlyLoading) {
-                        subBlocksCurrentlyLoading.add(block);
-                    }
-                }
-            } else {
-                // This thread will compute this block
-                synchronized (subBlocksCurrentlyLoading) {
-                    subBlocksCurrentlyLoading.add(block);
-                }
-            }
-            cacheLock.unlock();
+        if (compression == UNCOMPRESSED) {
+            return readUncompressedPixelData(key, block, storedSizeX, storedSizeY, s, tile, buf, bpp, totalBpp);
+        }
+        if (!useCache) {
+            return decodeSubBlock(key, block, compression, storedSizeX, storedSizeY, s, bpp, totalBpp);
         }
 
+        byte[] cached = subBlockLRUCache.getBlock(block);
+        if (cached != null) return cached;
+
+        CompletableFuture<byte[]> decoding = new CompletableFuture<>();
+        CompletableFuture<byte[]> decodedElsewhere = subBlocksCurrentlyLoading.putIfAbsent(block, decoding);
+        if (decodedElsewhere != null) {
+            // Another reader sharing this cache is decoding the block: wait for its result
+            try {
+                return decodedElsewhere.get();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new InterruptedIOException("Interrupted while waiting for a sub-block to be decoded");
+            } catch (ExecutionException e) {
+                // It failed, maybe because that reader was closed: decode the block here, without sharing
+                return decodeSubBlock(key, block, compression, storedSizeX, storedSizeY, s, bpp, totalBpp);
+            }
+        }
+
+        try {
+            // The block may have been decoded and cached between the first check and putIfAbsent
+            byte[] data = subBlockLRUCache.getBlock(block);
+            if (data == null) {
+                data = decodeSubBlock(key, block, compression, storedSizeX, storedSizeY, s, bpp, totalBpp);
+                subBlockLRUCache.touch(block, data);
+            }
+            decoding.complete(data);
+            return data;
+        } catch (Throwable t) {
+            decoding.completeExceptionally(t); // never leave other readers waiting
+            throw t;
+        } finally {
+            subBlocksCurrentlyLoading.remove(block, decoding);
+        }
+    }
+
+    private byte[] readUncompressedPixelData(CZTKey key, MinDimEntry block,
+                                             int storedSizeX, int storedSizeY,
+                                             RandomAccessInputStream s, Region tile, byte[] buf,
+                                             int bpp, int totalBpp) throws FormatException, IOException {
         LibCZI.SubBlockSegment subBlock = LibCZI.getBlock(s, block.filePosition);
         long blockDataOffset = subBlock.dataOffset;
         long blockDataSize = subBlock.data.dataSize;
 
         if ((key.t!=block.dimensionStartT)||(key.z!=block.dimensionStartZ)) { // Line scan with multiple T or Z per subblock
-            if (compression!=UNCOMPRESSED) throw new FormatException("Compression is not supported with line scans.");
             blockDataOffset+= (long) ((key.t - block.dimensionStartT) + (key.z - block.dimensionStartZ)) *totalBpp*Math.max(storedSizeX,storedSizeY);
         }
 
         s.seek(blockDataOffset);
 
-        if (compression == UNCOMPRESSED) {
-            if (buf == null) {
-                buf = new byte[(int) blockDataSize];
-            }
-            if (tile != null) {
-                readPlane(s, tile.x, tile.y, tile.width, tile.height,0,storedSizeX,storedSizeY,buf);
-            }
-            else {
-                s.readFully(buf);
-            }
-            swapRGBIfnecessary(buf, UNCOMPRESSED, bpp, totalBpp);
-            return buf;
+        if (buf == null) {
+            buf = new byte[(int) blockDataSize];
         }
+        if (tile != null) {
+            readPlane(s, tile.x, tile.y, tile.width, tile.height,0,storedSizeX,storedSizeY,buf);
+        }
+        else {
+            s.readFully(buf);
+        }
+        swapRGBIfnecessary(buf, UNCOMPRESSED, bpp, totalBpp);
+        return buf;
+    }
+
+    /** Reads and decompresses a whole compressed sub-block into a new array. */
+    private byte[] decodeSubBlock(CZTKey key, MinDimEntry block, int compression,
+                                  int storedSizeX, int storedSizeY,
+                                  RandomAccessInputStream s,
+                                  int bpp, int totalBpp) throws FormatException, IOException {
+        LibCZI.SubBlockSegment subBlock = LibCZI.getBlock(s, block.filePosition);
+        long blockDataOffset = subBlock.dataOffset;
+        long blockDataSize = subBlock.data.dataSize;
+
+        if ((key.t!=block.dimensionStartT)||(key.z!=block.dimensionStartZ)) { // Line scan with multiple T or Z per subblock
+            throw new FormatException("Compression is not supported with line scans.");
+        }
+
+        s.seek(blockDataOffset);
 
         byte[] data = new byte[(int) blockDataSize];
         s.read(data);
@@ -788,32 +806,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 break;
         }
 
-        if (buf != null && buf.length >= data.length) {
-            System.arraycopy(data, 0, buf, 0, data.length);
-            swapRGBIfnecessary(buf, compression, bpp, totalBpp);
-            if (useCache) {
-                cacheLock.lock();
-                // Block just computed
-                subBlockLRUCache.touch(block, buf);
-                // Put in cache
-                subBlocksCurrentlyLoading.remove(block);
-                cacheLock.unlock();
-                synchronized (subBlocksCurrentlyLoading) {
-                    subBlocksCurrentlyLoading.notifyAll(); // Wake the threads waiting for this block
-                }
-            }
-            return buf;
-        }
         swapRGBIfnecessary(data, compression, bpp, totalBpp);
-        if (useCache) {
-            cacheLock.lock();
-            subBlockLRUCache.touch(block, data);
-            subBlocksCurrentlyLoading.remove(block);
-            cacheLock.unlock();
-            synchronized (subBlocksCurrentlyLoading) {
-                subBlocksCurrentlyLoading.notifyAll();
-            }
-        }
         return data;
     }
 
@@ -1036,13 +1029,18 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
                 if (image.equals(blockRegion) && blocks.size()==1) { // THE SECOND TEST IS NECESSARY BECAUSE OTHER BLOCKS CAN INTERSECT!
                     // Best case scenario: reads and returns full subblock
-                    return readRawPixelData(
+                    byte[] blockData = readRawPixelData(
                             key,
                             block,
                             coreIndexToCompression.get(coreIndex),
                             block.storedSizeX,
                             block.storedSizeY,
                             stream,null,buf, bpp, bytesPerPixel);
+                    if (blockData != buf) {
+                        // Decoded block, possibly shared through the cache: the caller's buffer is filled with a copy
+                        System.arraycopy(blockData, 0, buf, 0, Math.min(blockData.length, buf.length));
+                    }
+                    return buf;
                 } else {
                     // We need to copy, taking in consideration the size taken by the image
                     // We can potentially crop what's read
@@ -2144,6 +2142,15 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 return true;
             }
             else return false;
+        }
+
+        /**
+         * @return the cached block, or null if it is not in the cache or was garbage collected.
+         * Synchronized because a get in an access-ordered LinkedHashMap modifies it.
+         */
+        synchronized byte[] getBlock(final MinDimEntry key) {
+            final SoftReference<byte[]> ref = get(key);
+            return ref == null ? null : ref.get();
         }
 
         synchronized public void touch(final MinDimEntry key,
