@@ -23,7 +23,7 @@ labels.phase: null
 
 == series 1 resolution 0/1 (core index 1)
   size: X=256 Y=256 Z=1 C=1 T=3 effectiveSizeC=1 rgbChannelCount=1 imageCount=3
-  pixelType=uint16 bitsPerPixel=3 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  pixelType=uint16 bitsPerPixel=14 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
   dimensionOrder=XYCZT orderCertain=true thumbnail=false
   optimalTile=256x256 fillColor=0
   czi.dimensions: {PY=1, S=1}
@@ -85,7 +85,7 @@ labels.phase: null
       InstrumentRef ID="Instrument:0"
       ObjectiveSettings ID="Objective:1" Medium="Air" RefractiveIndex="1.000293"
       StageLabel Name="P1" X="22500" XUnit="µm" Y="17500" YUnit="µm" Z="111.842" ZUnit="µm"
-      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="false" PhysicalSizeX="0.1" PhysicalSizeXUnit="µm" PhysicalSizeY="0.1" PhysicalSizeYUnit="µm" SignificantBits="3" SizeC="1" SizeT="3" SizeX="256" SizeY="256" SizeZ="1" TimeIncrement="0.4015" TimeIncrementUnit="s" Type="uint16"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="false" PhysicalSizeX="0.1" PhysicalSizeXUnit="µm" PhysicalSizeY="0.1" PhysicalSizeYUnit="µm" SignificantBits="14" SizeC="1" SizeT="3" SizeX="256" SizeY="256" SizeZ="1" TimeIncrement="0.4015" TimeIncrementUnit="s" Type="uint16"
         Channel AcquisitionMode="WideField" Color="16735231" EmissionWavelength="509" EmissionWavelengthUnit="nm" ExcitationWavelength="488" ExcitationWavelengthUnit="nm" Fluor="EGFP" ID="Channel:1:0" IlluminationType="Epifluorescence" Name="EGFP" SamplesPerPixel="1"
           DetectorSettings Binning="1x1" ID="Detector:Internal"
           FilterSetRef ID="FilterSet:1"

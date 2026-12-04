@@ -21,7 +21,7 @@ labels.phase: null
 
 == series 1 resolution 0/1 (core index 1)
   size: X=256 Y=256 Z=1 C=2 T=1 effectiveSizeC=2 rgbChannelCount=1 imageCount=2
-  pixelType=uint16 bitsPerPixel=2 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  pixelType=uint16 bitsPerPixel=16 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
   dimensionOrder=XYCZT orderCertain=true thumbnail=false
   optimalTile=2048x2048 fillColor=0
   czi.dimensions: {PY=1}
@@ -54,7 +54,7 @@ labels.phase: null
       InstrumentRef ID="Instrument:0"
       ObjectiveSettings ID="Objective:0" Medium="Oil" RefractiveIndex="1.518"
       StageLabel Name="Scene position #0"
-      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="false" PhysicalSizeX="0.1" PhysicalSizeXUnit="µm" PhysicalSizeY="0.1" PhysicalSizeYUnit="µm" SignificantBits="2" SizeC="2" SizeT="1" SizeX="256" SizeY="256" SizeZ="1" Type="uint16"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="false" PhysicalSizeX="0.1" PhysicalSizeXUnit="µm" PhysicalSizeY="0.1" PhysicalSizeYUnit="µm" SignificantBits="16" SizeC="2" SizeT="1" SizeX="256" SizeY="256" SizeZ="1" Type="uint16"
         Channel Color="-1" ID="Channel:1:0" Name="HR 1" SamplesPerPixel="1"
           LightPath
         Channel Color="-16843009" ID="Channel:1:1" Name="SWF 1" SamplesPerPixel="1"

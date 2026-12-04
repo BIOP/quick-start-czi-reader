@@ -22,7 +22,7 @@ labels.phase: null
 
 == series 0 resolution 1/4 (core index 1)
   size: X=3813 Y=3806 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
-  pixelType=uint16 bitsPerPixel=4 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
   dimensionOrder=XYCZT orderCertain=true thumbnail=false
   optimalTile=1388x1040 fillColor=0
   czi.dimensions: {B=0, PY=2, S=0}
@@ -34,7 +34,7 @@ labels.phase: null
 
 == series 0 resolution 2/4 (core index 2)
   size: X=1906 Y=1903 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
-  pixelType=uint16 bitsPerPixel=4 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
   dimensionOrder=XYCZT orderCertain=true thumbnail=false
   optimalTile=1388x1040 fillColor=0
   czi.dimensions: {B=0, PY=4, S=0}
@@ -47,7 +47,7 @@ labels.phase: null
 
 == series 0 resolution 3/4 (core index 3)
   size: X=953 Y=951 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
-  pixelType=uint16 bitsPerPixel=4 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
   dimensionOrder=XYCZT orderCertain=true thumbnail=false
   optimalTile=1388x1040 fillColor=0
   czi.dimensions: {B=0, PY=8, S=0}

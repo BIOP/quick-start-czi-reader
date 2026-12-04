@@ -22,7 +22,7 @@ labels.phase: null
 
 == series 1 resolution 0/1 (core index 1)
   size: X=3813 Y=3806 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
-  pixelType=uint16 bitsPerPixel=4 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
   dimensionOrder=XYCZT orderCertain=true thumbnail=false
   optimalTile=1388x1040 fillColor=0
   czi.dimensions: {B=0, PY=2, S=0}
@@ -34,7 +34,7 @@ labels.phase: null
 
 == series 2 resolution 0/1 (core index 2)
   size: X=1906 Y=1903 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
-  pixelType=uint16 bitsPerPixel=4 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
   dimensionOrder=XYCZT orderCertain=true thumbnail=false
   optimalTile=1388x1040 fillColor=0
   czi.dimensions: {B=0, PY=4, S=0}
@@ -47,7 +47,7 @@ labels.phase: null
 
 == series 3 resolution 0/1 (core index 3)
   size: X=953 Y=951 Z=1 C=4 T=1 effectiveSizeC=4 rgbChannelCount=1 imageCount=4
-  pixelType=uint16 bitsPerPixel=4 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  pixelType=uint16 bitsPerPixel=12 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
   dimensionOrder=XYCZT orderCertain=true thumbnail=false
   optimalTile=1388x1040 fillColor=0
   czi.dimensions: {B=0, PY=8, S=0}
@@ -145,7 +145,7 @@ labels.phase: null
       InstrumentRef ID="Instrument:0"
       ObjectiveSettings ID="Objective:0:2"
       StageLabel Name="ScanRegion0" X="-22336.73633" XUnit="µm" Y="11034.66016" YUnit="µm" Z="4495.251987" ZUnit="µm"
-      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="false" PhysicalSizeX="0.645" PhysicalSizeXUnit="µm" PhysicalSizeY="0.645" PhysicalSizeYUnit="µm" SignificantBits="4" SizeC="4" SizeT="1" SizeX="3813" SizeY="3806" SizeZ="1" Type="uint16"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="false" PhysicalSizeX="0.645" PhysicalSizeXUnit="µm" PhysicalSizeY="0.645" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="3813" SizeY="3806" SizeZ="1" Type="uint16"
         Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:1:0" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
           DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
           FilterSetRef ID="FilterSet:1"
@@ -172,7 +172,7 @@ labels.phase: null
       InstrumentRef ID="Instrument:0"
       ObjectiveSettings ID="Objective:0:2"
       StageLabel Name="ScanRegion0" X="-22336.73633" XUnit="µm" Y="11034.66016" YUnit="µm" Z="4495.251987" ZUnit="µm"
-      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:2" Interleaved="false" PhysicalSizeX="1.29" PhysicalSizeXUnit="µm" PhysicalSizeY="1.29" PhysicalSizeYUnit="µm" SignificantBits="4" SizeC="4" SizeT="1" SizeX="1906" SizeY="1903" SizeZ="1" Type="uint16"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:2" Interleaved="false" PhysicalSizeX="1.29" PhysicalSizeXUnit="µm" PhysicalSizeY="1.29" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="1906" SizeY="1903" SizeZ="1" Type="uint16"
         Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:2:0" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
           DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
           FilterSetRef ID="FilterSet:1"
@@ -199,7 +199,7 @@ labels.phase: null
       InstrumentRef ID="Instrument:0"
       ObjectiveSettings ID="Objective:0:2"
       StageLabel Name="ScanRegion0" X="-22336.73633" XUnit="µm" Y="11034.66016" YUnit="µm" Z="4495.251987" ZUnit="µm"
-      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:3" Interleaved="false" PhysicalSizeX="2.58" PhysicalSizeXUnit="µm" PhysicalSizeY="2.58" PhysicalSizeYUnit="µm" SignificantBits="4" SizeC="4" SizeT="1" SizeX="953" SizeY="951" SizeZ="1" Type="uint16"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:3" Interleaved="false" PhysicalSizeX="2.58" PhysicalSizeXUnit="µm" PhysicalSizeY="2.58" PhysicalSizeYUnit="µm" SignificantBits="12" SizeC="4" SizeT="1" SizeX="953" SizeY="951" SizeZ="1" Type="uint16"
         Channel AcquisitionMode="WideField" Color="10551295" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:3:0" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
           DetectorSettings Binning="1x1" Gain="0" ID="Detector:AxioCamMR3"
           FilterSetRef ID="FilterSet:1"

@@ -1371,8 +1371,9 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
             coreIndexToOx.add(coordsOrigin[0]);
             coreIndexToOy.add(coordsOrigin[1]);
-            core_i.bitsPerPixel =
-                    core_i.imageCount = (core_i.rgb ? core_i.sizeC/3 : core_i.sizeC)*core_i.sizeT*core_i.sizeZ;
+            core_i.imageCount = (core_i.rgb ? core_i.sizeC/3 : core_i.sizeC)*core_i.sizeT*core_i.sizeZ;
+            // Full depth of the pixel type, refined from the metadata (ComponentBitCount) if present
+            core_i.bitsPerPixel = FormatTools.getBytesPerPixel(core_i.pixelType) * 8;
 
             // We assert that all sub blocks do have the same size pixel type
             // Series are ordered by dimension changes, and the (non-ignored) dimension
@@ -2529,8 +2530,15 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             if (image != null) {
                 String bitCount = getFirstNodeValue(image, "ComponentBitCount");
                 if (bitCount != null) {
-                    reader.core.get(0).bitsPerPixel = Integer.parseInt(bitCount);
-                } // TODO: understand if the line above is necessary
+                    // Significant bits of the acquisition: same for all image series and resolution levels
+                    // (label and preview series are added later and keep their own value)
+                    int bits = Integer.parseInt(bitCount.trim());
+                    for (CoreMetadata c : reader.core) {
+                        if (bits > 0 && bits <= FormatTools.getBytesPerPixel(c.pixelType) * 8) {
+                            c.bitsPerPixel = bits;
+                        }
+                    }
+                }
 
                 acquiredDate = getFirstNodeValue(image, "AcquisitionDateAndTime");
 

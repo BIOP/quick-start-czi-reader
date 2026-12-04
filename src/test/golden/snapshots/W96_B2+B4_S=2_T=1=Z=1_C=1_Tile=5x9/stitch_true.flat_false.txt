@@ -21,7 +21,7 @@ labels.phase: null
 
 == series 0 resolution 1/3 (core index 1)
   size: X=1472 Y=1722 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
-  pixelType=uint8 bitsPerPixel=1 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  pixelType=uint8 bitsPerPixel=8 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
   dimensionOrder=XYCZT orderCertain=true thumbnail=false
   optimalTile=1024x1024 fillColor=0
   czi.dimensions: {H=0, PY=2, S=0}
@@ -32,7 +32,7 @@ labels.phase: null
 
 == series 0 resolution 2/3 (core index 2)
   size: X=736 Y=861 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
-  pixelType=uint8 bitsPerPixel=1 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  pixelType=uint8 bitsPerPixel=8 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
   dimensionOrder=XYCZT orderCertain=true thumbnail=false
   optimalTile=1024x1024 fillColor=0
   czi.dimensions: {H=0, PY=4, S=0}
@@ -43,7 +43,7 @@ labels.phase: null
 
 == series 1 resolution 0/3 (core index 3)
   size: X=2944 Y=3444 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
-  pixelType=uint8 bitsPerPixel=1 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  pixelType=uint8 bitsPerPixel=8 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
   dimensionOrder=XYCZT orderCertain=true thumbnail=false
   optimalTile=1024x1024 fillColor=0
   czi.dimensions: {H=0, PY=1, S=1}
@@ -54,7 +54,7 @@ labels.phase: null
 
 == series 1 resolution 1/3 (core index 4)
   size: X=1472 Y=1722 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
-  pixelType=uint8 bitsPerPixel=1 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  pixelType=uint8 bitsPerPixel=8 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
   dimensionOrder=XYCZT orderCertain=true thumbnail=false
   optimalTile=1024x1024 fillColor=0
   czi.dimensions: {H=0, PY=2, S=1}
@@ -65,7 +65,7 @@ labels.phase: null
 
 == series 1 resolution 2/3 (core index 5)
   size: X=736 Y=861 Z=1 C=1 T=1 effectiveSizeC=1 rgbChannelCount=1 imageCount=1
-  pixelType=uint8 bitsPerPixel=1 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
+  pixelType=uint8 bitsPerPixel=8 rgb=false interleaved=false littleEndian=true indexed=false falseColor=true
   dimensionOrder=XYCZT orderCertain=true thumbnail=false
   optimalTile=1024x1024 fillColor=0
   czi.dimensions: {H=0, PY=4, S=1}
@@ -146,7 +146,7 @@ labels.phase: null
       InstrumentRef ID="Instrument:0"
       ObjectiveSettings ID="Objective:1" Medium="Air" RefractiveIndex="1.000293"
       StageLabel Name="B4" X="31039.2" XUnit="µm" Y="16895.6" YUnit="µm" Z="110.342" ZUnit="µm"
-      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="false" PhysicalSizeX="0.4" PhysicalSizeXUnit="µm" PhysicalSizeY="0.4" PhysicalSizeYUnit="µm" PhysicalSizeZ="1" PhysicalSizeZUnit="µm" SignificantBits="1" SizeC="1" SizeT="1" SizeX="2944" SizeY="3444" SizeZ="1" Type="uint8"
+      Pixels BigEndian="false" DimensionOrder="XYCZT" ID="Pixels:1" Interleaved="false" PhysicalSizeX="0.4" PhysicalSizeXUnit="µm" PhysicalSizeY="0.4" PhysicalSizeYUnit="µm" PhysicalSizeZ="1" PhysicalSizeZUnit="µm" SignificantBits="8" SizeC="1" SizeT="1" SizeX="2944" SizeY="3444" SizeZ="1" Type="uint8"
         Channel AcquisitionMode="WideField" Color="10616831" EmissionWavelength="465" EmissionWavelengthUnit="nm" ExcitationWavelength="353" ExcitationWavelengthUnit="nm" Fluor="DAPI" ID="Channel:1:0" IlluminationType="Epifluorescence" Name="DAPI" SamplesPerPixel="1"
           DetectorSettings Binning="1x1" ID="Detector:Internal"
           FilterSetRef ID="FilterSet:1"
