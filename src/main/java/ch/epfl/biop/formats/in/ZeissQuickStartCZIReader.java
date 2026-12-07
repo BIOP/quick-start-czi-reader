@@ -608,21 +608,14 @@ public class ZeissQuickStartCZIReader extends FormatReader {
      *     not be modified, and it is never the caller's buffer.</li>
      * </ul>
      */
-    private byte[] readRawPixelData(
-                                    CZTKey key,
-                                    SubBlock block,
-                                    int compression,
-                                    int storedSizeX,
-                                    int storedSizeY,
+    private byte[] readRawPixelData(CZTKey key, SubBlock block, int compression,
                                     RandomAccessInputStream s, Region tile, byte[] buf,
                                     int bpp, int totalBpp) throws FormatException, IOException {
-        //s.order(isLittleEndian()); -> unnecessary because it is already set when calling the method
-
         if (compression == UNCOMPRESSED) {
-            return readUncompressedPixelData(key, block, storedSizeX, storedSizeY, s, tile, buf, bpp, totalBpp);
+            return readUncompressedPixelData(key, block, s, tile, buf, bpp, totalBpp);
         }
         if (!useCache) {
-            return decodeSubBlock(key, block, compression, storedSizeX, storedSizeY, s, bpp, totalBpp);
+            return decodeSubBlock(key, block, compression, s, bpp, totalBpp);
         }
 
         byte[] cached = subBlockLRUCache.getBlock(block);
@@ -639,7 +632,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 throw new InterruptedIOException("Interrupted while waiting for a sub-block to be decoded");
             } catch (ExecutionException e) {
                 // It failed, maybe because that reader was closed: decode the block here, without sharing
-                return decodeSubBlock(key, block, compression, storedSizeX, storedSizeY, s, bpp, totalBpp);
+                return decodeSubBlock(key, block, compression, s, bpp, totalBpp);
             }
         }
 
@@ -647,7 +640,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             // The block may have been decoded and cached between the first check and putIfAbsent
             byte[] data = subBlockLRUCache.getBlock(block);
             if (data == null) {
-                data = decodeSubBlock(key, block, compression, storedSizeX, storedSizeY, s, bpp, totalBpp);
+                data = decodeSubBlock(key, block, compression, s, bpp, totalBpp);
                 subBlockLRUCache.touch(block, data);
             }
             decoding.complete(data);
@@ -661,9 +654,9 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     }
 
     private byte[] readUncompressedPixelData(CZTKey key, SubBlock block,
-                                             int storedSizeX, int storedSizeY,
                                              RandomAccessInputStream s, Region tile, byte[] buf,
                                              int bpp, int totalBpp) throws FormatException, IOException {
+        int storedSizeX = block.storedSizeX(), storedSizeY = block.storedSizeY();
         LibCZI.SubBlockHeader subBlock = LibCZI.readSubBlockHeader(s, block.filePosition());
         long blockDataOffset = subBlock.dataOffset();
         long blockDataSize = subBlock.dataSize();
@@ -717,9 +710,9 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
     /** Reads and decompresses a whole compressed sub-block into a new array. */
     private byte[] decodeSubBlock(CZTKey key, SubBlock block, int compression,
-                                  int storedSizeX, int storedSizeY,
                                   RandomAccessInputStream s,
                                   int bpp, int totalBpp) throws FormatException, IOException {
+        int storedSizeX = block.storedSizeX(), storedSizeY = block.storedSizeY();
         LibCZI.SubBlockHeader subBlock = LibCZI.readSubBlockHeader(s, block.filePosition());
         long blockDataOffset = subBlock.dataOffset();
         long blockDataSize = subBlock.dataSize();
@@ -1016,130 +1009,66 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             return buf;
         }
 
-        int currentIndex = getCoreIndex();
         int bpp = FormatTools.getBytesPerPixel(getPixelType());
         int nCh = getRGBChannelCount();
-        int bytesPerPixel = (isRGB()?nCh:1) * bpp;
-        int baseResolution = currentIndex;
-
+        int bytesPerPixel = (isRGB() ? nCh : 1) * bpp;
         Region image = new Region(x, y, w, h);
 
-        // Because series are sorted along their resolution level, that's a way to find which
-        // resolution level is the lowest one - but that looks very brittle - what if you have a very
-        // while the downscaling is decreasing, let's decrement baseresolution
-        // what this assumes is that the resolution level whereby downscaling = 1 is always present
-
-        int[] czt = this.getZCTCoords(no);
-        previousChannel = czt[1];
-
-        CZTKey key = new CZTKey(czt[1], czt[0], czt[2]);
-
-        while (baseResolution > 0 &&
-                coreIndexToDownscaleFactor.get(baseResolution) >
-                        coreIndexToDownscaleFactor.get(baseResolution-1)) {
-            baseResolution--;
-        }
+        int[] zct = getZCTCoords(no);
+        previousChannel = zct[1]; // for the lookup tables
+        CZTKey key = new CZTKey(zct[1], zct[0], zct[2]);
 
         Arrays.fill(buf, getFillColor());
+        List<SubBlock> blocks = coreIndexToTZCToMinimalBlocks.get(coreIndex).get(key);
+        if (blocks == null) return buf; // No sub-block: empty plane
 
-        // The data is somewhere in these blocks
-        List<SubBlock> blocks = coreIndexToTZCToMinimalBlocks.get(currentIndex).get(key);
-
-        if (blocks == null) return buf; // No block found -> empty image. TODO : black or white ?
-
+        int downscale = coreIndexToDownscaleFactor.get(coreIndex);
+        int originX = coreIndexToOx.get(coreIndex), originY = coreIndexToOy.get(coreIndex);
+        int compression = coreIndexToCompression.get(coreIndex);
         for (SubBlock block : blocks) {
-            Region blockRegion = new Region(
-                    block.startX()/ coreIndexToDownscaleFactor.get(coreIndex) - coreIndexToOx.get(coreIndex),
-                    block.startY()/ coreIndexToDownscaleFactor.get(coreIndex) - coreIndexToOy.get(coreIndex),
-                    block.storedSizeX(),
-                    block.storedSizeY()
-            );
+            Region blockRegion = new Region(block.startX() / downscale - originX, block.startY() / downscale - originY,
+                    block.storedSizeX(), block.storedSizeY());
+            if (!image.intersects(blockRegion)) continue;
+            RandomAccessInputStream stream = getStream(block.filePart());
 
-            if (image.intersects(blockRegion)) {
-                RandomAccessInputStream stream = getStream(block.filePart());
-
-                if (image.equals(blockRegion) && blocks.size()==1) { // THE SECOND TEST IS NECESSARY BECAUSE OTHER BLOCKS CAN INTERSECT!
-                    // Best case scenario: reads and returns full subblock
-                    byte[] blockData = readRawPixelData(
-                            key,
-                            block,
-                            coreIndexToCompression.get(coreIndex),
-                            block.storedSizeX(),
-                            block.storedSizeY(),
-                            stream,null,buf, bpp, bytesPerPixel);
-                    if (blockData != buf) {
-                        // Decoded block, possibly shared through the cache: the caller's buffer is filled with a copy
-                        System.arraycopy(blockData, 0, buf, 0, Math.min(blockData.length, buf.length));
-                    }
-                    return buf;
-                } else {
-                    // We need to copy, taking in consideration the size taken by the image
-                    // We can potentially crop what's read
-
-                    int compression = coreIndexToCompression.get(coreIndex);
-
-                    Region regionRead;
-                    // If the data is uncompressed, we can skip reading some data
-                    if (compression == UNCOMPRESSED) {
-                        regionRead = image.intersection(blockRegion);
-                    } else {
-                        regionRead = blockRegion;
-                    }
-
-                    Region tileInBlock = new Region(regionRead.x-blockRegion.x, regionRead.y-blockRegion.y, regionRead.width, regionRead.height);
-
-                    byte[] rawData = readRawPixelData(
-                            key,
-                            block,
-                            compression,
-                            block.storedSizeX(),
-                            block.storedSizeY(),
-                            stream, compression==UNCOMPRESSED? tileInBlock: null, // can't really optimize with compressed block
-                            compression==UNCOMPRESSED? DataTools.allocate(tileInBlock.width, tileInBlock.height, nCh, bpp): null,
-                            bpp, bytesPerPixel);
-
-                    // We need to crop a rectangle with another rectangle, of potentially different sizes
-                    // Let's find out the position of the block in the image referential
-                    int blockOriX = regionRead.x-image.x;
-                    int skipBytesStartX = 0;
-                    int skipBytesBufStartX = 0;
-                    if (blockOriX<0) {
-                        skipBytesStartX = -blockOriX*bytesPerPixel;
-                    } else {
-                        skipBytesBufStartX = blockOriX*bytesPerPixel;
-                    }
-                    int blockEndX = (regionRead.x+regionRead.width)-(image.x+image.width);
-                    int skipBytesEndX = 0;
-                    if (blockEndX>0) {
-                        skipBytesEndX = blockEndX*bytesPerPixel;
-                    }
-                    int nBytesToCopyPerLine = (regionRead.width * bytesPerPixel - skipBytesStartX - skipBytesEndX);
-                    int blockOriY = regionRead.y-image.y;
-                    int skipLinesRawDataStart = 0;
-                    int skipLinesBufStart = 0;
-                    if (blockOriY<0) {
-                        skipLinesRawDataStart = -blockOriY;
-                    } else {
-                        skipLinesBufStart = blockOriY;
-                    }
-                    int blockEndY = (regionRead.y+regionRead.height)-(image.y+image.height);
-                    int skipLinesEnd = Math.max(blockEndY, 0);
-                    int totalLines = regionRead.height-skipLinesRawDataStart-skipLinesEnd;
-                    int nBytesPerLineRawData = regionRead.width*bytesPerPixel;
-                    int nBytesPerLineBuf = image.width*bytesPerPixel;
-                    int offsetRawData = skipLinesRawDataStart*nBytesPerLineRawData+skipBytesStartX;
-                    int offsetBuf = skipLinesBufStart*nBytesPerLineBuf+skipBytesBufStartX;
-
-                    for (int i=0; i<totalLines;i++) {
-                        System.arraycopy(rawData,offsetRawData,buf,offsetBuf,nBytesToCopyPerLine);
-                        offsetRawData=offsetRawData+nBytesPerLineRawData;
-                        offsetBuf=offsetBuf+nBytesPerLineBuf;
-                    }
-
+            if (image.equals(blockRegion) && blocks.size() == 1) {
+                // The region is the only sub-block of the plane (with several, others may overlap it)
+                byte[] blockData = readRawPixelData(key, block, compression, stream, null, buf, bpp, bytesPerPixel);
+                if (blockData != buf) {
+                    // Decoded block, possibly shared through the cache: the caller's buffer is filled with a copy
+                    System.arraycopy(blockData, 0, buf, 0, Math.min(blockData.length, buf.length));
                 }
+                return buf;
+            }
+
+            if (compression == UNCOMPRESSED) {
+                // Only the part of the sub-block inside the region is read
+                Region read = image.intersection(blockRegion);
+                Region readInBlock = new Region(read.x - blockRegion.x, read.y - blockRegion.y, read.width, read.height);
+                byte[] data = readRawPixelData(key, block, compression, stream, readInBlock,
+                        DataTools.allocate(read.width, read.height, nCh, bpp), bpp, bytesPerPixel);
+                copyIntersection(data, read, buf, image, bytesPerPixel);
+            } else {
+                // A compressed sub-block is decoded whole
+                byte[] data = readRawPixelData(key, block, compression, stream, null, null, bpp, bytesPerPixel);
+                copyIntersection(data, blockRegion, buf, image, bytesPerPixel);
             }
         }
         return buf;
+    }
+
+    /**
+     * Copies the pixels of the intersection of two regions, from an array holding the pixels of the first region
+     * to an array holding the pixels of the second one.
+     */
+    private static void copyIntersection(byte[] src, Region srcRegion, byte[] dst, Region dstRegion, int bytesPerPixel) {
+        Region common = srcRegion.intersection(dstRegion);
+        int rowBytes = common.width * bytesPerPixel;
+        for (int y = common.y; y < common.y + common.height; y++) {
+            int srcOffset = ((y - srcRegion.y) * srcRegion.width + (common.x - srcRegion.x)) * bytesPerPixel;
+            int dstOffset = ((y - dstRegion.y) * dstRegion.width + (common.x - dstRegion.x)) * bytesPerPixel;
+            System.arraycopy(src, srcOffset, dst, dstOffset, rowBytes);
+        }
     }
 
     /* @see loci.formats.FormatReader#initFile(String) */
@@ -3090,8 +3019,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             if (channel.filterSetRef != null) store.setChannelFilterSetRef(channel.filterSetRef, iSeries, c);
 
             if (channel.color != null && !reader.isRGB()) {
-                String color = normalizeColor(channel.color);
-                if (color.length() > 6) color = color.substring(2); // ARGB: drops the alpha
+                String color = normalizeColor(channel.color); // RGB, without the alpha of ARGB
                 try {
                     // shift by 8 to allow alpha in the final byte
                     store.setChannelColor(new Color((Integer.parseInt(color, 16) << 8) | 0xff), iSeries, c);
