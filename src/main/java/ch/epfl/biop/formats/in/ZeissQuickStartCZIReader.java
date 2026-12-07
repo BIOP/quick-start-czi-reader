@@ -111,6 +111,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashMap;
@@ -2438,444 +2439,277 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             }
         }
 
-        private LibCZI.SubBlockMeta getSubBlockMeta(int c, int z, int t, int coreIdx,
-                                                    List< // CoreIndex
-                                                            HashMap<CZTKey, // CZT
-                                                                    List<SubBlock>>>
-                                                            mapCoreCZTToBlocks,
-                                                    DocumentBuilder parser) throws IOException {
-            CZTKey czt = new CZTKey(c,z,t);
-            List<SubBlock> blocks = mapCoreCZTToBlocks.get(coreIdx).get(czt);
-            if ((blocks==null) || (blocks.isEmpty())) return null;
-            LibCZI.SubBlockHeader block = LibCZI.readSubBlockHeader(reader.getStream(blocks.get(0).filePart()), blocks.get(0).filePosition());
-            return LibCZI.readSubBlockMeta(reader.getStream(blocks.get(0).filePart()), block, parser);
+        /** Order of the planes: time point, then channel, then Z */
+        private static final Comparator<CZTKey> PLANE_ORDER = Comparator.comparingInt(CZTKey::t)
+                .thenComparingInt(CZTKey::c).thenComparingInt(CZTKey::z);
+
+        private LibCZI.SubBlockMeta readSubBlockMeta(SubBlock block, DocumentBuilder parser) throws IOException {
+            RandomAccessInputStream in = reader.getStream(block.filePart());
+            return LibCZI.readSubBlockMeta(in, LibCZI.readSubBlockHeader(in, block.filePosition()), parser);
         }
 
-        private class Corner {
-            Length x, y, z;
-
-            Corner fromSubBlockMeta(Collection<SubBlock> blocks, Unit<Length> unitLength, DocumentBuilder parser) {
-
-                for (SubBlock iBlock : blocks) {
-                    try {
-                        LibCZI.SubBlockHeader block = LibCZI.readSubBlockHeader(reader.getStream(iBlock.filePart()), iBlock.filePosition());
-                        LibCZI.SubBlockMeta sbm = LibCZI.readSubBlockMeta(reader.getStream(iBlock.filePart()), block, parser);
-
-                        if (sbm.stageX != null) {
-                            //  if true, the unit is micrometer
-                            unitLength = UNITS.MICROMETER;
-                            if ((x == null) || (x.value(unitLength).doubleValue() > sbm.stageX.value(unitLength).doubleValue())) {
-                                x = new Length(sbm.stageX.value(unitLength).doubleValue(), unitLength);
-                            }
-                        }
-
-                        if (sbm.stageY != null) {
-                            //  if true, the unit is micrometer
-                            unitLength = UNITS.MICROMETER;
-                            if ((y == null) || (y.value(unitLength).doubleValue() > sbm.stageY.value(unitLength).doubleValue())) {
-                                y = new Length(sbm.stageY.value(unitLength).doubleValue(), unitLength);
-                            }
-                        }
-                        if ((z == null) || (z.value(unitLength).doubleValue() > sbm.stageZ.value(unitLength).doubleValue())) {
-                            z = sbm.stageZ;
-                        }
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                        return this;
-                    }
-                }
-                return this;
-            }
-
-            Corner fromBlocks(Collection<SubBlock> blocks, int iCoreIndex, Unit<Length> unitLength) {
-                for (SubBlock iBlock : blocks) {
-                    Length posX = new Length((double) iBlock.startX()/(double) reader.coreIndexToDownscaleFactor.get(iCoreIndex)
-                            *coreToPixSizeX.get(iCoreIndex).value(unitLength).doubleValue(), unitLength);
-                    if ((x == null)||(x.value().doubleValue()>posX.value(unitLength).doubleValue())) {
-                        x = posX;
-                    }
-
-                    // UnitLength in Y may be Reference Frames for Line scans
-                    Length posY = new Length((double) iBlock.startY()/(double) reader.coreIndexToDownscaleFactor.get(iCoreIndex)
-                            *coreToPixSizeY.get(iCoreIndex).value(coreToPixSizeY.get(iCoreIndex).unit()).doubleValue(), coreToPixSizeY.get(iCoreIndex).unit());
-                    if ((y == null)||(y.value().doubleValue()>posY.value(unitLength).doubleValue())) {
-                        y = posY;
-                    }
-                    if (!coreToPixSizeZ.isEmpty()) {
-                        if (coreToPixSizeZ.get(iCoreIndex).unit().equals(unitLength)) { // Sometimes, x and y are in um while z is undef
-                            Length posZ = new Length((double) iBlock.startZ()
-                                    * coreToPixSizeZ.get(iCoreIndex).value(unitLength).doubleValue(), unitLength);
-                            if ((z == null) || (z.value().doubleValue() > posZ.value(unitLength).doubleValue())) {
-                                z = posZ;
-                            }
-                        }
-                    }
-                }
-                return this;
-            }
-
+        /** @return the metadata of the first sub-block of a plane, or null if the plane has no sub-block */
+        private LibCZI.SubBlockMeta readSubBlockMeta(int c, int z, int t, Map<CZTKey, List<SubBlock>> blocksPerPlane,
+                                                     DocumentBuilder parser) throws IOException {
+            List<SubBlock> blocks = blocksPerPlane.get(new CZTKey(c, z, t));
+            return (blocks == null || blocks.isEmpty()) ? null : readSubBlockMeta(blocks.get(0), parser);
         }
 
-        private void setSpaceAndTimeInformation( // of series and of planes
-                                                 List< // CoreIndex
-                                                         HashMap<CZTKey, // CZT
-                                                                 List<SubBlock>>>
-                                                         mapCoreCZTToBlocks,
-                                                 DocumentBuilder parser, CziPart cziSegments) throws IOException {
+        private static boolean isMicrometer(Length length) {
+            return length != null && length.unit().equals(UNITS.MICROMETER);
+        }
 
-            // Time : timestamp storing when each series was acquired
-            Timestamp[] coreIndexTimeStamp = new Timestamp[reader.core.size()];
+        private static double micrometers(Length length) {
+            return length.value(UNITS.MICROMETER).doubleValue();
+        }
 
-            // SPACE : according to czi specs, all subblocks are located within a common 2D virtual plane
-            // However, there's no easy way to know the physical coordinates of the origin of this virtual plane.
-            // See thread https://forum.image.sc/t/czi-plane-position-what-to-pick/85484
-            // This reading:
-            // - uses the subblock coordinates to position each sub-block relative ot one another
-            // - attempts to find the physical coordinate of the virtual plane by several ways:
-            //      - Strategy 1: computing the physical coordinate from a single sub-block which contain the stage position in the subblock metadata
-            //      - OR Strategy 2: getting the physical coordinate from the main document metadata (first xml segment)
-            // - this offset is stored in the two variables below. If both methods fails, the corner pos is NaN
-            // and is subsequently ignored
-            double cornerXAllScenesMicrons = Double.NaN;
-            double cornerYAllScenesMicrons = Double.NaN;
-
-            // Attempt strategy 1:
-            // - Let's pick the first subblock of the first core index, of the lowest czt key
-            // - We do not take CZTKey(0,0,0) because some files do not have this block (Zenodo repo 10577621 file Intestine_3color_RAC.czi)
-
-            int coreUsedForXYOffset = 0;
-
-            final Comparator<CZTKey> keyComparator = Comparator.comparingInt((CZTKey p) -> p.t())
-                    .thenComparingInt(p -> p.c())
-                    .thenComparingInt(p -> p.z());
-
-            HashMap<CZTKey, List<SubBlock>> blocksForXYOffset = mapCoreCZTToBlocks.get(coreUsedForXYOffset);
-            CZTKey cztKeyForXYOffset = blocksForXYOffset.keySet().stream().min(keyComparator).get();
-
-            SubBlock firstSubBlock = blocksForXYOffset
-                    .get(cztKeyForXYOffset).get(0);
-
-            LibCZI.SubBlockHeader block = LibCZI.readSubBlockHeader(reader.getStream(firstSubBlock.filePart()), firstSubBlock.filePosition());
-            LibCZI.SubBlockMeta sbm = LibCZI.readSubBlockMeta(reader.getStream(firstSubBlock.filePart()), block, parser);
-            // Here we assume the first core is not a special weird image like label or overview
-            // - Is there any valid metadata tags for the stage position ?
-            if (((sbm.stageX!=null)&&(sbm.stageX.unit().equals(UNITS.MICROMETER)))&&
-                    ((sbm.stageY!=null)&&(sbm.stageY.unit().equals(UNITS.MICROMETER)))&&
-                    (coreToPixSizeX.get(coreUsedForXYOffset).unit().equals(UNITS.MICROMETER))&&
-                    (coreToPixSizeY.get(coreUsedForXYOffset).unit().equals(UNITS.MICROMETER))) {
-                // Yes! Let's apply Strategy 1
-                // What is the block coordinates in pixel?
-                int coordX = firstSubBlock.startX();
-                int coordY = firstSubBlock.startY();
-                // Let's compute this block coordinates in micrometer
-                double pixSizeXMicrometer = coreToPixSizeX.get(coreUsedForXYOffset).value(UNITS.MICROMETER).doubleValue();
-                double pixSizeYMicrometer = coreToPixSizeY.get(coreUsedForXYOffset).value(UNITS.MICROMETER).doubleValue();
-                double coordXBlockMicrometer = coordX*pixSizeXMicrometer;
-                double coordYBlockMicrometer = coordY*pixSizeYMicrometer;
-                // Ok, now we have the correspondence between block dimension entry coordinates in micrometer:
-                // (coordXMiddleBlockMicrometer, coordYMiddleBlockMicrometer)
-                // and the subblock coordinates from the stage metadata:
-                double metaStageCoordX = sbm.stageX.value(UNITS.MICROMETER).doubleValue();
-                double metaStageCoordY = sbm.stageY.value(UNITS.MICROMETER).doubleValue();
-                // We can thus deduce the physical coordinates at the origin of the 2D virtual plane
-                cornerXAllScenesMicrons = metaStageCoordX-coordXBlockMicrometer;
-                cornerYAllScenesMicrons = metaStageCoordY-coordYBlockMicrometer;
-                LOGGER.debug("Global image origin X acquired from sub-block meta (micrometer) {}", cornerXAllScenesMicrons);
-                LOGGER.debug("Global image origin Y acquired from sub-block meta (micrometer) {}", cornerYAllScenesMicrons);
-            } else {
-                // Let's attempt Strategy 2
-                if ((!scenes.isEmpty())&&(!coreToPixSizeX.get(0).unit().equals(UNITS.REFERENCEFRAME))) {
-                    // Get the coordinate of the most top left corner of all scenes
-                    Length minX = null, minY = null;
-                    for (Scene scene : scenes) {
-                        Length scenePosX = scene.minX();
-                        Length scenePosY = scene.minY();
-                        if ((scenePosX!=null)&&(scenePosX.unit().equals(UNITS.MICROMETER))) {
-                            if ((minX==null)||(minX.value(UNITS.MICROMETER).doubleValue()>scenePosX.value(UNITS.MICROMETER).doubleValue())) {
-                                minX = scenePosX;
-                            }
-                        }
-                        if ((scenePosY!=null)&&(scenePosY.unit().equals(UNITS.MICROMETER))) {
-                            if ((minY==null)||(minY.value(UNITS.MICROMETER).doubleValue()>scenePosY.value(UNITS.MICROMETER).doubleValue())) {
-                                minY = scenePosY;
-                            }
-                        }
-                    }
-                    if ((minX!=null)&&(minY!=null)) {
-                        // Applies strategy 2
-                        cornerXAllScenesMicrons = minX.value(UNITS.MICROMETER).doubleValue();
-                        cornerYAllScenesMicrons = minY.value(UNITS.MICROMETER).doubleValue();
-                        LOGGER.debug("Global image origin X acquired from global meta (micrometer) {}", cornerXAllScenesMicrons);
-                        LOGGER.debug("Global image origin Y acquired from global meta (micrometer) {}", cornerYAllScenesMicrons);
-                    }
+        /**
+         * All sub-blocks of a CZI file are positioned in a common 2D plane, whose physical origin is not stored
+         * (see https://forum.image.sc/t/czi-plane-position-what-to-pick/85484). It is computed from the stage
+         * position of the first sub-block of the first image or, if it has none, from the scene positions of the
+         * XML metadata.
+         *
+         * @return the position of this origin in micrometres, {NaN, NaN} if unknown
+         */
+        private double[] virtualPlaneOrigin(Map<CZTKey, List<SubBlock>> blocksOfFirstImage, DocumentBuilder parser) throws IOException {
+            // The first plane in T, C, Z order: the plane (0, 0, 0) can be missing (Intestine_3color_RAC.czi, Zenodo 10577621)
+            SubBlock firstSubBlock = blocksOfFirstImage.get(Collections.min(blocksOfFirstImage.keySet(), PLANE_ORDER)).get(0);
+            LibCZI.SubBlockMeta sbm = readSubBlockMeta(firstSubBlock, parser);
+            Length pixelSizeX = coreToPixSizeX.get(0);
+            Length pixelSizeY = coreToPixSizeY.get(0);
+            if (isMicrometer(sbm.stageX) && isMicrometer(sbm.stageY) && isMicrometer(pixelSizeX) && isMicrometer(pixelSizeY)) {
+                double x = micrometers(sbm.stageX) - firstSubBlock.startX() * micrometers(pixelSizeX);
+                double y = micrometers(sbm.stageY) - firstSubBlock.startY() * micrometers(pixelSizeY);
+                LOGGER.debug("Global image origin acquired from sub-block meta (micrometer) {}, {}", x, y);
+                return new double[]{x, y};
+            }
+            if (!scenes.isEmpty() && !pixelSizeX.unit().equals(UNITS.REFERENCEFRAME)) {
+                // The top left corner of all scenes
+                Double minX = null, minY = null;
+                for (Scene scene : scenes) {
+                    Length x = scene.minX(), y = scene.minY();
+                    if (isMicrometer(x) && (minX == null || minX > micrometers(x))) minX = micrometers(x);
+                    if (isMicrometer(y) && (minY == null || minY > micrometers(y))) minY = micrometers(y);
+                }
+                if (minX != null && minY != null) {
+                    LOGGER.debug("Global image origin acquired from global meta (micrometer) {}, {}", minX, minY);
+                    return new double[]{minX, minY};
                 }
             }
+            return new double[]{Double.NaN, Double.NaN};
+        }
 
+        /** @return the position of the top left corner of these sub-blocks, from their coordinates: {x, y, z} */
+        private Length[] cornerOfBlocks(Collection<SubBlock> blocks, int iCoreIndex, Unit<Length> unitLength) {
+            Length x = null, y = null, z = null;
+            double downscale = reader.coreIndexToDownscaleFactor.get(iCoreIndex);
+            Length pixelSizeX = coreToPixSizeX.get(iCoreIndex);
+            Length pixelSizeY = coreToPixSizeY.get(iCoreIndex);
+            Length pixelSizeZ = coreToPixSizeZ.get(iCoreIndex);
+            for (SubBlock block : blocks) {
+                Length posX = new Length(block.startX() / downscale * pixelSizeX.value(unitLength).doubleValue(), unitLength);
+                if (x == null || x.value().doubleValue() > posX.value(unitLength).doubleValue()) x = posX;
+
+                // The unit in Y may be a reference frame for line scans
+                Length posY = new Length(block.startY() / downscale * pixelSizeY.value(pixelSizeY.unit()).doubleValue(), pixelSizeY.unit());
+                if (y == null || y.value().doubleValue() > posY.value(unitLength).doubleValue()) y = posY;
+
+                // Sometimes, x and y are in micrometres while z is not calibrated
+                if (pixelSizeZ.unit().equals(unitLength)) {
+                    Length posZ = new Length(block.startZ() * pixelSizeZ.value(unitLength).doubleValue(), unitLength);
+                    if (z == null || z.value().doubleValue() > posZ.value(unitLength).doubleValue()) z = posZ;
+                }
+            }
+            return new Length[]{x, y, z};
+        }
+
+        /** @return the smallest focus position of these sub-blocks, from their metadata, or null */
+        private Length minFocusPosition(Collection<SubBlock> blocks, Unit<Length> unitLength, DocumentBuilder parser) {
+            Length z = null;
+            for (SubBlock block : blocks) {
+                try {
+                    LibCZI.SubBlockMeta sbm = readSubBlockMeta(block, parser);
+                    // A stage position in X or Y means that positions are in micrometres
+                    if (sbm.stageX != null || sbm.stageY != null) unitLength = UNITS.MICROMETER;
+                    if (z == null || z.value(unitLength).doubleValue() > sbm.stageZ.value(unitLength).doubleValue()) {
+                        z = sbm.stageZ;
+                    }
+                } catch (Exception e) {
+                    LOGGER.debug("Could not compare the focus positions of the sub-blocks", e);
+                    return z;
+                }
+            }
+            return z;
+        }
+
+        /**
+         * Writes the stage label and acquisition date of the images, and the position, time stamp and exposure time
+         * of their planes.
+         * <ul>
+         *     <li>X and Y: the corner of the sub-blocks of the first plane, plus the origin of the common plane of all
+         *     sub-blocks (see {@link #virtualPlaneOrigin}).</li>
+         *     <li>Z: the Z of the sub-blocks plus their smallest focus position, or the Z of the scene; then one
+         *     Z step per plane.</li>
+         *     <li>Time: the time stamp of the first sub-block of each time point, interpolated over Z.</li>
+         * </ul>
+         * Lower resolution levels have the positions and time stamps of their full resolution level: they are only
+         * written with flattened resolutions, where each level is an image.
+         */
+        private void setSpaceAndTimeInformation(List<HashMap<CZTKey, List<SubBlock>>> blocksPerCoreAndPlane,
+                                                DocumentBuilder parser, CziPart firstPart) throws IOException {
+            double[] origin = virtualPlaneOrigin(blocksPerCoreAndPlane.get(0), parser);
+
+            // Of the last full resolution level: resolution levels follow their full resolution level
+            Length planePosX = null, planePosY = null, planePosZ = null;
             Map<Integer, double[]> timeStampsResolutionLevel0 = new HashMap<>();
-            Length planePosXResolutionLevel0 = null;
-            Length planePosYResolutionLevel0 = null;
-            Length planePosZResolutionLevel0 = null;
 
-            //  Set the space and time information for all core indices
-            for (int iCoreIndex = 0; iCoreIndex<reader.core.size(); iCoreIndex++) {
-
-                // Skips metadata for thumbnails and labels - it's been fetched, if it exists, in another reader
-                int extraIndex = iCoreIndex - (reader.core.size() - reader.extraImages.size());
-                if (extraIndex >= 0) {
-                    continue;
-                }
-
-                // Set properly series and corresponding core index
-                // (the setCoreIndex methods behaves weirdly in the super class, that's why it is set as shown below)
+            for (int iCoreIndex = 0; iCoreIndex < reader.core.size() - reader.extraImages.size(); iCoreIndex++) {
+                // Set directly: setCoreIndex does not set the resolution level
                 reader.coreIndex = iCoreIndex;
-                reader.series = reader.coreIndexToSeries.get(reader.coreIndex);
-
-                // A flag that's useful to know if the current core corresponds to a lower resolution level
-                // useful because the metadata for lower resolution levels will be copied from the highest one
-                boolean resolutionLevel0 = reader.coreIndexToDownscaleFactor.get(reader.coreIndex)==1;
-
-                // This unit will be either ReferenceFrame for some czi images (for instance artificial dataset
-                // not generated from a microscope) or, micrometers in the other cases
+                reader.series = reader.coreIndexToSeries.get(iCoreIndex);
+                int series = reader.series;
+                boolean resolutionLevel0 = reader.coreIndexToDownscaleFactor.get(iCoreIndex) == 1;
+                // Micrometre, or reference frame for images without physical calibration
                 Unit<Length> unitLength = coreToPixSizeX.get(iCoreIndex).unit();
+                Map<CZTKey, List<SubBlock>> blocksPerPlane = blocksPerCoreAndPlane.get(iCoreIndex);
 
-                SeriesKey signature = reader.coreIndexToSignature.get(iCoreIndex);
-
-                // Set stage name
-                String sceneName;
+                // Stage label: the scene
+                Map<String, Integer> dimensions = reader.coreIndexToSignature.get(iCoreIndex).getDimensions();
+                int sceneIndex = dimensions.getOrDefault("S", 0);
+                String sceneName = "Scene position #" + sceneIndex;
                 Length scenePosZ = null;
-                if (signature.getDimensions().containsKey("S")) {
-                    int sceneIndex = signature.getDimensions().get("S");
-                    if (scenes.size()>sceneIndex) {
-                        sceneName = scenes.get(sceneIndex).name();
-                        if ((sceneName == null)||(sceneName.trim().isEmpty())) sceneName = "Scene position #"+sceneIndex;
+                if (dimensions.containsKey("S")) {
+                    if (scenes.size() > sceneIndex) {
+                        String name = scenes.get(sceneIndex).name();
+                        if (name != null && !name.trim().isEmpty()) sceneName = name;
                         scenePosZ = scenes.get(sceneIndex).minZ();
-                    } else {
-                        sceneName = "Scene position #"+sceneIndex;
                     }
-                } else {
-                    // default name
-                    sceneName = "Scene position #"+0;
-                    if (scenes.size()==1) {
-                        scenePosZ = scenes.get(0).minZ();
-                    }
+                } else if (scenes.size() == 1) {
+                    scenePosZ = scenes.get(0).minZ();
                 }
-                reader.store.setStageLabelName(sceneName, reader.series);
+                store.setStageLabelName(sceneName, series);
 
-                // TIME: Let's set the acquisition date of this series : it's the same
-                // for all series, but there will be an offset on the first plane
-
+                // The acquisition date is the same for all images; the time of each plane is relative to it
                 Timestamp seriesT0 = null;
-                if (acquiredDate!=null) {
+                if (acquiredDate != null) {
                     seriesT0 = new Timestamp(acquiredDate);
-                    reader.store.setImageAcquisitionDate(seriesT0, reader.series);
-                }
-
-                int nChannels = reader.getSizeC();
-                List<SubBlock> blocks;
-
-                Length planePosX, planePosY, planePosZ = null; // plane position of the current coreindex - do not vary over z and t, but that could happen
-
-                CZTKey cztKeySeriesForXYOffset = mapCoreCZTToBlocks.get(iCoreIndex).keySet().stream().min(keyComparator).get();
-                blocks = mapCoreCZTToBlocks.get(iCoreIndex).get(cztKeySeriesForXYOffset);
-
-                if (!resolutionLevel0) {
-                    // Use the same position as the higher resolution level
-                    // Keeping the last highest resolution works because bio-formats forces the resolution
-                    // level series to be sorted according to the core series index:
-                    // res 0 series i / res 1 series i / res 2 series i / res 0 series i+1 / res 1 series i+1 etc.
-                    planePosX = planePosXResolutionLevel0;
-                    planePosY = planePosYResolutionLevel0;
-                    planePosZ = planePosZResolutionLevel0;
-                } else {
-                    // The most complicated logic
-                    // ------ Here's the available data:
-
-                    // XYZ - Plane position according to the block position (should not be null - compulsory in czi file)
-                    Corner blocksCorner = new Corner().fromBlocks(blocks, iCoreIndex, unitLength);
-                    // XYZ - Plane position according to the subblock xml metadata (could be null)
-                    Corner subBlockMetaCorner = new Corner().fromSubBlockMeta(blocks, unitLength, parser);
-                    // XY - (offsetXInMicrons, offsetYInMicrons) : the top left corner, according to the xml czi header (could be NaN)
-                    // Z - scenePosZ : the z location of the current scene, according to the xml czi header (could be Null)
-
-                    // XY : keep blocks only
-                    planePosX = blocksCorner.x;
-                    planePosY = blocksCorner.y;
-
-                    if (planePosX.unit().equals(UNITS.MICROMETER) && (planePosY.unit().equals(UNITS.MICROMETER))) {
-                        // Let's add a global stage offset, if possible
-                        if ((!Double.isNaN(cornerXAllScenesMicrons))&&(!Double.isNaN(cornerYAllScenesMicrons))) {
-                            planePosX = new Length(planePosX.value(UNITS.MICROMETER).doubleValue()+cornerXAllScenesMicrons, UNITS.MICROMETER);
-                            planePosY = new Length(planePosY.value(UNITS.MICROMETER).doubleValue()+cornerYAllScenesMicrons, UNITS.MICROMETER);
-                        }
-                    }
-
-                    if ((blocksCorner.z!=null)&&(subBlockMetaCorner.z!=null)&&(blocksCorner.z.unit().equals(subBlockMetaCorner.z.unit()))) {
-                        Unit<Length> u = blocksCorner.z.unit();
-                        planePosZ = new Length(blocksCorner.z.value(u).doubleValue()+subBlockMetaCorner.z.value(u).doubleValue(), u);
-                    } else if ((blocksCorner.z!=null)&&(scenePosZ!=null)&&(scenePosZ.unit().equals(blocksCorner.z.unit()))) {
-                        Unit<Length> u = blocksCorner.z.unit();
-                        planePosZ = new Length(blocksCorner.z.value(u).doubleValue()+scenePosZ.value(u).doubleValue(), u);
-                    } else if (blocksCorner.z!=null) {
-                        planePosZ = blocksCorner.z;
-                    } else if (subBlockMetaCorner.z!=null) {
-                        planePosZ = subBlockMetaCorner.z;
-                    } else if (scenePosZ!=null) {
-                        planePosZ = scenePosZ;
-                    }
-
+                    store.setImageAcquisitionDate(seriesT0, series);
                 }
 
                 if (resolutionLevel0) {
-                    planePosXResolutionLevel0 = planePosX;
-                    planePosYResolutionLevel0 = planePosY;
-                    planePosZResolutionLevel0 = planePosZ;
+                    List<SubBlock> firstPlane = blocksPerPlane.get(Collections.min(blocksPerPlane.keySet(), PLANE_ORDER));
+                    Length[] corner = cornerOfBlocks(firstPlane, iCoreIndex, unitLength);
+                    Length focus = minFocusPosition(firstPlane, unitLength, parser);
+                    planePosX = corner[0];
+                    planePosY = corner[1];
+                    if (isMicrometer(planePosX) && isMicrometer(planePosY) && !Double.isNaN(origin[0]) && !Double.isNaN(origin[1])) {
+                        planePosX = new Length(micrometers(planePosX) + origin[0], UNITS.MICROMETER);
+                        planePosY = new Length(micrometers(planePosY) + origin[1], UNITS.MICROMETER);
+                    }
+                    Length blocksZ = corner[2];
+                    planePosZ = null;
+                    if (blocksZ != null && focus != null && blocksZ.unit().equals(focus.unit())) {
+                        Unit<Length> u = blocksZ.unit();
+                        planePosZ = new Length(blocksZ.value(u).doubleValue() + focus.value(u).doubleValue(), u);
+                    } else if (blocksZ != null && scenePosZ != null && scenePosZ.unit().equals(blocksZ.unit())) {
+                        Unit<Length> u = blocksZ.unit();
+                        planePosZ = new Length(blocksZ.value(u).doubleValue() + scenePosZ.value(u).doubleValue(), u);
+                    } else if (blocksZ != null) {
+                        planePosZ = blocksZ;
+                    } else if (focus != null) {
+                        planePosZ = focus;
+                    } else if (scenePosZ != null) {
+                        planePosZ = scenePosZ;
+                    }
+                } else if (!reader.flattenedResolutions) {
+                    continue; // nothing to write for this resolution level
                 }
 
-                loopChannel:
-                for (int iChannel = 0; iChannel<nChannels; iChannel++) {
+                double offsetZ0 = (planePosZ == null || planePosZ.value(unitLength) == null) ?
+                        Double.NaN : planePosZ.value(unitLength).doubleValue();
+                double stepZ = (zStep == null) ? 0 : zStep.value().doubleValue();
+                int sizeZ = reader.getSizeZ(), sizeT = reader.getSizeT();
 
-                    LibCZI.SubBlockMeta sbmziti = getSubBlockMeta(
-                            iChannel,
-                            0,
-                            0,
-                            iCoreIndex, mapCoreCZTToBlocks, parser);
-                    LibCZI.SubBlockMeta sbmzfti = getSubBlockMeta(
-                            iChannel,
-                            reader.getSizeZ()-1,
-                            0,
-                            iCoreIndex, mapCoreCZTToBlocks, parser);
-                    LibCZI.SubBlockMeta sbmzitf = getSubBlockMeta(
-                            iChannel,
-                            0,
-                            reader.getSizeT()-1,
-                            iCoreIndex, mapCoreCZTToBlocks, parser);
+                for (int iChannel = 0; iChannel < reader.getSizeC(); iChannel++) {
+                    LibCZI.SubBlockMeta first = readSubBlockMeta(iChannel, 0, 0, blocksPerPlane, parser);
+                    LibCZI.SubBlockMeta lastZ = readSubBlockMeta(iChannel, sizeZ - 1, 0, blocksPerPlane, parser);
+                    LibCZI.SubBlockMeta lastT = readSubBlockMeta(iChannel, 0, sizeT - 1, blocksPerPlane, parser);
+                    if (first == null || lastZ == null || lastT == null) break;
 
-                    if ((sbmziti==null)||(sbmzfti==null)||(sbmzitf==null)) break loopChannel;
+                    double incrementTimeOverZ = sizeZ > 1 ? (lastZ.timestamp - first.timestamp) / (double) (sizeZ - 1) : 0;
+                    double incrementTimeOverT = sizeT > 1 ? (lastT.timestamp - first.timestamp) / (double) (sizeT - 1) : 0;
 
-                    if (iChannel==0) {
-                        if (sbmziti.timestamp!=0) { // The image was not taken on Jan 1st 1970...
-                            long timestamp = (long) (sbmziti.timestamp * 1000);
-                            String date =
-                                    DateTools.convertDate(timestamp, DateTools.UNIX);
-                            coreIndexTimeStamp[iCoreIndex] = new Timestamp(date);
-                        }
-                    }
-
-                    double incrementTimeOverZ = 0;
-                    if (reader.getSizeZ()>1) {
-                        incrementTimeOverZ = (sbmzfti.timestamp - sbmziti.timestamp) / (double) ((reader.getSizeZ()-1));
-                    }
-                    double incrementTimeOverT = 0;
-                    if (reader.getSizeT()>1) {
-                        incrementTimeOverT = (sbmzitf.timestamp - sbmziti.timestamp) / (double) ((reader.getSizeT()-1));
-                    }
                     Time exposure = null;
-                    if (!Double.isNaN(sbmziti.exposureTime)) {
-                        exposure = new Time(sbmziti.exposureTime*1000, UNITS.SECOND);
-                    } else {
-                        if (channels.size()>iChannel) { // Could be an issue with illumination TODO check
-                            Double exposureFromChannel = channels.get(iChannel).exposure;
-                            if (exposureFromChannel != null) {
-                                // Track channel exposure is in ms (e.g. 10, with 10000000 ns in Information/Image)
-                                exposure = new Time(exposureFromChannel, UNITS.MILLISECOND);
-                            }
-                        }
+                    if (!Double.isNaN(first.exposureTime)) {
+                        // Unit not verified: no file of the test corpus has a sub-block exposure time
+                        exposure = new Time(first.exposureTime * 1000, UNITS.SECOND);
+                    } else if (channels.size() > iChannel && channels.get(iChannel).exposure != null) {
+                        // Track channel exposure is in ms (e.g. 10, with 10000000 ns in Information/Image)
+                        exposure = new Time(channels.get(iChannel).exposure, UNITS.MILLISECOND);
                     }
 
-                    double offsetT0;
+                    // Plane times are relative to the acquisition date, or to the first time stamp
                     double realT0 = 0;
-                    if (!Double.isNaN(sbmziti.timestamp)) {
-                        if (seriesT0 == null) {
-                            offsetT0 = sbmziti.timestamp;
-                        } else {
-                            realT0 = seriesT0.asInstant().getMillis() / 1000.0;
-                            offsetT0 = sbmziti.timestamp - realT0;
-                        }
-                    } else {
-                        if (cziSegments.timeStamps.length>0) {
-                            offsetT0 = cziSegments.timeStamps[0]; // In seconds
-                            realT0 = offsetT0;
-                        } else {
-                            offsetT0 = 0;
-                        }
+                    if (!Double.isNaN(first.timestamp)) {
+                        if (seriesT0 != null) realT0 = seriesT0.asInstant().getMillis() / 1000.0;
+                    } else if (firstPart.timeStamps.length > 0) {
+                        realT0 = firstPart.timeStamps[0];
                     }
-                    double offsetZ0;
-                    if (planePosZ==null) {
-                        offsetZ0 = Double.NaN;
-                    } else {
-                        if (planePosZ.value(unitLength) == null) {
-                            offsetZ0 = Double.NaN;
-                        } else {
-                            offsetZ0 = planePosZ.value(unitLength).doubleValue();
-                        }
-                    }
-                    double stepZ = (zStep==null)?0:zStep.value().doubleValue();
 
-                    if (resolutionLevel0) timeStampsResolutionLevel0.put(iChannel, new double[reader.getSizeT()*reader.getSizeZ()]); // Store the timestamps to be copied over resolution levels
+                    if (resolutionLevel0) timeStampsResolutionLevel0.put(iChannel, new double[sizeT * sizeZ]);
                     double[] currentTimeStamps = timeStampsResolutionLevel0.get(iChannel);
                     int planeCounter = 0;
-                    if ((reader.flattenedResolutions)||(resolutionLevel0)) { // Avoid setting the metadata not for lower resolution levels, because this override proper metadata if flattenresolution = false
-                        for (int iT = 0; iT < reader.getSizeT(); iT++) {
-                            // Time stamp of the first plane of the time point; other planes are interpolated over Z
-                            double timeStartCurrentFrame = 0;
-                            LibCZI.SubBlockMeta sbmzt = getSubBlockMeta(iChannel, 0, iT, iCoreIndex, mapCoreCZTToBlocks, parser);
-                            if (!Double.isNaN(sbmzt.timestamp)) {
-                                timeStartCurrentFrame = sbmzt.timestamp - realT0;
-                            } else if (cziSegments.timeStamps.length > iT) {
-                                timeStartCurrentFrame = cziSegments.timeStamps[iT];
+                    for (int iT = 0; iT < sizeT; iT++) {
+                        double timeStartCurrentFrame = 0;
+                        LibCZI.SubBlockMeta firstOfFrame = readSubBlockMeta(iChannel, 0, iT, blocksPerPlane, parser);
+                        if (!Double.isNaN(firstOfFrame.timestamp)) {
+                            timeStartCurrentFrame = firstOfFrame.timestamp - realT0;
+                        } else if (firstPart.timeStamps.length > iT) {
+                            timeStartCurrentFrame = firstPart.timeStamps[iT];
+                        }
+
+                        for (int iZ = 0; iZ < sizeZ; iZ++) {
+                            int planeIndex = reader.getIndex(iZ, iChannel, iT);
+                            store.setPlanePositionX(planePosX, series, planeIndex);
+                            store.setPlanePositionY(planePosY, series, planeIndex);
+                            if (exposure != null && !Double.isNaN(exposure.value().doubleValue())) {
+                                store.setPlaneExposureTime(exposure, series, planeIndex);
                             }
 
-                            for (int iZ = 0; iZ < reader.getSizeZ(); iZ++) {
-                                int planeIndex = reader.getIndex(iZ, iChannel, iT);
-
-                                reader.store.setPlanePositionX(planePosX, reader.series, planeIndex);
-                                reader.store.setPlanePositionY(planePosY, reader.series, planeIndex);
-
-                                if ((exposure != null)&&(!Double.isNaN(exposure.value().doubleValue()))) {
-                                    reader.store.setPlaneExposureTime(exposure, reader.series, planeIndex); // 0 exposure do not make sense
-                                }
-
-                                Time dT = null;
+                            // NaN time stamps are not written, as in the original reader
+                            if (resolutionLevel0) {
                                 if ((incrementTimeOverZ >= 0) || (incrementTimeOverT >= 0)) {
-                                    dT = new Time(timeStartCurrentFrame + incrementTimeOverZ * iZ, UNITS.SECOND);
-                                }
-                                Length pZ = new Length(offsetZ0 + iZ * stepZ, unitLength);
-
-                                if (resolutionLevel0) {
-                                    if ((dT != null) && (!Double.isNaN(dT.value().doubleValue()))) { // To fit the original reader. NaN -> Null
-                                        reader.store.setPlaneDeltaT(dT, reader.series, planeIndex);
-                                        currentTimeStamps[planeCounter] = dT.value().doubleValue();
-                                    }
-                                } else {
-                                    if ((!Double.isNaN(currentTimeStamps[planeCounter]))) { // To fit the original reader. NaN -> Null
-                                        reader.store.setPlaneDeltaT(new Time(currentTimeStamps[planeCounter], UNITS.SECOND), reader.series, planeIndex);
+                                    double dT = timeStartCurrentFrame + incrementTimeOverZ * iZ;
+                                    if (!Double.isNaN(dT)) {
+                                        store.setPlaneDeltaT(new Time(dT, UNITS.SECOND), series, planeIndex);
+                                        currentTimeStamps[planeCounter] = dT;
                                     }
                                 }
-
-                                if (!Double.isNaN(offsetZ0) && !pZ.unit().equals(UNITS.REFERENCEFRAME)) {
-                                    reader.store.setPlanePositionZ(pZ, reader.series, planeIndex);
-                                }
-
-                                if (planeIndex==0) {
-                                    reader.store.setStageLabelX(planePosX, reader.series);
-                                    reader.store.setStageLabelY(planePosY, reader.series);
-                                    if (!Double.isNaN(pZ.value().doubleValue()) && !pZ.unit().equals(UNITS.REFERENCEFRAME)) {
-                                        reader.store.setStageLabelZ(pZ, reader.series);
-                                    }
-                                }
-                                planeCounter++;
+                            } else if (!Double.isNaN(currentTimeStamps[planeCounter])) {
+                                store.setPlaneDeltaT(new Time(currentTimeStamps[planeCounter], UNITS.SECOND), series, planeIndex);
                             }
+
+                            Length pZ = new Length(offsetZ0 + iZ * stepZ, unitLength);
+                            if (!Double.isNaN(offsetZ0) && !pZ.unit().equals(UNITS.REFERENCEFRAME)) {
+                                store.setPlanePositionZ(pZ, series, planeIndex);
+                            }
+                            if (planeIndex == 0) {
+                                store.setStageLabelX(planePosX, series);
+                                store.setStageLabelY(planePosY, series);
+                                if (!Double.isNaN(pZ.value().doubleValue()) && !pZ.unit().equals(UNITS.REFERENCEFRAME)) {
+                                    store.setStageLabelZ(pZ, series);
+                                }
+                            }
+                            planeCounter++;
                         }
                     }
                 }
             }
 
-            for (int iCoreIndex = 0; iCoreIndex<reader.core.size(); iCoreIndex++) {
+            for (int iCoreIndex = 0; iCoreIndex < reader.core.size(); iCoreIndex++) {
                 int iSeries = reader.coreIndexToSeries.get(iCoreIndex);
-                reader.store.setImageInstrumentRef(MetadataTools.createLSID("Instrument", 0), iSeries);
-                if (timeIncrement != null) {
-                    reader.store.setPixelsTimeIncrement(timeIncrement, iSeries);
-                }
+                store.setImageInstrumentRef(MetadataTools.createLSID("Instrument", 0), iSeries);
+                if (timeIncrement != null) store.setPixelsTimeIncrement(timeIncrement, iSeries);
             }
         }
 
