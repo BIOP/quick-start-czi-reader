@@ -119,7 +119,9 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.function.Function;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -1795,230 +1797,158 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     }
 
     /**
-     * This Zeiss Reader class was initially huge and contained many fields. One issue
-     * is that these fields were only necessary during the reader initialisation (method initFile)
-     * and were not needed after.
+     * Translates the metadata of a CZI file into the OME metadata store of the reader: the XML metadata segment,
+     * and the metadata of a few sub-blocks (stage positions, time stamps).
      * <p>
-     * As a consequence, many of these fields were transient: they are not serialized. That was the original
-     * design. However, this was creating a bit of confusion regarding the accessible and initialized fields that
-     * you could access after the reader was initialized.
+     * Only used by {@link #initFile(String)}: its fields are only needed during the initialisation, and the few
+     * results the reader keeps (channels, labels, lattice light sheet flag) are copied to the reader at the end.
      * <p>
-     * This creates a bit of confusion regarding the fields which are necessary during the initialisation only
-     * and the fields which are necessary just when retrieving data.
-     * <p>
-     * So, in order to solve this issue and clarify a bit the structure of the reader, all these transient fields
-     * required for initialisation and the methods containing the logic of the metadata reading / translating
-     * have been moved into this inner Initializer class.
-     * <p>
-     * There should be a unique initializer object created in the initFile method, and its scope SHOULD NOT extend beyond
-     * the initFile method.
-     * <p>
-     * This could also be a non-static class that do not need to pass the object in the constructor.
+     * The XML sections are translated in a fixed order, because later sections overwrite what earlier sections wrote
+     * in the store: experiment, information, scaling, display settings, layers (ROIs), hardware settings.
      */
     private static class MetadataInitializer {
 
+        final ZeissQuickStartCZIReader reader;
+        final MetadataStore store;
+
         MetadataInitializer(ZeissQuickStartCZIReader reader) {
             this.reader = reader;
+            this.store = reader.store;
         }
 
-        void initializeMetadata(Map<Integer, CziPart> cziPartToSegments,
-                                List< // CoreIndex
-                                        HashMap<CZTKey, // CZT
-                                                
-                                                List<SubBlock>>>
-                                        mapCoreTZCToBlocks) throws FormatException, IOException {
-            // MetaData from xml file
+        void initializeMetadata(Map<Integer, CziPart> cziParts,
+                                List<HashMap<CZTKey, List<SubBlock>>> blocksPerCoreAndPlane) throws FormatException, IOException {
             DocumentBuilder parser = XMLTools.createBuilder();
 
-            // But is everything in the master file ??? TODO: verify whether all xml metadata are in the master file
-            readXMLMetadata(cziPartToSegments.get(0).metadata, parser);
+            // The XML metadata of the first file part describes the whole dataset
+            translateMetadata(cziParts.get(0).metadata.xml(), parser);
 
-            // Timestamps are already read when reading the CziPart objects
-            MetadataTools.populatePixels(reader.store, reader, true);
+            MetadataTools.populatePixels(store, reader, true);
 
-            // Needs to set the instrument reference before calling the next method, assumed only one per czi file (or fileset for multi-series files)
-            reader.store.setInstrumentID(MetadataTools.createLSID("Instrument", 0), 0);
+            // A single instrument per czi file (or fileset for multi-part files)
+            store.setInstrumentID(MetadataTools.createLSID("Instrument", 0), 0);
 
             setExperimenterInformation();
-
-            // TODO: is everything in the master file ?
-            setSpaceAndTimeInformation(mapCoreTZCToBlocks, parser, cziPartToSegments.get(0));
-
+            setSpaceAndTimeInformation(blocksPerCoreAndPlane, parser, cziParts.get(0));
             setImageNames();
-
             setAdditionalImageMetadata();
-
             setChannelMetadata();
-
-            //setExtraImagesSpatialInformation();
-
             setPlateInformation();
         }
 
-        final ZeissQuickStartCZIReader reader;
+        // -- Values read from the XML, written to the store once the images are known
 
-        private String userName,
-                userFirstName,
-                userLastName,
-                userMiddleName,
-                userEmail,
-                userInstitution;
-
+        private String userName, userFirstName, userLastName, userMiddleName, userEmail, userInstitution;
         private String temperature, airPressure, humidity, co2Percent;
-
-        private String gain;
-
-        private String imageName;
-
-        private String acquiredDate;
-
-        private String description;
-
-        private String correctionCollar, medium, refractiveIndex;
-
+        private String imageName, acquiredDate, description;
+        private String correctionCollar, medium, refractiveIndex, objectiveSettingsID;
         private Time timeIncrement;
-
-        final private ArrayList<String> gains = new ArrayList<>();
-
         private Length zStep;
-
-        private String objectiveSettingsID;
-
-        private int plateRows;
-
-        private int plateColumns;
-
-        final private ArrayList<String> platePositions = new ArrayList<>();
-
-        final private ArrayList<String> fieldNames = new ArrayList<>();
-
-        final private ArrayList<String> imageNames = new ArrayList<>();
-
-        final private Map<Integer, Length> coreToPixSizeX = new HashMap<>();
-
-        final private Map<Integer, Length> coreToPixSizeY = new HashMap<>();
-
-        final private Map<Integer, Length> coreToPixSizeZ = new HashMap<>(); // Because I can't read from the store.... RAAHAAH
-
-        final private ArrayList<Channel> channels = new ArrayList<>();
-
-        final private ArrayList<String> binnings = new ArrayList<>();
-
-        final private ArrayList<String> detectorRefs = new ArrayList<>();
-
+        private int plateRows, plateColumns;
+        private final List<String> platePositions = new ArrayList<>();
+        private final List<String> fieldNames = new ArrayList<>();
+        private final List<String> imageNames = new ArrayList<>();
+        /** Detector voltages of the multi-track setup, used as detector gains */
+        private final List<String> gains = new ArrayList<>();
+        private final List<String> binnings = new ArrayList<>();
+        private final List<String> detectorRefs = new ArrayList<>();
         private boolean hasDetectorSettings = false;
+        private final List<Scene> scenes = new ArrayList<>();
 
-        private String[] rotationLabels, phaseLabels, illuminationLabels;
+        // Physical size of the pixels of each core series, at its resolution level
+        private final Map<Integer, Length> coreToPixSizeX = new HashMap<>();
+        private final Map<Integer, Length> coreToPixSizeY = new HashMap<>();
+        private final Map<Integer, Length> coreToPixSizeZ = new HashMap<>();
 
-        final AllPositionsInformation allPositionsInformation = new AllPositionsInformation();
+        // -- Results kept by the reader
+
+        final List<Channel> channels = new ArrayList<>();
+        String[] rotationLabels, phaseLabels, illuminationLabels;
+        boolean isLatticeLightSheet = false;
+
+        /** @return the channel of this index, created if needed */
+        private Channel channel(int index) {
+            while (channels.size() <= index) channels.add(new Channel());
+            return channels.get(index);
+        }
+
+        /** @return the number of image series, label and preview images excluded */
+        private int imageSeriesCount() {
+            return reader.getSeriesCount() - reader.extraImages.size();
+        }
 
         private void setExperimenterInformation() {
-            // User information fields
             String experimenterID = MetadataTools.createLSID("Experimenter", 0);
-            reader.store.setExperimenterID(experimenterID, 0);
-            reader.store.setExperimenterEmail(userEmail, 0);
-            reader.store.setExperimenterFirstName(userFirstName, 0);
-            reader.store.setExperimenterInstitution(userInstitution, 0);
-            reader.store.setExperimenterLastName(userLastName, 0);
-            reader.store.setExperimenterMiddleName(userMiddleName, 0);
-            reader.store.setExperimenterUserName(userName, 0);
-            for (int iSeries=0; iSeries<reader.getSeriesCount();iSeries++) {
-                reader.store.setImageExperimenterRef(experimenterID, iSeries);
+            store.setExperimenterID(experimenterID, 0);
+            store.setExperimenterEmail(userEmail, 0);
+            store.setExperimenterFirstName(userFirstName, 0);
+            store.setExperimenterInstitution(userInstitution, 0);
+            store.setExperimenterLastName(userLastName, 0);
+            store.setExperimenterMiddleName(userMiddleName, 0);
+            store.setExperimenterUserName(userName, 0);
+            for (int iSeries = 0; iSeries < reader.getSeriesCount(); iSeries++) {
+                store.setImageExperimenterRef(experimenterID, iSeries);
             }
         }
 
         private void setPlateInformation() {
+            if (plateRows <= 0 || plateColumns <= 0 || platePositions.isEmpty()) return;
 
-            if (plateRows > 0 && plateColumns > 0 && !platePositions.isEmpty()) {
-                reader.store.setPlateID(MetadataTools.createLSID("Plate", 0), 0);
-                reader.store.setPlateRows(new PositiveInteger(plateRows), 0);
-                reader.store.setPlateColumns(new PositiveInteger(plateColumns), 0);
+            store.setPlateID(MetadataTools.createLSID("Plate", 0), 0);
+            store.setPlateRows(new PositiveInteger(plateRows), 0);
+            store.setPlateColumns(new PositiveInteger(plateColumns), 0);
 
-                int fieldsPerWell = fieldNames.size() / platePositions.size();
-                if (fieldNames.isEmpty()) {
-                    fieldsPerWell = 1;
+            int fieldsPerWell = fieldNames.isEmpty() ? 1 : fieldNames.size() / platePositions.size();
+            int nextWell = 0;
+            int nextField = 0;
+            // i: series index, img: core index of its full resolution level
+            for (int i = 0, img = 0; img < reader.core.size(); i++, img += reader.core.get(img).resolutionCount) {
+                if (nextWell >= platePositions.size() || platePositions.get(nextWell) == null) continue;
+                String[] index = platePositions.get(nextWell).split("-");
+                if (index.length != 2) continue;
+                int row = -1;
+                int column = -1;
+                try {
+                    row = Integer.parseInt(index[0]) - 1;
+                    column = Integer.parseInt(index[1]) - 1;
+                } catch (NumberFormatException e) {
+                    LOGGER.trace("Could not parse well position", e);
                 }
+                if (row < 0 || column < 0) continue;
 
-                int nextWell = 0;
-                int nextField = 0;
-                for (int i=0, img=0; img<reader.core.size(); i++, img+=reader.core.get(img).resolutionCount) {
-                    if (nextWell < platePositions.size() && platePositions.get(nextWell) != null) {
-                        String[] index = platePositions.get(nextWell).split("-");
-                        if (index.length != 2) {
-                            continue;
-                        }
-                        int row = -1;
-                        int column = -1;
+                int imageIndex = reader.coreIndexToSeries(img);
+                store.setWellID(MetadataTools.createLSID("Well", 0, nextWell), 0, nextWell);
+                store.setWellRow(new NonNegativeInteger(row), 0, nextWell);
+                store.setWellColumn(new NonNegativeInteger(column), 0, nextWell);
+                store.setWellSampleID(MetadataTools.createLSID("WellSample", 0, nextWell, nextField), 0, nextWell, nextField);
+                store.setWellSampleImageRef(MetadataTools.createLSID("Image", imageIndex), 0, nextWell, nextField);
+                store.setWellSampleIndex(new NonNegativeInteger(imageIndex), 0, nextWell, nextField);
 
-                        try {
-                            row = Integer.parseInt(index[0]) - 1;
-                            column = Integer.parseInt(index[1]) - 1;
-                        }
-                        catch (NumberFormatException e) {
-                            LOGGER.trace("Could not parse well position", e);
-                        }
-
-                        int field = 0; // TODO: check what field does in the original reader
-                        if (i < fieldNames.size()) {
-                            String fieldName = fieldNames.get(i);
-                            try {
-                                field = Integer.parseInt(fieldName.substring(1)) - 1; // name starts with "P"
-                            }
-                            catch (NumberFormatException e) {
-                                LOGGER.warn("Could not parse field name {}; plate layout may be incorrect", fieldName);
-                            }
-                        }
-
-                        if (row >= 0 && column >= 0) {
-                            int imageIndex = reader.coreIndexToSeries(img);
-                            reader.store.setWellID(MetadataTools.createLSID("Well", 0, nextWell), 0, nextWell);
-                            reader.store.setWellRow(new NonNegativeInteger(row), 0, nextWell);
-                            reader.store.setWellColumn(new NonNegativeInteger(column), 0, nextWell);
-                            reader.store.setWellSampleID(MetadataTools.createLSID("WellSample", 0, nextWell, nextField), 0, nextWell, nextField);
-                            reader.store.setWellSampleImageRef(MetadataTools.createLSID("Image", imageIndex), 0, nextWell, nextField);
-                            reader.store.setWellSampleIndex(new NonNegativeInteger(imageIndex), 0, nextWell, nextField);
-
-                            nextField++;
-                            if (nextField == fieldsPerWell) {
-                                nextField = 0;
-                                nextWell++;
-                            }
-                        }
-                    }
+                nextField++;
+                if (nextField == fieldsPerWell) {
+                    nextField = 0;
+                    nextWell++;
                 }
             }
-        }
-
-        private void readXMLMetadata(LibCZI.MetadataSegment metaDataSegment, DocumentBuilder parser) throws FormatException, IOException {
-            String xml = metaDataSegment.xml();
-            xml = XMLTools.sanitizeXML(xml);
-            //System.out.println(xml);
-            translateMetadata(xml, parser);
         }
 
         private void translateMetadata(String xml, DocumentBuilder parser) throws FormatException, IOException {
             Element root;
-            try ( ByteArrayInputStream s = new ByteArrayInputStream(xml.getBytes(Constants.ENCODING))) {
+            try (ByteArrayInputStream s = new ByteArrayInputStream(XMLTools.sanitizeXML(xml).getBytes(Constants.ENCODING))) {
                 root = parser.parse(s).getDocumentElement();
             } catch (SAXException e) {
                 throw new FormatException(e);
             }
-
             if (root == null) {
                 throw new FormatException("Could not parse the XML metadata.");
             }
-
-            NodeList children = root.getChildNodes();
             Element realRoot = null;
-            for (int i=0; i<children.getLength(); i++) {
-                if (children.item(i) instanceof Element) {
-                    realRoot = (Element) children.item(i);
-                    break;
-                }
+            NodeList children = root.getChildNodes();
+            for (int i = 0; i < children.getLength() && realRoot == null; i++) {
+                if (children.item(i) instanceof Element element) realRoot = element;
             }
-
             if (realRoot == null) {
-                throw new RuntimeException("The CZI XML root element is null");
+                throw new FormatException("The CZI XML metadata has no root element");
             }
 
             translateExperiment(realRoot);
@@ -2027,754 +1957,485 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             translateDisplaySettings(realRoot);
             translateLayers(realRoot);
             translateHardwareSettings(realRoot);
-
-            final Deque<String> nameStack = new ArrayDeque<>();
-            populateOriginalMetadata(realRoot, nameStack);
+            populateOriginalMetadata(realRoot, new ArrayDeque<>());
         }
 
         private void translateExperiment(Element root) throws FormatException {
-            NodeList experiments = root.getElementsByTagName("Experiment");
-            if (experiments.getLength() == 0) {
-                return;
-            }
+            Element experiment = first(root, "Experiment");
+            if (experiment == null) return;
 
-            Element experimentBlock = getFirstNode((Element) experiments.item(0), "ExperimentBlocks");
-            Element acquisition = getFirstNode(experimentBlock, "AcquisitionBlock");
-
-            // ---------------- POSITIONS
+            Element acquisition = first(first(experiment, "ExperimentBlocks"), "AcquisitionBlock");
             readPositions(acquisition);
 
-            // ---------------- DETECTORS
-            {
-                NodeList detectors = getGrandchildren(acquisition, "Detector");
+            // Detectors: binning of the selected camera
+            String cameraModel = text(first(acquisition, "AcquisitionModeSetup"), "SelectedCamera");
+            List<Element> detectors = grandchildren(acquisition, "Detector");
+            for (int i = 0; i < detectors.size(); i++) {
+                Element detector = detectors.get(i);
+                String id = MetadataTools.createLSID("Detector", 0, i);
+                String model = detector.getAttribute("Id");
+                store.setDetectorID(id, 0, i);
+                store.setDetectorModel(model, 0, i);
 
-                Element setup = getFirstNode(acquisition, "AcquisitionModeSetup");
-                String cameraModel = getFirstNodeValue(setup, "SelectedCamera");
-
-                if (detectors != null) {
-                    for (int i = 0; i < detectors.getLength(); i++) {
-                        Element detector = (Element) detectors.item(i);
-                        String id = MetadataTools.createLSID("Detector", 0, i);
-
-                        reader.store.setDetectorID(id, 0, i);
-                        String model = detector.getAttribute("Id");
-                        reader.store.setDetectorModel(model, 0, i);
-
-                        String bin = getFirstNodeValue(detector, "Binning");
-                        if (bin != null) {
-                            bin = bin.replaceAll(",", "x");
-                            Binning binning = MetadataTools.getBinning(bin);
-
-                            if (model.equals(cameraModel)) {
-                                for (int image = 0; image < reader.getSeriesCount(); image++) {
-                                    for (int c = 0; c < reader.getEffectiveSizeC(); c++) {
-                                        reader.store.setDetectorSettingsID(id, image, c);
-                                        reader.store.setDetectorSettingsBinning(binning, image, c);
-                                    }
-                                }
-                                hasDetectorSettings = true;
-                            }
+                String bin = text(detector, "Binning");
+                if (bin == null) continue;
+                Binning binning = MetadataTools.getBinning(bin.replaceAll(",", "x"));
+                if (model.equals(cameraModel)) {
+                    for (int image = 0; image < reader.getSeriesCount(); image++) {
+                        for (int c = 0; c < reader.getEffectiveSizeC(); c++) {
+                            store.setDetectorSettingsID(id, image, c);
+                            store.setDetectorSettingsBinning(binning, image, c);
                         }
                     }
+                    hasDetectorSettings = true;
                 }
+            }
 
-                Element multiTrack = getFirstNode(acquisition, "MultiTrackSetup");
+            Element multiTrack = first(acquisition, "MultiTrackSetup");
+            if (multiTrack == null) return;
 
-                if (multiTrack == null) {
-                    return;
+            for (Element detectorGroup : all(multiTrack, "Detectors")) {
+                for (Element detector : all(detectorGroup, "Detector")) {
+                    gains.add(text(detector, "Voltage"));
                 }
+            }
 
-                NodeList detectorGroups = multiTrack.getElementsByTagName("Detectors");
-                for (int d = 0; d < detectorGroups.getLength(); d++) {
-                    Element detectorGroup = (Element) detectorGroups.item(d);
-                    detectors = detectorGroup.getElementsByTagName("Detector");
-
-                    if (detectors.getLength() > 0) {
-                        for (int i = 0; i < detectors.getLength(); i++) {
-                            Element detector = (Element) detectors.item(i);
-                            String voltage = getFirstNodeValue(detector, "Voltage");
-                            if (i == 0 && d == 0) {
-                                gain = voltage;
-                            }
-                            gains.add(voltage);
-                        }
-                    }
-                }
-
-                NodeList tracks = multiTrack.getElementsByTagName("Track");
-
-                if (tracks.getLength() > 0) {
-                    for (int i = 0; i < tracks.getLength(); i++) {
-                        Element track = (Element) tracks.item(i);
-                        Element channel = getFirstNode(track, "Channel");
-                        String exposure = getFirstNodeValue(channel, "ExposureTime");
-                        String gain = getFirstNodeValue(channel, "EMGain");
-
-                        while (channels.size() <= i) {
-                            channels.add(new Channel());
-                        }
-
-                        try {
-                            if (exposure != null) {
-                                channels.get(i).exposure = Double.valueOf(exposure);
-                            }
-                        } catch (NumberFormatException e) {
-                            LOGGER.debug("Could not parse exposure time", e);
-                        }
-                        try {
-                            if (gain != null) {
-                                channels.get(i).gain = Double.valueOf(gain);
-                            }
-                        } catch (NumberFormatException e) {
-                            LOGGER.debug("Could not parse gain", e);
-                        }
-                    }
-                }
+            // Exposure time and gain of each channel, one track per channel
+            List<Element> tracks = all(multiTrack, "Track");
+            for (int i = 0; i < tracks.size(); i++) {
+                Element channelNode = first(tracks.get(i), "Channel");
+                Channel channel = channel(i);
+                Double exposure = parseDouble(text(channelNode, "ExposureTime"), "exposure time");
+                if (exposure != null) channel.exposure = exposure;
+                Double gain = parseDouble(text(channelNode, "EMGain"), "gain");
+                if (gain != null) channel.gain = gain;
             }
         }
 
         private void translateInformation(Element root) throws FormatException {
-            MetadataStore store = reader.store;
+            Element information = first(root, "Information");
+            if (information == null) return;
 
-            NodeList informations = root.getElementsByTagName("Information");
-            if (informations.getLength() == 0) {
-                return;
-            }
+            Element image = first(information, "Image");
+            if (image != null) translateImageInformation(image);
 
-            Element information = (Element) informations.item(0);
-            Element image = getFirstNode(information, "Image");
-            Element user = getFirstNode(information, "User");
-            Element environment = getFirstNode(information, "Environment");
-            Element instrument = getFirstNode(information, "Instrument");
-            Element document = getFirstNode(information, "Document");
-
-            String zoom;
-            if (image != null) {
-                String bitCount = getFirstNodeValue(image, "ComponentBitCount");
-                if (bitCount != null) {
-                    // Significant bits of the acquisition: same for all image series and resolution levels
-                    // (label and preview series are added later and keep their own value)
-                    int bits = Integer.parseInt(bitCount.trim());
-                    for (CoreMetadata c : reader.core) {
-                        if (bits > 0 && bits <= FormatTools.getBytesPerPixel(c.pixelType) * 8) {
-                            c.bitsPerPixel = bits;
-                        }
-                    }
-                }
-
-                acquiredDate = getFirstNodeValue(image, "AcquisitionDateAndTime");
-
-                Element objectiveSettings = getFirstNode(image, "ObjectiveSettings");
-                correctionCollar =
-                        getFirstNodeValue(objectiveSettings, "CorrectionCollar");
-                medium = getFirstNodeValue(objectiveSettings, "Medium");
-                refractiveIndex = getFirstNodeValue(objectiveSettings, "RefractiveIndex");
-
-                Element dimensions = getFirstNode(image, "Dimensions");
-
-                Element tNode = getFirstNode(dimensions, "T");
-                if (tNode != null) {
-                    Element positions = getFirstNode(tNode, "Positions");
-                    if (positions != null) {
-                        Element interval = getFirstNode(positions, "Interval");
-                        if (interval != null) {
-                            Element incrementNode = getFirstNode(interval, "Increment");
-                            if (incrementNode != null) {
-                                String increment = incrementNode.getTextContent();
-                                timeIncrement = new Time(DataTools.parseDouble(increment), UNITS.SECOND);
-                            }
-                        }
-                    }
-                }
-
-                allPositionsInformation.scenes = new ArrayList<>();
-
-                Element sNode = getFirstNode(dimensions, "S");
-                if (sNode != null) {
-                    NodeList scenes = sNode.getElementsByTagName("Scene");
-                    //int nextPosition = 0;
-                    for (int i=0; i<scenes.getLength(); i++) {
-                        SceneProperties currentSceneProps = new SceneProperties();
-                        allPositionsInformation.scenes.add(currentSceneProps);
-
-                        Element scene = (Element) scenes.item(i);
-                        NodeList positions = scene.getElementsByTagName("Position"); // What is this ? Mosaic ? Scene ?
-
-                        currentSceneProps.name = scene.getAttribute("Name");
-
-                        for (int p=0; p<positions.getLength(); p++) {
-                            Element position = (Element) positions.item(p);
-                            String x = position.getAttribute("X");
-                            String y = position.getAttribute("Y");
-                            String z = position.getAttribute("Z");
-                            //if (nextPosition < positionsX.length && positionsX[nextPosition] == null) {
-
-                            XYZLength loc = new XYZLength();
-                            loc.pX = new Length(DataTools.parseDouble(x), UNITS.MICROMETER);
-                            loc.pY = new Length(DataTools.parseDouble(y), UNITS.MICROMETER);
-                            loc.pZ = new Length(DataTools.parseDouble(z), UNITS.MICROMETER);
-
-                            currentSceneProps.pos.add(loc);
-                        }
-
-                        if (positions.getLength() == 0) {// && (mosaics <= 1 || (prestitched != null && prestitched))) {
-                            positions = scene.getElementsByTagName("CenterPosition");
-                            //if (positions.getLength() > 0 && nextPosition < positionsX.length) {
-                            Element position = (Element) positions.item(0);
-                            String[] pos = position.getTextContent().split(",");
-                            XYZLength loc = new XYZLength();
-
-                            loc.pX = new Length(DataTools.parseDouble(pos[0]), UNITS.MICROMETER);
-                            loc.pY = new Length(DataTools.parseDouble(pos[1]), UNITS.MICROMETER);
-
-                            currentSceneProps.pos.add(loc);
-                            //}
-                            //nextPosition++;
-                        }
-
-                    }
-                }
-
-                NodeList channelNodes = getGrandchildren(dimensions, "Channel");
-                if (channelNodes == null) {
-                    channelNodes = image.getElementsByTagName("Channel");
-                }
-
-                for (int i = 0; i < channelNodes.getLength(); i++) {
-                    Element channel = (Element) channelNodes.item(i);
-
-                    while (channels.size() <= i) {
-                        channels.add(new Channel());
-                    }
-
-                    channels.get(i).emission =
-                            getFirstNodeValue(channel, "EmissionWavelength");
-                    channels.get(i).excitation =
-                            getFirstNodeValue(channel, "ExcitationWavelength");
-                    channels.get(i).pinhole = getFirstNodeValue(channel, "PinholeSize");
-
-                    channels.get(i).name = channel.getAttribute("Name");
-
-                    String illumination = getFirstNodeValue(channel, "IlluminationType");
-                    if (illumination != null) {
-                        channels.get(i).illumination = MetadataTools.getIlluminationType(illumination);
-                    }
-                    String acquisition = getFirstNodeValue(channel, "AcquisitionMode");
-                    if (acquisition != null) {
-                        if (acquisition.equals("LatticeLightsheet")) {
-                            setLatticeLightSheet();
-                        }
-                        channels.get(i).acquisitionMode = MetadataTools.getAcquisitionMode(acquisition);
-                    }
-
-                    Element detectorSettings = getFirstNode(channel, "DetectorSettings");
-
-                    String binning = getFirstNodeValue(detectorSettings, "Binning");
-                    if (binning != null) {
-                        binning = binning.replaceAll(",", "x");
-                        binnings.add(binning);
-                    }
-
-                    Element scanInfo = getFirstNode(channel, "LaserScanInfo");
-                    if (scanInfo != null) {
-                        zoom = getFirstNodeValue(scanInfo, "ZoomX");
-                    }
-
-                    Element detector = getFirstNode(detectorSettings, "Detector");
-                    if (detector != null) {
-                        String detectorID = detector.getAttribute("Id");
-                        if (detectorID.indexOf(' ') != -1) {
-                            detectorID = detectorID.replaceAll("\\s", "");
-                        }
-                        if (!detectorID.startsWith("Detector:")) {
-                            detectorID = "Detector:" + detectorID;
-                        }
-                        detectorRefs.add(detectorID);
-                    }
-
-                    Element filterSet = getFirstNode(channel, "FilterSetRef");
-                    if (filterSet != null) {
-                        channels.get(i).filterSetRef = filterSet.getAttribute("Id");
-                    }
-                }
-            }
-
+            Element user = first(information, "User");
             if (user != null) {
-                userFirstName = getFirstNodeValue(user, "FirstName");
-                userLastName = getFirstNodeValue(user, "LastName");
-                userMiddleName = getFirstNodeValue(user, "MiddleName");
-                userEmail = getFirstNodeValue(user, "Email");
-                userInstitution = getFirstNodeValue(user, "Institution");
-                userName = getFirstNodeValue(user, "UserName");
+                userFirstName = text(user, "FirstName");
+                userLastName = text(user, "LastName");
+                userMiddleName = text(user, "MiddleName");
+                userEmail = text(user, "Email");
+                userInstitution = text(user, "Institution");
+                userName = text(user, "UserName");
             }
 
+            Element environment = first(information, "Environment");
             if (environment != null) {
-                temperature = getFirstNodeValue(environment, "Temperature");
-                airPressure = getFirstNodeValue(environment, "AirPressure");
-                humidity = getFirstNodeValue(environment, "Humidity");
-                co2Percent = getFirstNodeValue(environment, "CO2Percent");
+                temperature = text(environment, "Temperature");
+                airPressure = text(environment, "AirPressure");
+                humidity = text(environment, "Humidity");
+                co2Percent = text(environment, "CO2Percent");
             }
 
-            if (instrument != null) {
-                NodeList microscopes = getGrandchildren(instrument, "Microscope");
-                Element manufacturerNode;
+            Element instrument = first(information, "Instrument");
+            if (instrument != null) translateInstrument(instrument);
 
-                store.setInstrumentID(MetadataTools.createLSID("Instrument", 0), 0);
-
-                if (microscopes != null) {
-                    Element microscope = (Element) microscopes.item(0);
-                    manufacturerNode = getFirstNode(microscope, "Manufacturer");
-
-                    store.setMicroscopeManufacturer(
-                            getFirstNodeValue(manufacturerNode, "Manufacturer"), 0);
-                    store.setMicroscopeModel(
-                            getFirstNodeValue(manufacturerNode, "Model"), 0);
-                    store.setMicroscopeSerialNumber(
-                            getFirstNodeValue(manufacturerNode, "SerialNumber"), 0);
-                    store.setMicroscopeLotNumber(
-                            getFirstNodeValue(manufacturerNode, "LotNumber"), 0);
-
-                    String microscopeType = getFirstNodeValue(microscope, "Type");
-                    if (microscopeType != null) {
-                        store.setMicroscopeType(MetadataTools.getMicroscopeType(microscopeType), 0);
-                    }
-                }
-
-                NodeList lightSources = getGrandchildren(instrument, "LightSource");
-                if (lightSources != null) {
-                    for (int i=0; i<lightSources.getLength(); i++) {
-                        Element lightSource = (Element) lightSources.item(i);
-                        manufacturerNode = getFirstNode(lightSource, "Manufacturer");
-
-                        String manufacturer =
-                                getFirstNodeValue(manufacturerNode, "Manufacturer");
-                        String model = getFirstNodeValue(manufacturerNode, "Model");
-                        String serialNumber =
-                                getFirstNodeValue(manufacturerNode, "SerialNumber");
-                        String lotNumber = getFirstNodeValue(manufacturerNode, "LotNumber");
-
-                        String type = getFirstNodeValue(lightSource, "LightSourceType");
-                        String power = getFirstNodeValue(lightSource, "Power");
-                        if ("Laser".equals(type)) {
-                            if (power != null) {
-                                store.setLaserPower(new Power(Double.valueOf(power), UNITS.MILLIWATT), 0, i);
-                            }
-                            store.setLaserLotNumber(lotNumber, 0, i);
-                            store.setLaserManufacturer(manufacturer, 0, i);
-                            store.setLaserModel(model, 0, i);
-                            store.setLaserSerialNumber(serialNumber, 0, i);
-                        }
-                        else if ("Arc".equals(type)) {
-                            if (power != null) {
-                                store.setArcPower(new Power(Double.valueOf(power), UNITS.MILLIWATT), 0, i);
-                            }
-                            store.setArcLotNumber(lotNumber, 0, i);
-                            store.setArcManufacturer(manufacturer, 0, i);
-                            store.setArcModel(model, 0, i);
-                            store.setArcSerialNumber(serialNumber, 0, i);
-                        }
-                        else if ("LightEmittingDiode".equals(type)) {
-                            if (power != null) {
-                                store.setLightEmittingDiodePower(new Power(Double.valueOf(power), UNITS.MILLIWATT), 0, i);
-                            }
-                            store.setLightEmittingDiodeLotNumber(lotNumber, 0, i);
-                            store.setLightEmittingDiodeManufacturer(manufacturer, 0, i);
-                            store.setLightEmittingDiodeModel(model, 0, i);
-                            store.setLightEmittingDiodeSerialNumber(serialNumber, 0, i);
-                        }
-                        else if ("Filament".equals(type)) {
-                            if (power != null) {
-                                store.setFilamentPower(new Power(Double.valueOf(power), UNITS.MILLIWATT), 0, i);
-                            }
-                            store.setFilamentLotNumber(lotNumber, 0, i);
-                            store.setFilamentManufacturer(manufacturer, 0, i);
-                            store.setFilamentModel(model, 0, i);
-                            store.setFilamentSerialNumber(serialNumber, 0, i);
-                        }
-                    }
-                }
-
-                NodeList detectors = getGrandchildren(instrument, "Detector");
-                if (detectors != null) {
-                    HashSet<String> uniqueDetectors = new HashSet<>();
-                    for (int i=0; i<detectors.getLength(); i++) {
-                        Element detector = (Element) detectors.item(i);
-
-                        manufacturerNode = getFirstNode(detector, "Manufacturer");
-                        String manufacturer =
-                                getFirstNodeValue(manufacturerNode, "Manufacturer");
-                        String model = getFirstNodeValue(manufacturerNode, "Model");
-                        String serialNumber =
-                                getFirstNodeValue(manufacturerNode, "SerialNumber");
-                        String lotNumber = getFirstNodeValue(manufacturerNode, "LotNumber");
-
-                        String detectorID = detector.getAttribute("Id");
-                        if (detectorID.indexOf(' ') != -1) {
-                            detectorID = detectorID.replaceAll("\\s","");
-                        }
-                        if (!detectorID.startsWith("Detector:")) {
-                            detectorID = "Detector:" + detectorID;
-                        }
-                        if (uniqueDetectors.contains(detectorID)) {
-                            continue;
-                        }
-                        uniqueDetectors.add(detectorID);
-                        int detectorIndex = uniqueDetectors.size() - 1;
-
-                        store.setDetectorID(detectorID, 0, detectorIndex);
-                        store.setDetectorManufacturer(manufacturer, 0, detectorIndex);
-                        store.setDetectorModel(model, 0, detectorIndex);
-                        store.setDetectorSerialNumber(serialNumber, 0, detectorIndex);
-                        store.setDetectorLotNumber(lotNumber, 0, detectorIndex);
-
-
-                        gain = getFirstNodeValue(detector, "Gain");
-                        if (gain != null && !gain.isEmpty()) {
-                            if (detectorIndex == 0 || detectorIndex >= gains.size()) {
-                                store.setDetectorGain(DataTools.parseDouble(gain), 0, detectorIndex);
-                            }
-                            else {
-                                store.setDetectorGain(
-                                        DataTools.parseDouble(gains.get(detectorIndex)), 0,
-                                        detectorIndex);
-                            }
-                        }
-
-                        String offset = getFirstNodeValue(detector, "Offset");
-                        if (offset != null && !offset.isEmpty()) {
-                            store.setDetectorOffset(Double.parseDouble(offset), 0, detectorIndex);
-                        }
-
-                        zoom = getFirstNodeValue(detector, "Zoom");
-                        if (zoom != null && !zoom.isEmpty()) {
-                            if (zoom.indexOf(',') != -1) {
-                                zoom = zoom.substring(0, zoom.indexOf(','));
-                            }
-                            store.setDetectorZoom(DataTools.parseDouble(zoom), 0, detectorIndex);
-                        }
-
-                        String ampGain = getFirstNodeValue(detector, "AmplificationGain");
-                        if (ampGain != null && !ampGain.isEmpty()) {
-                            store.setDetectorAmplificationGain(Double.parseDouble(ampGain), 0, detectorIndex);
-                        }
-
-                        String detectorType = getFirstNodeValue(detector, "Type");
-                        if (detectorType != null && !detectorType.isEmpty()) {
-                            store.setDetectorType(MetadataTools.getDetectorType(detectorType), 0, detectorIndex);
-                        }
-                    }
-                }
-
-                NodeList objectives = getGrandchildren(instrument, "Objective");
-                parseObjectives(objectives);
-
-                NodeList filterSets = getGrandchildren(instrument, "FilterSet");
-                if (filterSets != null) {
-                    for (int i=0; i<filterSets.getLength(); i++) {
-                        Element filterSet = (Element) filterSets.item(i);
-                        manufacturerNode = getFirstNode(filterSet, "Manufacturer");
-
-                        String manufacturer =
-                                getFirstNodeValue(manufacturerNode, "Manufacturer");
-                        String model = getFirstNodeValue(manufacturerNode, "Model");
-                        String serialNumber =
-                                getFirstNodeValue(manufacturerNode, "SerialNumber");
-                        String lotNumber = getFirstNodeValue(manufacturerNode, "LotNumber");
-
-                        String dichroicRef = getFirstNodeValue(filterSet, "DichroicRef");
-                        NodeList excitations = getGrandchildren(
-                                filterSet, "ExcitationFilters", "ExcitationFilterRef");
-                        NodeList emissions = getGrandchildren(filterSet, "EmissionFilters",
-                                "EmissionFilterRef");
-
-                        if (dichroicRef == null || dichroicRef.length() <= 0) {
-                            Element ref = getFirstNode(filterSet, "DichroicRef");
-                            if (ref != null) {
-                                dichroicRef = ref.getAttribute("Id");
-                            }
-                        }
-
-                        if (excitations == null) {
-                            excitations = filterSet.getElementsByTagName("ExcitationFilterRef");
-                        }
-
-                        if (emissions == null) {
-                            emissions = filterSet.getElementsByTagName("EmissionFilterRef");
-                        }
-
-                        store.setFilterSetID(filterSet.getAttribute("Id"), 0, i);
-                        store.setFilterSetManufacturer(manufacturer, 0, i);
-                        store.setFilterSetModel(model, 0, i);
-                        store.setFilterSetSerialNumber(serialNumber, 0, i);
-                        store.setFilterSetLotNumber(lotNumber, 0, i);
-
-                        if (dichroicRef != null && !dichroicRef.isEmpty()) {
-                            store.setFilterSetDichroicRef(dichroicRef, 0, i);
-                        }
-
-                        for (int ex = 0; ex < excitations.getLength(); ex++) {
-                            Element excitation = (Element) excitations.item(ex);
-                            String ref = excitation.getTextContent();
-                            if (ref == null || ref.length() <= 0) {
-                                ref = excitation.getAttribute("Id");
-                            }
-                            if (!ref.isEmpty()) {
-                                store.setFilterSetExcitationFilterRef(ref, 0, i, ex);
-                            }
-                        }
-                        for (int em = 0; em < emissions.getLength(); em++) {
-                            Element emission = (Element) emissions.item(em);
-                            String ref = emission.getTextContent();
-                            if (ref == null || ref.length() <= 0) {
-                                ref = emission.getAttribute("Id");
-                            }
-                            if (!ref.isEmpty()) {
-                                store.setFilterSetEmissionFilterRef(ref, 0, i, em);
-                            }
-                        }
-                    }
-                }
-
-                NodeList filters = getGrandchildren(instrument, "Filter");
-                if (filters != null) {
-                    for (int i=0; i<filters.getLength(); i++) {
-                        Element filter = (Element) filters.item(i);
-                        manufacturerNode = getFirstNode(filter, "Manufacturer");
-
-                        String manufacturer =
-                                getFirstNodeValue(manufacturerNode, "Manufacturer");
-                        String model = getFirstNodeValue(manufacturerNode, "Model");
-                        String serialNumber =
-                                getFirstNodeValue(manufacturerNode, "SerialNumber");
-                        String lotNumber = getFirstNodeValue(manufacturerNode, "LotNumber");
-
-                        store.setFilterID(filter.getAttribute("Id"), 0, i);
-                        store.setFilterManufacturer(manufacturer, 0, i);
-                        store.setFilterModel(model, 0, i);
-                        store.setFilterSerialNumber(serialNumber, 0, i);
-                        store.setFilterLotNumber(lotNumber, 0, i);
-
-                        String filterType = getFirstNodeValue(filter, "Type");
-                        if (filterType != null) {
-                            store.setFilterType(MetadataTools.getFilterType(filterType), 0, i);
-                        }
-                        store.setFilterFilterWheel(
-                                getFirstNodeValue(filter, "FilterWheel"), 0, i);
-
-                        Element transmittance = getFirstNode(filter, "TransmittanceRange");
-
-                        String cutIn = getFirstNodeValue(transmittance, "CutIn");
-                        String cutOut = getFirstNodeValue(transmittance, "CutOut");
-                        Double inWave = cutIn == null ? 0 : Double.parseDouble(cutIn);
-                        Double outWave = cutOut == null ? 0 : Double.parseDouble(cutOut);
-
-                        Length in = FormatTools.getCutIn(inWave);
-                        Length out = FormatTools.getCutOut(outWave);
-                        if (in != null) {
-                            store.setTransmittanceRangeCutIn(in, 0, i);
-                        }
-                        if (out != null) {
-                            store.setTransmittanceRangeCutOut(out, 0, i);
-                        }
-
-                        String inTolerance =
-                                getFirstNodeValue(transmittance, "CutInTolerance");
-                        String outTolerance =
-                                getFirstNodeValue(transmittance, "CutOutTolerance");
-
-                        if (inTolerance != null) {
-                            Double cutInTolerance = Double.parseDouble(inTolerance);
-                            store.setTransmittanceRangeCutInTolerance(
-                                    new Length(cutInTolerance, UNITS.NANOMETER), 0, i);
-                        }
-
-                        if (outTolerance != null) {
-                            Double cutOutTolerance = Double.parseDouble(outTolerance);
-                            store.setTransmittanceRangeCutOutTolerance(
-                                    new Length(cutOutTolerance, UNITS.NANOMETER), 0, i);
-                        }
-
-                        String transmittancePercent =
-                                getFirstNodeValue(transmittance, "Transmittance");
-                        if (transmittancePercent != null) {
-                            store.setTransmittanceRangeTransmittance(
-                                    PercentFraction.valueOf(transmittancePercent), 0, i);
-                        }
-                    }
-                }
-
-                NodeList dichroics = getGrandchildren(instrument, "Dichroic");
-                if (dichroics != null) {
-                    for (int i=0; i<dichroics.getLength(); i++) {
-                        Element dichroic = (Element) dichroics.item(i);
-                        manufacturerNode = getFirstNode(dichroic, "Manufacturer");
-
-                        String manufacturer =
-                                getFirstNodeValue(manufacturerNode, "Manufacturer");
-                        String model = getFirstNodeValue(manufacturerNode, "Model");
-                        String serialNumber =
-                                getFirstNodeValue(manufacturerNode, "SerialNumber");
-                        String lotNumber = getFirstNodeValue(manufacturerNode, "LotNumber");
-
-                        store.setDichroicID(dichroic.getAttribute("Id"), 0, i);
-                        store.setDichroicManufacturer(manufacturer, 0, i);
-                        store.setDichroicModel(model, 0, i);
-                        store.setDichroicSerialNumber(serialNumber, 0, i);
-                        store.setDichroicLotNumber(lotNumber, 0, i);
-                    }
-                }
-            }
-
+            Element document = first(information, "Document");
             if (document != null) {
-                description = getFirstNodeValue(document, "Description");
+                description = text(document, "Description");
+                if (userName == null) userName = text(document, "UserName");
+                imageName = text(document, "Name");
+            }
+        }
 
-                if (userName == null) {
-                    userName = getFirstNodeValue(document, "UserName");
+        private void translateImageInformation(Element image) throws FormatException {
+            String bitCount = text(image, "ComponentBitCount");
+            if (bitCount != null) {
+                // Significant bits of the acquisition: same for all image series and resolution levels
+                // (label and preview series are added later and keep their own value)
+                int bits = Integer.parseInt(bitCount.trim());
+                for (CoreMetadata c : reader.core) {
+                    if (bits > 0 && bits <= FormatTools.getBytesPerPixel(c.pixelType) * 8) {
+                        c.bitsPerPixel = bits;
+                    }
+                }
+            }
+
+            acquiredDate = text(image, "AcquisitionDateAndTime");
+
+            Element objectiveSettings = first(image, "ObjectiveSettings");
+            correctionCollar = text(objectiveSettings, "CorrectionCollar");
+            medium = text(objectiveSettings, "Medium");
+            refractiveIndex = text(objectiveSettings, "RefractiveIndex");
+
+            Element dimensions = first(image, "Dimensions");
+
+            Element increment = first(first(first(first(dimensions, "T"), "Positions"), "Interval"), "Increment");
+            if (increment != null) {
+                timeIncrement = new Time(DataTools.parseDouble(increment.getTextContent()), UNITS.SECOND);
+            }
+
+            for (Element sceneNode : all(first(dimensions, "S"), "Scene")) {
+                List<Element> positionNodes = all(sceneNode, "Position");
+                List<Scene.Position> positions = new ArrayList<>();
+                for (Element position : positionNodes) {
+                    positions.add(new Scene.Position(DataTools.parseDouble(position.getAttribute("X")),
+                            DataTools.parseDouble(position.getAttribute("Y")),
+                            DataTools.parseDouble(position.getAttribute("Z"))));
+                }
+                if (positionNodes.isEmpty()) {
+                    Element center = first(sceneNode, "CenterPosition");
+                    if (center != null) {
+                        String[] xy = center.getTextContent().split(",");
+                        positions.add(new Scene.Position(DataTools.parseDouble(xy[0]), DataTools.parseDouble(xy[1]), null));
+                    }
+                }
+                scenes.add(new Scene(sceneNode.getAttribute("Name"), positions));
+            }
+
+            Element channelsNode = first(dimensions, "Channels");
+            List<Element> channelNodes = channelsNode != null ? all(channelsNode, "Channel") : all(image, "Channel");
+            for (int i = 0; i < channelNodes.size(); i++) {
+                Element channelNode = channelNodes.get(i);
+                Channel channel = channel(i);
+                channel.emission = text(channelNode, "EmissionWavelength");
+                channel.excitation = text(channelNode, "ExcitationWavelength");
+                channel.pinhole = text(channelNode, "PinholeSize");
+                channel.name = channelNode.getAttribute("Name");
+
+                String illumination = text(channelNode, "IlluminationType");
+                if (illumination != null) {
+                    channel.illumination = MetadataTools.getIlluminationType(illumination);
+                }
+                String acquisitionMode = text(channelNode, "AcquisitionMode");
+                if (acquisitionMode != null) {
+                    if (acquisitionMode.equals("LatticeLightsheet")) isLatticeLightSheet = true;
+                    channel.acquisitionMode = MetadataTools.getAcquisitionMode(acquisitionMode);
                 }
 
-                imageName = getFirstNodeValue(document, "Name");
+                Element detectorSettings = first(channelNode, "DetectorSettings");
+                String binning = text(detectorSettings, "Binning");
+                if (binning != null) binnings.add(binning.replaceAll(",", "x"));
+
+                Element detector = first(detectorSettings, "Detector");
+                if (detector != null) detectorRefs.add(detectorID(detector));
+
+                Element filterSet = first(channelNode, "FilterSetRef");
+                if (filterSet != null) channel.filterSetRef = filterSet.getAttribute("Id");
             }
         }
 
-        private static String getFirstNodeValue(Element root, String name) {
-            if (root == null) {
-                return null;
+        private void translateInstrument(Element instrument) throws FormatException {
+            store.setInstrumentID(MetadataTools.createLSID("Instrument", 0), 0);
+
+            Element microscopes = first(instrument, "Microscopes");
+            if (microscopes != null) {
+                Element microscope = first(microscopes, "Microscope");
+                Manufacturer m = Manufacturer.of(microscope);
+                store.setMicroscopeManufacturer(m.manufacturer(), 0);
+                store.setMicroscopeModel(m.model(), 0);
+                store.setMicroscopeSerialNumber(m.serialNumber(), 0);
+                store.setMicroscopeLotNumber(m.lotNumber(), 0);
+                String microscopeType = text(microscope, "Type");
+                if (microscopeType != null) {
+                    store.setMicroscopeType(MetadataTools.getMicroscopeType(microscopeType), 0);
+                }
             }
+
+            List<Element> lightSources = grandchildren(instrument, "LightSource");
+            for (int i = 0; i < lightSources.size(); i++) {
+                Element lightSource = lightSources.get(i);
+                Manufacturer m = Manufacturer.of(lightSource);
+                String power = text(lightSource, "Power");
+                String type = text(lightSource, "LightSourceType");
+                switch (type == null ? "" : type) {
+                    case "Laser" -> {
+                        if (power != null) store.setLaserPower(milliwatts(power), 0, i);
+                        store.setLaserLotNumber(m.lotNumber(), 0, i);
+                        store.setLaserManufacturer(m.manufacturer(), 0, i);
+                        store.setLaserModel(m.model(), 0, i);
+                        store.setLaserSerialNumber(m.serialNumber(), 0, i);
+                    }
+                    case "Arc" -> {
+                        if (power != null) store.setArcPower(milliwatts(power), 0, i);
+                        store.setArcLotNumber(m.lotNumber(), 0, i);
+                        store.setArcManufacturer(m.manufacturer(), 0, i);
+                        store.setArcModel(m.model(), 0, i);
+                        store.setArcSerialNumber(m.serialNumber(), 0, i);
+                    }
+                    case "LightEmittingDiode" -> {
+                        if (power != null) store.setLightEmittingDiodePower(milliwatts(power), 0, i);
+                        store.setLightEmittingDiodeLotNumber(m.lotNumber(), 0, i);
+                        store.setLightEmittingDiodeManufacturer(m.manufacturer(), 0, i);
+                        store.setLightEmittingDiodeModel(m.model(), 0, i);
+                        store.setLightEmittingDiodeSerialNumber(m.serialNumber(), 0, i);
+                    }
+                    case "Filament" -> {
+                        if (power != null) store.setFilamentPower(milliwatts(power), 0, i);
+                        store.setFilamentLotNumber(m.lotNumber(), 0, i);
+                        store.setFilamentManufacturer(m.manufacturer(), 0, i);
+                        store.setFilamentModel(m.model(), 0, i);
+                        store.setFilamentSerialNumber(m.serialNumber(), 0, i);
+                    }
+                    default -> { }
+                }
+            }
+
+            Set<String> uniqueDetectors = new HashSet<>();
+            for (Element detector : grandchildren(instrument, "Detector")) {
+                String detectorID = detectorID(detector);
+                if (!uniqueDetectors.add(detectorID)) continue;
+                int detectorIndex = uniqueDetectors.size() - 1;
+
+                Manufacturer m = Manufacturer.of(detector);
+                store.setDetectorID(detectorID, 0, detectorIndex);
+                store.setDetectorManufacturer(m.manufacturer(), 0, detectorIndex);
+                store.setDetectorModel(m.model(), 0, detectorIndex);
+                store.setDetectorSerialNumber(m.serialNumber(), 0, detectorIndex);
+                store.setDetectorLotNumber(m.lotNumber(), 0, detectorIndex);
+
+                String gain = text(detector, "Gain");
+                if (gain != null && !gain.isEmpty()) {
+                    // The voltages of the multi-track setup, when there are some, replace the gains of all detectors but the first
+                    String value = (detectorIndex == 0 || detectorIndex >= gains.size()) ? gain : gains.get(detectorIndex);
+                    store.setDetectorGain(DataTools.parseDouble(value), 0, detectorIndex);
+                }
+                String offset = text(detector, "Offset");
+                if (offset != null && !offset.isEmpty()) {
+                    store.setDetectorOffset(Double.parseDouble(offset), 0, detectorIndex);
+                }
+                String zoom = text(detector, "Zoom");
+                if (zoom != null && !zoom.isEmpty()) {
+                    if (zoom.indexOf(',') != -1) zoom = zoom.substring(0, zoom.indexOf(','));
+                    store.setDetectorZoom(DataTools.parseDouble(zoom), 0, detectorIndex);
+                }
+                String ampGain = text(detector, "AmplificationGain");
+                if (ampGain != null && !ampGain.isEmpty()) {
+                    store.setDetectorAmplificationGain(Double.parseDouble(ampGain), 0, detectorIndex);
+                }
+                String detectorType = text(detector, "Type");
+                if (detectorType != null && !detectorType.isEmpty()) {
+                    store.setDetectorType(MetadataTools.getDetectorType(detectorType), 0, detectorIndex);
+                }
+            }
+
+            parseObjectives(grandchildren(instrument, "Objective"));
+
+            List<Element> filterSets = grandchildren(instrument, "FilterSet");
+            for (int i = 0; i < filterSets.size(); i++) {
+                Element filterSet = filterSets.get(i);
+                Manufacturer m = Manufacturer.of(filterSet);
+                store.setFilterSetID(filterSet.getAttribute("Id"), 0, i);
+                store.setFilterSetManufacturer(m.manufacturer(), 0, i);
+                store.setFilterSetModel(m.model(), 0, i);
+                store.setFilterSetSerialNumber(m.serialNumber(), 0, i);
+                store.setFilterSetLotNumber(m.lotNumber(), 0, i);
+
+                String dichroicRef = text(filterSet, "DichroicRef");
+                if (dichroicRef == null || dichroicRef.isEmpty()) {
+                    Element ref = first(filterSet, "DichroicRef");
+                    if (ref != null) dichroicRef = ref.getAttribute("Id");
+                }
+                if (dichroicRef != null && !dichroicRef.isEmpty()) {
+                    store.setFilterSetDichroicRef(dichroicRef, 0, i);
+                }
+
+                List<Element> excitations = grandchildrenOrDescendants(filterSet, "ExcitationFilters", "ExcitationFilterRef");
+                for (int ex = 0; ex < excitations.size(); ex++) {
+                    String ref = textOrId(excitations.get(ex));
+                    if (!ref.isEmpty()) store.setFilterSetExcitationFilterRef(ref, 0, i, ex);
+                }
+                List<Element> emissions = grandchildrenOrDescendants(filterSet, "EmissionFilters", "EmissionFilterRef");
+                for (int em = 0; em < emissions.size(); em++) {
+                    String ref = textOrId(emissions.get(em));
+                    if (!ref.isEmpty()) store.setFilterSetEmissionFilterRef(ref, 0, i, em);
+                }
+            }
+
+            List<Element> filters = grandchildren(instrument, "Filter");
+            for (int i = 0; i < filters.size(); i++) {
+                Element filter = filters.get(i);
+                Manufacturer m = Manufacturer.of(filter);
+                store.setFilterID(filter.getAttribute("Id"), 0, i);
+                store.setFilterManufacturer(m.manufacturer(), 0, i);
+                store.setFilterModel(m.model(), 0, i);
+                store.setFilterSerialNumber(m.serialNumber(), 0, i);
+                store.setFilterLotNumber(m.lotNumber(), 0, i);
+
+                String filterType = text(filter, "Type");
+                if (filterType != null) {
+                    store.setFilterType(MetadataTools.getFilterType(filterType), 0, i);
+                }
+                store.setFilterFilterWheel(text(filter, "FilterWheel"), 0, i);
+
+                Element transmittance = first(filter, "TransmittanceRange");
+                String cutIn = text(transmittance, "CutIn");
+                String cutOut = text(transmittance, "CutOut");
+                Length in = FormatTools.getCutIn(cutIn == null ? 0 : Double.parseDouble(cutIn));
+                Length out = FormatTools.getCutOut(cutOut == null ? 0 : Double.parseDouble(cutOut));
+                if (in != null) store.setTransmittanceRangeCutIn(in, 0, i);
+                if (out != null) store.setTransmittanceRangeCutOut(out, 0, i);
+
+                String inTolerance = text(transmittance, "CutInTolerance");
+                if (inTolerance != null) {
+                    store.setTransmittanceRangeCutInTolerance(new Length(Double.parseDouble(inTolerance), UNITS.NANOMETER), 0, i);
+                }
+                String outTolerance = text(transmittance, "CutOutTolerance");
+                if (outTolerance != null) {
+                    store.setTransmittanceRangeCutOutTolerance(new Length(Double.parseDouble(outTolerance), UNITS.NANOMETER), 0, i);
+                }
+                String transmittancePercent = text(transmittance, "Transmittance");
+                if (transmittancePercent != null) {
+                    store.setTransmittanceRangeTransmittance(PercentFraction.valueOf(transmittancePercent), 0, i);
+                }
+            }
+
+            List<Element> dichroics = grandchildren(instrument, "Dichroic");
+            for (int i = 0; i < dichroics.size(); i++) {
+                Element dichroic = dichroics.get(i);
+                Manufacturer m = Manufacturer.of(dichroic);
+                store.setDichroicID(dichroic.getAttribute("Id"), 0, i);
+                store.setDichroicManufacturer(m.manufacturer(), 0, i);
+                store.setDichroicModel(m.model(), 0, i);
+                store.setDichroicSerialNumber(m.serialNumber(), 0, i);
+                store.setDichroicLotNumber(m.lotNumber(), 0, i);
+            }
+        }
+
+        // -- XML helpers. Like the original reader, they search all descendants, not only children.
+
+        /** @return the first descendant element with this name, or null (also if root is null) */
+        private static Element first(Element root, String name) {
+            if (root == null) return null;
             NodeList nodes = root.getElementsByTagName(name);
-            if (nodes.getLength() > 0) {
-                return nodes.item(0).getTextContent();
-            }
-            return null;
+            return nodes.getLength() == 0 ? null : (Element) nodes.item(0);
         }
 
-        private static NodeList getGrandchildren(Element root, String name) {
-            return getGrandchildren(root, name + "s", name);
+        /** @return the text of the first descendant element with this name, or null */
+        private static String text(Element root, String name) {
+            Element element = first(root, name);
+            return element == null ? null : element.getTextContent();
         }
 
-        private static NodeList getGrandchildren(Element root, String child, String name) {
-            if (root == null) {
-                return null;
-            }
-            NodeList children = root.getElementsByTagName(child);
-            if (children.getLength() > 0) {
-                Element childNode = (Element) children.item(0);
-                return childNode.getElementsByTagName(name);
-            }
-            return null;
+        /** @return all descendant elements with this name, in document order; empty if root is null */
+        private static List<Element> all(Element root, String name) {
+            if (root == null) return List.of();
+            NodeList nodes = root.getElementsByTagName(name);
+            List<Element> elements = new ArrayList<>(nodes.getLength());
+            for (int i = 0; i < nodes.getLength(); i++) elements.add((Element) nodes.item(i));
+            return elements;
         }
 
-        private Element getFirstNode(Element root, String name) {
-            if (root == null) {
+        /** @return the elements 'name' below the first element 'names' ("Detectors" then "Detector"); empty if none */
+        private static List<Element> grandchildren(Element root, String name) {
+            return all(first(root, name + "s"), name);
+        }
+
+        /** @return the elements 'name' below the first element 'child', or below root if there is no 'child' */
+        private static List<Element> grandchildrenOrDescendants(Element root, String child, String name) {
+            Element childNode = first(root, child);
+            return all(childNode != null ? childNode : root, name);
+        }
+
+        private static String textOrId(Element element) {
+            String text = element.getTextContent();
+            return (text == null || text.isEmpty()) ? element.getAttribute("Id") : text;
+        }
+
+        /** @return the id of a detector as written in the OME metadata: "Detector:" then its Id without spaces */
+        private static String detectorID(Element detector) {
+            String id = detector.getAttribute("Id");
+            if (id.indexOf(' ') != -1) id = id.replaceAll("\\s", "");
+            return id.startsWith("Detector:") ? id : "Detector:" + id;
+        }
+
+        private static Power milliwatts(String power) {
+            return new Power(Double.valueOf(power), UNITS.MILLIWATT);
+        }
+
+        /** @return the parsed value, or null if absent or invalid */
+        private static Double parseDouble(String value, String what) {
+            if (value == null) return null;
+            try {
+                return Double.valueOf(value);
+            } catch (NumberFormatException e) {
+                LOGGER.debug("Could not parse {}", what, e);
                 return null;
             }
-            NodeList list = root.getElementsByTagName(name);
-            if (list.getLength() == 0) {
-                return null;
+        }
+
+        /** Manufacturer fields, read from the Manufacturer element below a hardware element */
+        private record Manufacturer(String manufacturer, String model, String serialNumber, String lotNumber) {
+            static Manufacturer of(Element hardware) {
+                Element m = first(hardware, "Manufacturer");
+                return new Manufacturer(text(m, "Manufacturer"), text(m, "Model"),
+                        text(m, "SerialNumber"), text(m, "LotNumber"));
             }
-            return (Element) list.item(0);
         }
 
         private void setAdditionalImageMetadata() throws FormatException {
-
-            for (int iSeries=0; iSeries<reader.getSeriesCount(); iSeries++) {
-
-                // Should not do the rest for extra images
-                // remaining acquisition settings (esp. channels) do not apply to
-                // label and macro images
-                int extraIndex = iSeries - (reader.getSeriesCount() - reader.extraImages.size());
-                if (extraIndex >= 0) {
-                    continue;
-                }
-
+            // Acquisition settings do not apply to the label and preview images
+            for (int iSeries = 0; iSeries < imageSeriesCount(); iSeries++) {
                 if (description != null && !description.isEmpty()) {
-                    reader.store.setImageDescription(description, iSeries);
+                    store.setImageDescription(description, iSeries);
                 }
-
                 if (airPressure != null) {
-                    reader.store.setImagingEnvironmentAirPressure(
-                            new Pressure(Double.parseDouble(airPressure), UNITS.MILLIBAR), iSeries);
+                    store.setImagingEnvironmentAirPressure(new Pressure(Double.parseDouble(airPressure), UNITS.MILLIBAR), iSeries);
                 }
-
                 if (co2Percent != null) {
-                    reader.store.setImagingEnvironmentCO2Percent(
-                            PercentFraction.valueOf(co2Percent), iSeries);
+                    store.setImagingEnvironmentCO2Percent(PercentFraction.valueOf(co2Percent), iSeries);
                 }
                 if (humidity != null) {
-                    reader.store.setImagingEnvironmentHumidity(
-                            PercentFraction.valueOf(humidity), iSeries);
+                    store.setImagingEnvironmentHumidity(PercentFraction.valueOf(humidity), iSeries);
                 }
                 if (temperature != null) {
-                    reader.store.setImagingEnvironmentTemperature(new Temperature(
-                            Double.valueOf(temperature), UNITS.CELSIUS), iSeries);
+                    store.setImagingEnvironmentTemperature(new Temperature(Double.valueOf(temperature), UNITS.CELSIUS), iSeries);
                 }
-
                 if (objectiveSettingsID != null) {
-                    reader.store.setObjectiveSettingsID(objectiveSettingsID, iSeries);
+                    store.setObjectiveSettingsID(objectiveSettingsID, iSeries);
                     if (correctionCollar != null) {
-                        reader.store.setObjectiveSettingsCorrectionCollar(
-                                Double.parseDouble(correctionCollar), iSeries);
+                        store.setObjectiveSettingsCorrectionCollar(Double.parseDouble(correctionCollar), iSeries);
                     }
                     if (medium != null) {
-                        reader.store.setObjectiveSettingsMedium(MetadataTools.getMedium(medium), iSeries);
+                        store.setObjectiveSettingsMedium(MetadataTools.getMedium(medium), iSeries);
                     }
                     if (refractiveIndex != null) {
-                        reader.store.setObjectiveSettingsRefractiveIndex(
-                                Double.parseDouble(refractiveIndex), iSeries);
+                        store.setObjectiveSettingsRefractiveIndex(Double.parseDouble(refractiveIndex), iSeries);
                     }
                 }
             }
         }
 
+        /**
+         * Names the images: with flattened resolutions, the document name (or file name) and the image index;
+         * otherwise the name of the plate region or "Scene #n". Label and preview images have fixed names.
+         */
         private void setImageNames() {
-            // Forces recomputing
-            reader.series = -1;
             int nSeries = reader.getSeriesCount();
             String name = new Location(reader.getCurrentFile()).getName();
-            if (imageName != null && !imageName.trim().isEmpty()) {
-                name = imageName;
-            }
+            if (imageName != null && !imageName.trim().isEmpty()) name = imageName;
+            String indexFormat = "%0" + String.valueOf(nSeries).length() + "d";
 
-            int indexLength = String.valueOf(nSeries).length();
-
-            for (int iSeries=0; iSeries<nSeries; iSeries++) {
-
-                String imageIndex = String.valueOf(iSeries + 1);
-                while (imageIndex.length() < indexLength) {
-                    imageIndex = "0" + imageIndex;
-                }
-
-                reader.series = -1;
-                int extraIndex = iSeries - (nSeries - reader.extraImages.size());
-                if (extraIndex < 0) {
-                    if (reader.hasFlattenedResolutions()) {
-                        reader.store.setImageName(name + " #" + imageIndex, iSeries);
-                    } else if (false) {// TODO fix! (positions == 1) {
-                        if (imageNames.size() == 1) {
-                            reader.store.setImageName(imageNames.get(0), iSeries);
-                        } else {
-                            reader.store.setImageName("", iSeries);
-                        }
-                    } else {
-                        if (iSeries < imageNames.size()) {
-                            String completeName = imageNames.get(iSeries);
-                            if (iSeries < fieldNames.size()) {
-                                completeName += " " + fieldNames.get(iSeries);
-                            }
-                            reader.store.setImageName(completeName, iSeries);
-                        } else {
-                            int paddingLength = ("" + nSeries).length();
-                            reader.store.setImageName("Scene #" + String.format("%0" + paddingLength + "d", (iSeries + 1)), iSeries);
-                        }
-                    }
-                } else if (extraIndex == 0) {
-                    reader.store.setImageName("label image", iSeries);
+            for (int iSeries = 0; iSeries < nSeries; iSeries++) {
+                String imageIndex = String.format(indexFormat, iSeries + 1);
+                int extraIndex = iSeries - imageSeriesCount();
+                String seriesName;
+                if (extraIndex == 0) {
+                    seriesName = "label image";
                 } else if (extraIndex == 1) {
-                    reader.store.setImageName("macro image", iSeries);
+                    seriesName = "macro image";
+                } else if (extraIndex > 1) {
+                    seriesName = "thumbnail image";
+                } else if (reader.hasFlattenedResolutions()) {
+                    seriesName = name + " #" + imageIndex;
+                } else if (iSeries < imageNames.size()) {
+                    seriesName = imageNames.get(iSeries);
+                    if (iSeries < fieldNames.size()) seriesName += " " + fieldNames.get(iSeries);
                 } else {
-                    reader.store.setImageName("thumbnail image", iSeries);
+                    seriesName = "Scene #" + imageIndex;
                 }
+                store.setImageName(seriesName, iSeries);
             }
-
         }
 
         private LibCZI.SubBlockMeta getSubBlockMeta(int c, int z, int t, int coreIdx,
@@ -2865,10 +2526,6 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             // Time : timestamp storing when each series was acquired
             Timestamp[] coreIndexTimeStamp = new Timestamp[reader.core.size()];
 
-            // Flags that prevents the reading of all metadata subblocks - there are way too many in LLS acquisition and
-            // this slows down drastically the initialisation time
-            boolean interpolatePlanePositionOverZ = true; // isLatticeLightSheet();
-
             // SPACE : according to czi specs, all subblocks are located within a common 2D virtual plane
             // However, there's no easy way to know the physical coordinates of the origin of this virtual plane.
             // See thread https://forum.image.sc/t/czi-plane-position-what-to-pick/85484
@@ -2927,12 +2584,12 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 LOGGER.debug("Global image origin Y acquired from sub-block meta (micrometer) {}", cornerYAllScenesMicrons);
             } else {
                 // Let's attempt Strategy 2
-                if ((!allPositionsInformation.scenes.isEmpty())&&(!coreToPixSizeX.get(0).unit().equals(UNITS.REFERENCEFRAME))) {
+                if ((!scenes.isEmpty())&&(!coreToPixSizeX.get(0).unit().equals(UNITS.REFERENCEFRAME))) {
                     // Get the coordinate of the most top left corner of all scenes
                     Length minX = null, minY = null;
-                    for (SceneProperties scene:allPositionsInformation.scenes) {
-                        Length scenePosX = scene.getMinPosXInMicrons();
-                        Length scenePosY = scene.getMinPosYInMicrons();
+                    for (Scene scene : scenes) {
+                        Length scenePosX = scene.minX();
+                        Length scenePosY = scene.minY();
                         if ((scenePosX!=null)&&(scenePosX.unit().equals(UNITS.MICROMETER))) {
                             if ((minX==null)||(minX.value(UNITS.MICROMETER).doubleValue()>scenePosX.value(UNITS.MICROMETER).doubleValue())) {
                                 minX = scenePosX;
@@ -2988,18 +2645,18 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 Length scenePosZ = null;
                 if (signature.getDimensions().containsKey("S")) {
                     int sceneIndex = signature.getDimensions().get("S");
-                    if (allPositionsInformation.scenes.size()>sceneIndex) {
-                        sceneName = allPositionsInformation.scenes.get(sceneIndex).name;
+                    if (scenes.size()>sceneIndex) {
+                        sceneName = scenes.get(sceneIndex).name();
                         if ((sceneName == null)||(sceneName.trim().isEmpty())) sceneName = "Scene position #"+sceneIndex;
-                        scenePosZ = allPositionsInformation.scenes.get(sceneIndex).getMinPosZInMicrons();
+                        scenePosZ = scenes.get(sceneIndex).minZ();
                     } else {
                         sceneName = "Scene position #"+sceneIndex;
                     }
                 } else {
                     // default name
                     sceneName = "Scene position #"+0;
-                    if (allPositionsInformation.scenes.size()==1) {
-                        scenePosZ = allPositionsInformation.scenes.get(0).getMinPosZInMicrons();
+                    if (scenes.size()==1) {
+                        scenePosZ = scenes.get(0).minZ();
                     }
                 }
                 reader.store.setStageLabelName(sceneName, reader.series);
@@ -3039,21 +2696,6 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                     Corner subBlockMetaCorner = new Corner().fromSubBlockMeta(blocks, unitLength, parser);
                     // XY - (offsetXInMicrons, offsetYInMicrons) : the top left corner, according to the xml czi header (could be NaN)
                     // Z - scenePosZ : the z location of the current scene, according to the xml czi header (could be Null)
-                    /*System.out.println("- Id = "+reader.currentId);
-                    System.out.println("- CoreIndex = "+reader.coreIndex+" Res Lev 0 = "+resolutionLevel0);
-                    System.out.println("Min XYZ location according to block start position:");
-                    System.out.println("\tX="+blocksCorner.x);
-                    System.out.println("\tY="+blocksCorner.y);
-                    System.out.println("\tZ="+blocksCorner.z);
-                    System.out.println("Min XYZ location according to subblock metadata position:");
-                    System.out.println("\tX="+subBlockMetaCorner.x);
-                    System.out.println("\tY="+subBlockMetaCorner.y);
-                    System.out.println("\tZ="+subBlockMetaCorner.z);
-                    System.out.println("XY Global offset according to main xml document:");
-                    System.out.println("\tX="+offsetXInMicrons);
-                    System.out.println("\tY="+offsetYInMicrons);
-                    System.out.println("Z position of current scene according to main xml document:");
-                    System.out.println("\tZ="+scenePosZ);*/
 
                     // XY : keep blocks only
                     planePosX = blocksCorner.x;
@@ -3173,28 +2815,18 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                     double[] currentTimeStamps = timeStampsResolutionLevel0.get(iChannel);
                     int planeCounter = 0;
                     if ((reader.flattenedResolutions)||(resolutionLevel0)) { // Avoid setting the metadata not for lower resolution levels, because this override proper metadata if flattenresolution = false
-                        for (int iTori = 0; iTori < reader.getSizeT(); iTori++) {
-                            int iT = iTori % (reader.getSizeT());
+                        for (int iT = 0; iT < reader.getSizeT(); iT++) {
+                            // Time stamp of the first plane of the time point; other planes are interpolated over Z
                             double timeStartCurrentFrame = 0;
-                            if (interpolatePlanePositionOverZ) {
-                                // We can afford to read the first block of the first timepoint, even for lattice
-                                LibCZI.SubBlockMeta sbmzt = getSubBlockMeta(
-                                        iChannel,
-                                        0,
-                                        iT,
-                                        iCoreIndex, mapCoreCZTToBlocks, parser);
-                                if (Double.isNaN(sbmzt.timestamp)) {
-                                    if (cziSegments.timeStamps.length>iT) {
-                                        timeStartCurrentFrame = cziSegments.timeStamps[iT];
-                                    }
-                                } else {
-                                    timeStartCurrentFrame = sbmzt.timestamp - realT0;
-                                }
+                            LibCZI.SubBlockMeta sbmzt = getSubBlockMeta(iChannel, 0, iT, iCoreIndex, mapCoreCZTToBlocks, parser);
+                            if (!Double.isNaN(sbmzt.timestamp)) {
+                                timeStartCurrentFrame = sbmzt.timestamp - realT0;
+                            } else if (cziSegments.timeStamps.length > iT) {
+                                timeStartCurrentFrame = cziSegments.timeStamps[iT];
                             }
 
-                            for (int iZori = 0; iZori < reader.getSizeZ(); iZori++) {
-
-                                int planeIndex = reader.getIndex(iZori, iChannel, iTori);
+                            for (int iZ = 0; iZ < reader.getSizeZ(); iZ++) {
+                                int planeIndex = reader.getIndex(iZ, iChannel, iT);
 
                                 reader.store.setPlanePositionX(planePosX, reader.series, planeIndex);
                                 reader.store.setPlanePositionY(planePosY, reader.series, planeIndex);
@@ -3202,37 +2834,13 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                                 if ((exposure != null)&&(!Double.isNaN(exposure.value().doubleValue()))) {
                                     reader.store.setPlaneExposureTime(exposure, reader.series, planeIndex); // 0 exposure do not make sense
                                 }
-                                int iZ = iZori % (reader.getSizeZ());
 
                                 Time dT = null;
-                                Length pZ;
-
-                                if (interpolatePlanePositionOverZ) {
-                                    if ((incrementTimeOverZ >= 0) || (incrementTimeOverT >= 0)) {
-                                        dT = new Time(timeStartCurrentFrame + incrementTimeOverZ * iZ,
-                                                UNITS.SECOND);
-                                    }
-                                    pZ = new Length(offsetZ0 + iZ * stepZ, unitLength);
-                                } else {
-                                    if (resolutionLevel0) {
-                                        LibCZI.SubBlockMeta sbmzt = getSubBlockMeta(
-                                                iChannel,
-                                                iZ,
-                                                iT,
-                                                iCoreIndex, mapCoreCZTToBlocks, parser);
-                                        if (Double.isNaN(sbmzt.timestamp)) {
-                                            if (cziSegments.timeStamps.length>iT) {
-                                                dT = new Time(cziSegments.timeStamps[iT],
-                                                        UNITS.SECOND);
-                                            }
-                                        } else {
-                                            dT = new Time(sbmzt.timestamp - realT0,
-                                                    UNITS.SECOND);
-                                        }
-                                    }
-
-                                    pZ = new Length(offsetZ0 + iZ * stepZ, unitLength);
+                                if ((incrementTimeOverZ >= 0) || (incrementTimeOverT >= 0)) {
+                                    dT = new Time(timeStartCurrentFrame + incrementTimeOverZ * iZ, UNITS.SECOND);
                                 }
+                                Length pZ = new Length(offsetZ0 + iZ * stepZ, unitLength);
+
                                 if (resolutionLevel0) {
                                     if ((dT != null) && (!Double.isNaN(dT.value().doubleValue()))) { // To fit the original reader. NaN -> Null
                                         reader.store.setPlaneDeltaT(dT, reader.series, planeIndex);
@@ -3272,1039 +2880,538 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         }
 
         private void translateScaling(Element root) {
-
-            // Default values in case no metadata is found : avoids NPE
-            for (int iCoreIndex=0; iCoreIndex<reader.core.size(); iCoreIndex++) {
-                if (!coreToPixSizeX.containsKey(iCoreIndex))
-                    coreToPixSizeX.put(iCoreIndex, new Length(1, UNITS.REFERENCEFRAME));
-                if (!coreToPixSizeY.containsKey(iCoreIndex))
-                    coreToPixSizeY.put(iCoreIndex, new Length(1, UNITS.REFERENCEFRAME));
-                if (!coreToPixSizeZ.containsKey(iCoreIndex))
-                    coreToPixSizeZ.put(iCoreIndex, new Length(1, UNITS.REFERENCEFRAME));
+            // Default values in case no metadata is found
+            for (int iCoreIndex = 0; iCoreIndex < reader.core.size(); iCoreIndex++) {
+                coreToPixSizeX.put(iCoreIndex, new Length(1, UNITS.REFERENCEFRAME));
+                coreToPixSizeY.put(iCoreIndex, new Length(1, UNITS.REFERENCEFRAME));
+                coreToPixSizeZ.put(iCoreIndex, new Length(1, UNITS.REFERENCEFRAME));
             }
 
-            NodeList scalings = root.getElementsByTagName("Scaling");
-            if (scalings.getLength() == 0) {
+            Element scaling = first(root, "Scaling");
+            if (scaling == null) {
                 LOGGER.debug("No Scaling element found in Image Document.");
                 return;
             }
 
-            Element scaling = (Element) scalings.item(0);
-            NodeList distances = getGrandchildren(scaling, "Items", "Distance");
-
-            if (distances != null) {
-
-                for (int i=0; i<distances.getLength(); i++) {
-                    Element distance = (Element) distances.item(i);
-                    String id = distance.getAttribute("Id");
-                    String originalValue = getFirstNodeValue(distance, "Value");
-                    if (originalValue == null) {
-                        continue;
-                    }
-                    Double value = Double.parseDouble(originalValue) * 1_000_000;
-                    if (value > 0) {
-                        for (int iCoreIndex=0; iCoreIndex<reader.core.size(); iCoreIndex++) {
-                            reader.series = reader.coreIndexToSeries(iCoreIndex);
-                            reader.coreIndex = iCoreIndex;
-
-                            // Issue : the resolution level is not correctly set, it has to be set explicitely
-                            int extraIndex = iCoreIndex - (reader.core.size() - reader.extraImages.size());
-                            reader.series = reader.coreIndexToSeries(iCoreIndex);
-                            if (extraIndex >= 0) continue;
-
-                            // setCoreIndex(iCoreIndex); -> THIS JUST DOES NOT SET THE RIGHT RESOLUTION!! TODO: Post an issue
-                            // Hence this hack:
-                            int downscale = reader.coreIndexToDownscaleFactor.get(iCoreIndex);
-                            boolean resolutionZero = (downscale==1)||(reader.flattenedResolutions);// The OR test is there because you need to fill all series with a pixel size sequentially.
-
-                            PositiveFloat size = new PositiveFloat(value);
-
-                            switch (id) {
-                                case "X":
-                                    coreToPixSizeX.put(iCoreIndex, FormatTools.createLength(size.getValue() * downscale, UNITS.MICROMETER));
-                                    if (resolutionZero) {
-                                        reader.store.setPixelsPhysicalSizeX(coreToPixSizeX.get(iCoreIndex), reader.series);
-                                    } break;
-                                case "Y":
-                                    coreToPixSizeY.put(iCoreIndex, FormatTools.createLength(size.getValue() * downscale, UNITS.MICROMETER));
-                                    if (resolutionZero) {
-                                        reader.store.setPixelsPhysicalSizeY(coreToPixSizeY.get(iCoreIndex), reader.series);
-                                    } break;
-                                case "Z":
-                                    zStep = FormatTools.createLength(size, UNITS.MICROMETER);
-                                    coreToPixSizeZ.put(iCoreIndex, zStep);
-                                    if (resolutionZero) {
-                                        reader.store.setPixelsPhysicalSizeZ(zStep, reader.series);
-                                    } break;
-                            }
-                        }
-                    } else {
-                        LOGGER.debug("Expected positive value for PhysicalSize; got {}", value);
-                    }
-                }
-            }
-        }
-
-        private void translateLayers(Element root) {
-            NodeList layerses = root.getElementsByTagName("Layers");
-            if (layerses.getLength() == 0) {
-                return;
-            }
-
-            Element layersNode = (Element) layerses.item(0);
-            NodeList layers = layersNode.getElementsByTagName("Layer");
-
-            int roiCount = 0;
-
-            for (int i=0; i<layers.getLength(); i++) {
-                Element layer = (Element) layers.item(i);
-
-                NodeList elementses = layer.getElementsByTagName("Elements");
-                if (elementses.getLength() == 0) {
+            for (Element distance : all(first(scaling, "Items"), "Distance")) {
+                String id = distance.getAttribute("Id");
+                String originalValue = text(distance, "Value");
+                if (originalValue == null) continue;
+                double value = Double.parseDouble(originalValue) * 1_000_000; // metres to micrometres
+                if (!(value > 0)) {
+                    LOGGER.debug("Expected positive value for PhysicalSize; got {}", value);
                     continue;
                 }
-
-                int shape = 0;
-
-                NodeList lines = getGrandchildren(layer, "Elements", "Line");
-                shape = populateLines(lines, roiCount, shape);
-
-                NodeList arrows = getGrandchildren(layer, "Elements", "OpenArrow");
-                shape = populateLines(arrows, roiCount, shape);
-
-                NodeList crosses = getGrandchildren(layer, "Elements", "Cross");
-                for (int s=0; s<crosses.getLength(); s++, shape+=2) {
-                    Element cross = (Element) crosses.item(s);
-
-                    Element geometry = getFirstNode(cross, "Geometry");
-                    Element textElements = getFirstNode(cross, "TextElements");
-
-                    reader.store.setLineID(
-                            MetadataTools.createLSID("Shape", roiCount, shape), roiCount, shape);
-                    reader.store.setLineID(
-                            MetadataTools.createLSID("Shape", roiCount, shape + 1), roiCount, shape + 1);
-
-                    String length = getFirstNodeValue(geometry, "Length");
-                    String centerX = getFirstNodeValue(geometry, "CenterX");
-                    String centerY = getFirstNodeValue(geometry, "CenterY");
-
-                    if (length != null) {
-                        double halfLen = Double.parseDouble(length) / 2.0;
-                        if (centerX != null) {
-                            reader.store.setLineX1(Double.parseDouble(centerX) - halfLen, roiCount, shape);
-                            reader.store.setLineX2(Double.parseDouble(centerX) + halfLen, roiCount, shape);
-
-                            reader.store.setLineX1(Double.valueOf(centerX), roiCount, shape + 1);
-                            reader.store.setLineX2(Double.valueOf(centerX), roiCount, shape + 1);
+                for (int iCoreIndex = 0; iCoreIndex < reader.core.size() - reader.extraImages.size(); iCoreIndex++) {
+                    int series = reader.coreIndexToSeries(iCoreIndex);
+                    int downscale = reader.coreIndexToDownscaleFactor.get(iCoreIndex);
+                    // Without flattened resolutions, a series has the pixel size of its full resolution level
+                    boolean writeToStore = (downscale == 1) || reader.flattenedResolutions;
+                    switch (id) {
+                        case "X" -> {
+                            coreToPixSizeX.put(iCoreIndex, FormatTools.createLength(value * downscale, UNITS.MICROMETER));
+                            if (writeToStore) store.setPixelsPhysicalSizeX(coreToPixSizeX.get(iCoreIndex), series);
                         }
-                        if (centerY != null) {
-                            reader.store.setLineY1(Double.valueOf(centerY), roiCount, shape);
-                            reader.store.setLineY2(Double.valueOf(centerY), roiCount, shape);
-
-                            reader.store.setLineY1(Double.parseDouble(centerY) - halfLen, roiCount, shape + 1);
-                            reader.store.setLineY2(Double.parseDouble(centerY) + halfLen, roiCount, shape + 1);
+                        case "Y" -> {
+                            coreToPixSizeY.put(iCoreIndex, FormatTools.createLength(value * downscale, UNITS.MICROMETER));
+                            if (writeToStore) store.setPixelsPhysicalSizeY(coreToPixSizeY.get(iCoreIndex), series);
                         }
+                        case "Z" -> {
+                            zStep = FormatTools.createLength(new PositiveFloat(value), UNITS.MICROMETER);
+                            coreToPixSizeZ.put(iCoreIndex, zStep);
+                            if (writeToStore) store.setPixelsPhysicalSizeZ(zStep, series);
+                        }
+                        default -> { }
                     }
-                    reader.store.setLineText(getFirstNodeValue(textElements, "Text"), roiCount, shape);
-                    reader.store.setLineText(getFirstNodeValue(textElements, "Text"), roiCount, shape + 1);
-                }
-
-                NodeList rectangles = getGrandchildren(layer, "Elements", "Rectangle");
-                if (rectangles != null) {
-                    shape = populateRectangles(rectangles, roiCount, shape);
-                }
-
-                NodeList ellipses = getGrandchildren(layer, "Elements", "Ellipse");
-                if (ellipses != null) {
-                    for (int s=0; s<ellipses.getLength(); s++, shape++) {
-                        Element ellipse = (Element) ellipses.item(s);
-
-                        Element geometry = getFirstNode(ellipse, "Geometry");
-                        Element textElements = getFirstNode(ellipse, "TextElements");
-
-                        reader.store.setEllipseID(
-                                MetadataTools.createLSID("Shape", roiCount, shape), roiCount, shape);
-
-                        String radiusX = getFirstNodeValue(geometry, "RadiusX");
-                        String radiusY = getFirstNodeValue(geometry, "RadiusY");
-                        String centerX = getFirstNodeValue(geometry, "CenterX");
-                        String centerY = getFirstNodeValue(geometry, "CenterY");
-
-                        if (radiusX != null) {
-                            reader.store.setEllipseRadiusX(Double.valueOf(radiusX), roiCount, shape);
-                        }
-                        if (radiusY != null) {
-                            reader.store.setEllipseRadiusY(Double.valueOf(radiusY), roiCount, shape);
-                        }
-                        if (centerX != null) {
-                            reader.store.setEllipseX(Double.valueOf(centerX), roiCount, shape);
-                        }
-                        if (centerY != null) {
-                            reader.store.setEllipseY(Double.valueOf(centerY), roiCount, shape);
-                        }
-                        reader.store.setEllipseText(
-                                getFirstNodeValue(textElements, "Text"), roiCount, shape);
-                    }
-                }
-
-                // translate all of the circle ROIs
-                NodeList circles = getGrandchildren(layer, "Elements", "Circle");
-                if (circles != null) {
-                    shape = populateCircles(circles, roiCount, shape);
-                }
-                NodeList inOutCircles =
-                        getGrandchildren(layer, "Elements", "InOutCircle");
-                if (inOutCircles != null) {
-                    shape = populateCircles(inOutCircles, roiCount, shape);
-                }
-                NodeList outInCircles =
-                        getGrandchildren(layer, "Elements", "OutInCircle");
-                if (outInCircles != null) {
-                    shape = populateCircles(outInCircles, roiCount, shape);
-                }
-                NodeList pointsCircles =
-                        getGrandchildren(layer, "Elements", "PointsCircle");
-                if (pointsCircles != null) {
-                    shape = populateCircles(pointsCircles, roiCount, shape);
-                }
-
-                NodeList polygons = getGrandchildren(layer, "Elements", "Polygon");
-                if (polygons != null) {
-                    shape = populatePolylines(polygons, roiCount, shape, true);
-                }
-
-                NodeList polylines = getGrandchildren(layer, "Elements", "Polyline");
-                if (polylines != null) {
-                    shape = populatePolylines(polylines, roiCount, shape, false);
-                }
-
-                NodeList openPolylines =
-                        getGrandchildren(layer, "Elements", "OpenPolyline");
-                if (openPolylines != null) {
-                    shape = populatePolylines(openPolylines, roiCount, shape, false);
-                }
-
-                NodeList closedPolylines =
-                        getGrandchildren(layer, "Elements", "ClosedPolyline");
-                if (closedPolylines != null) {
-                    shape = populatePolylines(closedPolylines, roiCount, shape, true);
-                }
-
-                NodeList beziers =
-                        getGrandchildren(layer, "Elements", "Bezier");
-                if (beziers != null) {
-                    shape = populatePolylines(beziers, roiCount, shape, true);
-                }
-
-                NodeList rectRoi = getGrandchildren(layer, "Elements", "RectRoi");
-                if (rectRoi != null) {
-                    shape = populateRectangles(rectRoi, roiCount, shape);
-                }
-                NodeList textBoxes = getGrandchildren(layer, "Elements", "TextBox");
-                if (textBoxes != null) {
-                    shape = populateRectangles(textBoxes, roiCount, shape);
-                }
-                NodeList text = getGrandchildren(layer, "Elements", "Text");
-                if (text != null) {
-                    shape = populateRectangles(text, roiCount, shape);
-                }
-
-                NodeList events = getGrandchildren(layer, "Elements", "Events");
-                if (events != null) {
-                    for (int s=0; s<events.getLength(); s++) {
-                        Element event = (Element) events.item(s);
-
-                        Element geometry = getFirstNode(event, "Geometry");
-
-                        String points = getFirstNodeValue(geometry, "Points");
-                        if (points != null) {
-                            String[] coords = points.split(" ");
-
-                            for (String point : coords) {
-                                String[] xy = point.split(",");
-                                if (xy.length == 2) {
-                                    String pointID =
-                                            MetadataTools.createLSID("Shape", roiCount, shape);
-                                    reader.store.setPointID(pointID, roiCount, shape);
-                                    reader.store.setPointX(
-                                            DataTools.parseDouble(xy[0]), roiCount, shape);
-                                    reader.store.setPointY(
-                                            DataTools.parseDouble(xy[1]), roiCount, shape);
-                                    shape++;
-                                }
-                            }
-                        }
-                    }
-                }
-
-                if (shape > 0) {
-                    String roiID = MetadataTools.createLSID("ROI", roiCount);
-                    reader.store.setROIID(roiID, roiCount);
-                    reader.store.setROIName(layer.getAttribute("Name"), roiCount);
-                    reader.store.setROIDescription(getFirstNodeValue(layer, "Usage"), roiCount);
-
-                    for (int series=0; series<reader.getSeriesCount(); series++) {
-                        reader.store.setImageROIRef(roiID, series, roiCount);
-                    }
-                    roiCount++;
                 }
             }
-        }
-
-        private int populatePolylines(NodeList polylines, int roi, int shape, boolean closed) {
-            for (int s=0; s<polylines.getLength(); s++, shape++) {
-                Element polyline = (Element) polylines.item(s);
-                Element geometry = getFirstNode(polyline, "Geometry");
-                Element textElements = getFirstNode(polyline, "TextElements");
-
-                String shapeID = MetadataTools.createLSID("Shape", roi, shape);
-
-                if (closed) {
-                    reader.store.setPolygonID(shapeID, roi, shape);
-                    reader.store.setPolygonPoints(
-                            getFirstNodeValue(geometry, "Points"), roi, shape);
-                    reader.store.setPolygonText(
-                            getFirstNodeValue(textElements, "Text"), roi, shape);
-                }
-                else {
-                    reader.store.setPolylineID(shapeID, roi, shape);
-                    reader.store.setPolylinePoints(
-                            getFirstNodeValue(geometry, "Points"), roi, shape);
-                    reader.store.setPolylineText(
-                            getFirstNodeValue(textElements, "Text"), roi, shape);
-                }
-            }
-            return shape;
         }
 
         private void translateDisplaySettings(Element root) throws FormatException {
-            NodeList displaySettings = root.getElementsByTagName("DisplaySetting");
-            if (displaySettings.getLength() == 0) {
-                return;
-            }
-
-            for (int display=0; display<displaySettings.getLength(); display++) {
-                Element displaySetting = (Element) displaySettings.item(display);
-                NodeList channelNodes = getGrandchildren(displaySetting, "Channel");
-
-                if (channelNodes != null) {
-                    for (int i=0; i<channelNodes.getLength(); i++) {
-                        Element channel = (Element) channelNodes.item(i);
-                        String color = getFirstNodeValue(channel, "Color");
-                        if (color == null) {
-                            color = getFirstNodeValue(channel, "OriginalColor");
-                        }
-
-                        while (channels.size() <= i) {
-                            channels.add(new Channel());
-                        }
-                        channels.get(i).color = color;
-
-                        String fluor = getFirstNodeValue(channel, "DyeName");
-                        if (fluor != null) {
-                            channels.get(i).fluor = fluor;
-                        }
-
-                        channels.get(i).name = channel.getAttribute("Name");
-
-                        String emission = getFirstNodeValue(channel, "DyeMaxEmission");
-                        if (emission != null) {
-                            channels.get(i).emission = emission;
-                        }
-                        String excitation = getFirstNodeValue(channel, "DyeMaxExcitation");
-                        if (excitation != null) {
-                            channels.get(i).excitation = excitation;
-                        }
-
-                        String illumination = getFirstNodeValue(channel, "IlluminationType");
-
-                        if (illumination != null && (channels.get(i).illumination == null || channels.get(i).illumination == IlluminationType.OTHER)) {
-                            channels.get(i).illumination = MetadataTools.getIlluminationType(illumination);
-                        }
+            for (Element displaySetting : all(root, "DisplaySetting")) {
+                List<Element> channelNodes = grandchildren(displaySetting, "Channel");
+                for (int i = 0; i < channelNodes.size(); i++) {
+                    Element channelNode = channelNodes.get(i);
+                    Channel channel = channel(i);
+                    String color = text(channelNode, "Color");
+                    channel.color = color != null ? color : text(channelNode, "OriginalColor");
+                    String fluor = text(channelNode, "DyeName");
+                    if (fluor != null) channel.fluor = fluor;
+                    channel.name = channelNode.getAttribute("Name");
+                    String emission = text(channelNode, "DyeMaxEmission");
+                    if (emission != null) channel.emission = emission;
+                    String excitation = text(channelNode, "DyeMaxExcitation");
+                    if (excitation != null) channel.excitation = excitation;
+                    String illumination = text(channelNode, "IlluminationType");
+                    if (illumination != null && (channel.illumination == null || channel.illumination == IlluminationType.OTHER)) {
+                        channel.illumination = MetadataTools.getIlluminationType(illumination);
                     }
                 }
             }
         }
 
-        private void translateHardwareSettings(Element root) throws FormatException {
-            NodeList hardwareSettings = root.getElementsByTagName("HardwareSetting");
-            if (hardwareSettings.getLength() == 0) {
-                return;
-            }
+        // -- ROIs: each layer with shapes becomes a ROI, referenced by all images
 
-            Element hardware = (Element) hardwareSettings.item(0);
+        private void translateLayers(Element root) {
+            int roi = 0;
+            for (Element layer : all(first(root, "Layers"), "Layer")) {
+                Element elements = first(layer, "Elements");
+                if (elements == null) continue;
 
-            reader.store.setInstrumentID(MetadataTools.createLSID("Instrument", 0), 0);
-
-            Element microscope = getFirstNode(hardware, "Microscope");
-            if (microscope != null) {
-                String model = microscope.getAttribute("Name");
-                reader.store.setMicroscopeModel(model, 0);
-            }
-
-            Element objectiveChanger = getFirstNode(hardware, "ObjectiveChanger");
-            if (objectiveChanger != null) {
-                String position = getFirstNodeValue(objectiveChanger, "Position");
-                int positionIndex = -1;
-                if (position != null) {
-                    try {
-                        positionIndex = Integer.parseInt(position) - 1;
-                    }
-                    catch (NumberFormatException e) {
-                        LOGGER.debug("Could not parse ObjectiveSettings", e);
-                    }
+                int shape = 0;
+                shape = populateLines(all(elements, "Line"), roi, shape);
+                shape = populateLines(all(elements, "OpenArrow"), roi, shape);
+                shape = populateCrosses(all(elements, "Cross"), roi, shape);
+                shape = populateRectangles(all(elements, "Rectangle"), roi, shape);
+                shape = populateEllipses(all(elements, "Ellipse"), roi, shape);
+                for (String circle : List.of("Circle", "InOutCircle", "OutInCircle", "PointsCircle")) {
+                    shape = populateCircles(all(elements, circle), roi, shape);
                 }
+                shape = populatePolylines(all(elements, "Polygon"), roi, shape, true);
+                shape = populatePolylines(all(elements, "Polyline"), roi, shape, false);
+                shape = populatePolylines(all(elements, "OpenPolyline"), roi, shape, false);
+                shape = populatePolylines(all(elements, "ClosedPolyline"), roi, shape, true);
+                shape = populatePolylines(all(elements, "Bezier"), roi, shape, true);
+                for (String rectangle : List.of("RectRoi", "TextBox", "Text")) {
+                    shape = populateRectangles(all(elements, rectangle), roi, shape);
+                }
+                shape = populatePoints(all(elements, "Events"), roi, shape);
 
-                NodeList objectives = objectiveChanger.getElementsByTagName("Objective");
-
-                for (int i = 0; i < objectives.getLength(); i++) {
-                    Element objective = (Element) objectives.item(i);
-
-                    String objectiveID = MetadataTools.createLSID("Objective", 0, i);
-                    if (i == positionIndex ||
-                            (objectives.getLength() == 1 && objectiveSettingsID != null)) {
-                        objectiveSettingsID = objectiveID;
+                if (shape > 0) {
+                    String roiID = MetadataTools.createLSID("ROI", roi);
+                    store.setROIID(roiID, roi);
+                    store.setROIName(layer.getAttribute("Name"), roi);
+                    store.setROIDescription(text(layer, "Usage"), roi);
+                    for (int series = 0; series < reader.getSeriesCount(); series++) {
+                        store.setImageROIRef(roiID, series, roi);
                     }
-
-                    reader.store.setObjectiveID(objectiveID, 0, i);
-                    reader.store.setObjectiveModel(objective.getAttribute("Model"), 0, i);
-                    reader.store.setObjectiveSerialNumber(
-                            objective.getAttribute("UniqueName"), 0, i);
-
-                    String immersion = getFirstNodeValue(objective, "Immersions");
-                    reader.store.setObjectiveImmersion(MetadataTools.getImmersion(immersion), 0, i);
-                    reader.store.setObjectiveCorrection(MetadataTools.getCorrection("Other"), 0, i);
-
-                    String magnification = getFirstNodeValue(objective, "Magnification");
-                    String na = getFirstNodeValue(objective, "NumericalAperture");
-                    String wd = getFirstNodeValue(objective, "WorkingDistance");
-
-                    if (magnification != null) {
-                        try {
-                            reader.store.setObjectiveNominalMagnification(
-                                    Double.valueOf(magnification), 0, i);
-                        } catch (NumberFormatException e) {
-                            LOGGER.debug("Could not parse magnification", e);
-                        }
-                    }
-                    if (na != null) {
-                        try {
-                            reader.store.setObjectiveLensNA(Double.valueOf(na), 0, i);
-                        } catch (NumberFormatException e) {
-                            LOGGER.debug("Could not parse numerical aperture", e);
-                        }
-                    }
-                    if (wd != null) {
-                        try {
-                            reader.store.setObjectiveWorkingDistance(new Length(Double.valueOf(wd), UNITS.MICROMETER), 0, i);
-                        } catch (NumberFormatException e) {
-                            LOGGER.debug("Could not parse working distance", e);
-                        }
-                    }
+                    roi++;
                 }
             }
         }
 
-        private int populateCircles(NodeList circles, int roi, int shape) {
-            for (int s=0; s<circles.getLength(); s++, shape++) {
-                Element circle = (Element) circles.item(s);
-                Element geometry = getFirstNode(circle, "Geometry");
-                Element textElements = getFirstNode(circle, "TextElements");
+        private static String shapeID(int roi, int shape) {
+            return MetadataTools.createLSID("Shape", roi, shape);
+        }
 
-                reader.store.setEllipseID(
-                        MetadataTools.createLSID("Shape", roi, shape), roi, shape);
-                String radius = getFirstNodeValue(geometry, "Radius");
-                String centerX = getFirstNodeValue(geometry, "CenterX");
-                String centerY = getFirstNodeValue(geometry, "CenterY");
+        private static String shapeText(Element shape) {
+            return text(first(shape, "TextElements"), "Text");
+        }
 
-                if (radius != null) {
-                    reader.store.setEllipseRadiusX(Double.valueOf(radius), roi, shape);
-                    reader.store.setEllipseRadiusY(Double.valueOf(radius), roi, shape);
-                }
-                if (centerX != null) {
-                    reader.store.setEllipseX(Double.valueOf(centerX), roi, shape);
-                }
-                if (centerY != null) {
-                    reader.store.setEllipseY(Double.valueOf(centerY), roi, shape);
-                }
-                reader.store.setEllipseText(getFirstNodeValue(textElements, "Text"), roi, shape);
+        private int populateLines(List<Element> lines, int roi, int shape) {
+            for (Element line : lines) {
+                Element geometry = first(line, "Geometry");
+                store.setLineID(shapeID(roi, shape), roi, shape);
+                String x1 = text(geometry, "X1"), x2 = text(geometry, "X2");
+                String y1 = text(geometry, "Y1"), y2 = text(geometry, "Y2");
+                if (x1 != null) store.setLineX1(Double.valueOf(x1), roi, shape);
+                if (x2 != null) store.setLineX2(Double.valueOf(x2), roi, shape);
+                if (y1 != null) store.setLineY1(Double.valueOf(y1), roi, shape);
+                if (y2 != null) store.setLineY2(Double.valueOf(y2), roi, shape);
+                store.setLineText(shapeText(line), roi, shape);
+                shape++;
             }
             return shape;
         }
 
-        private int populateRectangles(NodeList rectangles, int roi, int shape) {
-            for (int s=0; s<rectangles.getLength(); s++) {
-                Element rectangle = (Element) rectangles.item(s);
-
-                Element geometry = getFirstNode(rectangle, "Geometry");
-                Element textElements = getFirstNode(rectangle, "TextElements");
-                Element attributes = getFirstNode(rectangle, "Attributes");
-
-                String left = getFirstNodeValue(geometry, "Left");
-                String top = getFirstNodeValue(geometry, "Top");
-                String width = getFirstNodeValue(geometry, "Width");
-                String height = getFirstNodeValue(geometry, "Height");
-
-                if (left != null && top != null && width != null && height != null) {
-                    reader.store.setRectangleID(
-                            MetadataTools.createLSID("Shape", roi, shape), roi, shape);
-                    reader.store.setRectangleX(Double.valueOf(left), roi, shape);
-                    reader.store.setRectangleY(Double.valueOf(top), roi, shape);
-                    reader.store.setRectangleWidth(Double.valueOf(width), roi, shape);
-                    reader.store.setRectangleHeight(Double.valueOf(height), roi, shape);
-
-                    String label = getFirstNodeValue(textElements, "Text");
-
-                    if (label != null) {
-                        reader.store.setRectangleText(label, roi, shape);
+        /** A cross is written as two lines: horizontal, then vertical */
+        private int populateCrosses(List<Element> crosses, int roi, int shape) {
+            for (Element cross : crosses) {
+                Element geometry = first(cross, "Geometry");
+                store.setLineID(shapeID(roi, shape), roi, shape);
+                store.setLineID(shapeID(roi, shape + 1), roi, shape + 1);
+                String length = text(geometry, "Length");
+                String centerX = text(geometry, "CenterX");
+                String centerY = text(geometry, "CenterY");
+                if (length != null) {
+                    double halfLength = Double.parseDouble(length) / 2.0;
+                    if (centerX != null) {
+                        double x = Double.parseDouble(centerX);
+                        store.setLineX1(x - halfLength, roi, shape);
+                        store.setLineX2(x + halfLength, roi, shape);
+                        store.setLineX1(x, roi, shape + 1);
+                        store.setLineX2(x, roi, shape + 1);
                     }
+                    if (centerY != null) {
+                        double y = Double.parseDouble(centerY);
+                        store.setLineY1(y, roi, shape);
+                        store.setLineY2(y, roi, shape);
+                        store.setLineY1(y - halfLength, roi, shape + 1);
+                        store.setLineY2(y + halfLength, roi, shape + 1);
+                    }
+                }
+                store.setLineText(shapeText(cross), roi, shape);
+                store.setLineText(shapeText(cross), roi, shape + 1);
+                shape += 2;
+            }
+            return shape;
+        }
+
+        /** Only rectangles with a complete geometry are written */
+        private int populateRectangles(List<Element> rectangles, int roi, int shape) {
+            for (Element rectangle : rectangles) {
+                Element geometry = first(rectangle, "Geometry");
+                String left = text(geometry, "Left"), top = text(geometry, "Top");
+                String width = text(geometry, "Width"), height = text(geometry, "Height");
+                if (left == null || top == null || width == null || height == null) continue;
+                store.setRectangleID(shapeID(roi, shape), roi, shape);
+                store.setRectangleX(Double.valueOf(left), roi, shape);
+                store.setRectangleY(Double.valueOf(top), roi, shape);
+                store.setRectangleWidth(Double.valueOf(width), roi, shape);
+                store.setRectangleHeight(Double.valueOf(height), roi, shape);
+                String label = shapeText(rectangle);
+                if (label != null) store.setRectangleText(label, roi, shape);
+                shape++;
+            }
+            return shape;
+        }
+
+        private int populateEllipses(List<Element> ellipses, int roi, int shape) {
+            for (Element ellipse : ellipses) {
+                Element geometry = first(ellipse, "Geometry");
+                store.setEllipseID(shapeID(roi, shape), roi, shape);
+                String radiusX = text(geometry, "RadiusX"), radiusY = text(geometry, "RadiusY");
+                String centerX = text(geometry, "CenterX"), centerY = text(geometry, "CenterY");
+                if (radiusX != null) store.setEllipseRadiusX(Double.valueOf(radiusX), roi, shape);
+                if (radiusY != null) store.setEllipseRadiusY(Double.valueOf(radiusY), roi, shape);
+                if (centerX != null) store.setEllipseX(Double.valueOf(centerX), roi, shape);
+                if (centerY != null) store.setEllipseY(Double.valueOf(centerY), roi, shape);
+                store.setEllipseText(shapeText(ellipse), roi, shape);
+                shape++;
+            }
+            return shape;
+        }
+
+        private int populateCircles(List<Element> circles, int roi, int shape) {
+            for (Element circle : circles) {
+                Element geometry = first(circle, "Geometry");
+                store.setEllipseID(shapeID(roi, shape), roi, shape);
+                String radius = text(geometry, "Radius");
+                String centerX = text(geometry, "CenterX"), centerY = text(geometry, "CenterY");
+                if (radius != null) {
+                    store.setEllipseRadiusX(Double.valueOf(radius), roi, shape);
+                    store.setEllipseRadiusY(Double.valueOf(radius), roi, shape);
+                }
+                if (centerX != null) store.setEllipseX(Double.valueOf(centerX), roi, shape);
+                if (centerY != null) store.setEllipseY(Double.valueOf(centerY), roi, shape);
+                store.setEllipseText(shapeText(circle), roi, shape);
+                shape++;
+            }
+            return shape;
+        }
+
+        private int populatePolylines(List<Element> polylines, int roi, int shape, boolean closed) {
+            for (Element polyline : polylines) {
+                String points = text(first(polyline, "Geometry"), "Points");
+                if (closed) {
+                    store.setPolygonID(shapeID(roi, shape), roi, shape);
+                    store.setPolygonPoints(points, roi, shape);
+                    store.setPolygonText(shapeText(polyline), roi, shape);
+                } else {
+                    store.setPolylineID(shapeID(roi, shape), roi, shape);
+                    store.setPolylinePoints(points, roi, shape);
+                    store.setPolylineText(shapeText(polyline), roi, shape);
+                }
+                shape++;
+            }
+            return shape;
+        }
+
+        /** Each "x,y" pair of the points of an event becomes a point */
+        private int populatePoints(List<Element> events, int roi, int shape) {
+            for (Element event : events) {
+                String points = text(first(event, "Geometry"), "Points");
+                if (points == null) continue;
+                for (String point : points.split(" ")) {
+                    String[] xy = point.split(",");
+                    if (xy.length != 2) continue;
+                    store.setPointID(shapeID(roi, shape), roi, shape);
+                    store.setPointX(DataTools.parseDouble(xy[0]), roi, shape);
+                    store.setPointY(DataTools.parseDouble(xy[1]), roi, shape);
                     shape++;
                 }
             }
             return shape;
         }
 
-        private void readPositions(Element acquisition) {
+        private void translateHardwareSettings(Element root) throws FormatException {
+            Element hardware = first(root, "HardwareSetting");
+            if (hardware == null) return;
 
-            Element tilesSetup = getFirstNode(acquisition, "TilesSetup");
-            NodeList groups = getGrandchildren(tilesSetup, "PositionGroup");
+            store.setInstrumentID(MetadataTools.createLSID("Instrument", 0), 0);
 
-            if (groups != null) {
+            Element microscope = first(hardware, "Microscope");
+            if (microscope != null) store.setMicroscopeModel(microscope.getAttribute("Name"), 0);
 
-                allPositionsInformation.groups = new ArrayList<>();
+            Element objectiveChanger = first(hardware, "ObjectiveChanger");
+            if (objectiveChanger == null) return;
 
-                for (int i=0; i<groups.getLength(); i++) {
-                    Element group = (Element) groups.item(i);
-
-                    Element position = getFirstNode(group, "Position");
-                    String tilesXValue = getFirstNodeValue(group, "TilesX");
-                    String tilesYValue = getFirstNodeValue(group, "TilesY");
-
-                    GroupProperties groupProperties = new GroupProperties();
-                    allPositionsInformation.groups.add(groupProperties);
-
-                    if (position != null && tilesXValue != null && !tilesXValue.isEmpty() && tilesYValue != null && !tilesYValue.isEmpty()) {
-                        Integer tilesX = DataTools.parseInteger(tilesXValue);
-                        Integer tilesY = DataTools.parseInteger(tilesYValue);
-                        groupProperties.nTilesX = tilesX;
-                        groupProperties.nTilesY = tilesY;
-
-                        String x = position.getAttribute("X");
-                        String y = position.getAttribute("Y");
-                        String z = position.getAttribute("Z");
-
-                        Length xPos = null;
-                        try {
-                            xPos = new Length(Double.valueOf(x), UNITS.METRE);
-                        }
-                        catch (NumberFormatException e) { logger.warn(e.getMessage()); }
-                        Length yPos = null;
-                        try {
-                            yPos = new Length(Double.valueOf(y), UNITS.METRE);
-                        }
-                        catch (NumberFormatException e) { logger.warn(e.getMessage()); }
-                        Length zPos = null;
-                        try {
-                            zPos = new Length(Double.valueOf(z), UNITS.METRE);
-                        }
-                        catch (NumberFormatException e) { logger.warn(e.getMessage()); }
-
-                        int numTiles = tilesX * tilesY;
-                        for (int tile=0; tile<numTiles; tile++) {
-
-                            TileProperties tileProperties = new TileProperties();
-                            tileProperties.pos.pX = xPos;
-                            tileProperties.pos.pY = yPos;
-                            tileProperties.pos.pZ = zPos;
-                            groupProperties.tiles.add(tileProperties);
-
-                        }
-                    }
+            String position = text(objectiveChanger, "Position");
+            int positionIndex = -1;
+            if (position != null) {
+                try {
+                    positionIndex = Integer.parseInt(position) - 1;
+                } catch (NumberFormatException e) {
+                    LOGGER.debug("Could not parse ObjectiveSettings", e);
                 }
-            } else {
-                Element regionsSetup = getFirstNode(acquisition, "RegionsSetup");
+            }
 
-                if (regionsSetup != null) {
-                    Element sampleHolder = getFirstNode(regionsSetup, "SampleHolder");
-                    if (sampleHolder != null) {
-                        Element template = getFirstNode(sampleHolder, "Template");
-                        if (template != null) {
-                            Element templateRows = getFirstNode(template, "ShapeRows");
-                            Element templateColumns = getFirstNode(template, "ShapeColumns");
-                            try {
-                                if (templateRows != null) {
-                                    plateRows = Integer.parseInt(templateRows.getTextContent());
-                                }
-                                if (templateColumns != null) {
-                                    plateColumns = Integer.parseInt(templateColumns.getTextContent());
-                                }
-                            }
-                            catch (NumberFormatException e) {
-                                LOGGER.debug("Could not parse sample holder dimensions", e);
-                            }
+            List<Element> objectives = all(objectiveChanger, "Objective");
+            for (int i = 0; i < objectives.size(); i++) {
+                Element objective = objectives.get(i);
+                String objectiveID = MetadataTools.createLSID("Objective", 0, i);
+                if (i == positionIndex || (objectives.size() == 1 && objectiveSettingsID != null)) {
+                    objectiveSettingsID = objectiveID;
+                }
+                store.setObjectiveID(objectiveID, 0, i);
+                store.setObjectiveModel(objective.getAttribute("Model"), 0, i);
+                store.setObjectiveSerialNumber(objective.getAttribute("UniqueName"), 0, i);
+                store.setObjectiveImmersion(MetadataTools.getImmersion(text(objective, "Immersions")), 0, i);
+                store.setObjectiveCorrection(MetadataTools.getCorrection("Other"), 0, i);
 
-                            NodeList wells = sampleHolder.getElementsByTagName("SingleTileRegionArray");
-                            if (wells.getLength() == 0) {
-                                wells = sampleHolder.getElementsByTagName("TileRegion");
-                            }
-                            for (int i=0; i<wells.getLength(); i++) {
-                                Element well = (Element) wells.item(i);
-                                String value = getFirstNodeValue(well, "TemplateShapeId");
-                                if (value != null && !value.isEmpty()) {
-                                    platePositions.add(value);
-                                }
-                                String name = well.getAttribute("Name");
-                                int tileRegionCount = Math.max(1, well.getElementsByTagName("SingleTileRegion").getLength());
-                                for (int f=0; f<tileRegionCount; f++) {
-                                    imageNames.add(name);
-                                }
-                            }
-                        }
+                Double magnification = parseDouble(text(objective, "Magnification"), "magnification");
+                if (magnification != null) store.setObjectiveNominalMagnification(magnification, 0, i);
+                Double na = parseDouble(text(objective, "NumericalAperture"), "numerical aperture");
+                if (na != null) store.setObjectiveLensNA(na, 0, i);
+                Double wd = parseDouble(text(objective, "WorkingDistance"), "working distance");
+                if (wd != null) store.setObjectiveWorkingDistance(new Length(wd, UNITS.MICROMETER), 0, i);
+            }
+        }
 
-                        NodeList regionArrays = sampleHolder.getElementsByTagName("SingleTileRegionArray");
-                        int positionIndex = 0;
+        /**
+         * Reads the plate layout and the names of its regions. Position groups (tiles) are not read: their
+         * positions are not used.
+         */
+        private void readPositions(Element acquisition) {
+            if (first(first(acquisition, "TilesSetup"), "PositionGroups") != null) return;
+            Element sampleHolder = first(first(acquisition, "RegionsSetup"), "SampleHolder");
+            if (sampleHolder == null) return;
 
-                        allPositionsInformation.regions = new ArrayList<>();
+            Element template = first(sampleHolder, "Template");
+            if (template != null) {
+                Element templateRows = first(template, "ShapeRows");
+                Element templateColumns = first(template, "ShapeColumns");
+                try {
+                    if (templateRows != null) plateRows = Integer.parseInt(templateRows.getTextContent());
+                    if (templateColumns != null) plateColumns = Integer.parseInt(templateColumns.getTextContent());
+                } catch (NumberFormatException e) {
+                    LOGGER.debug("Could not parse sample holder dimensions", e);
+                }
 
-                        for (int r=0; r<regionArrays.getLength(); r++) {
-                            NodeList regions = ((Element) regionArrays.item(r)).getElementsByTagName("SingleTileRegion");
-                            for (int i = 0; i < regions.getLength(); i++, positionIndex++) {
-                                Element region = (Element) regions.item(i);
+                List<Element> wells = all(sampleHolder, "SingleTileRegionArray");
+                if (wells.isEmpty()) wells = all(sampleHolder, "TileRegion");
+                for (Element well : wells) {
+                    String value = text(well, "TemplateShapeId");
+                    if (value != null && !value.isEmpty()) platePositions.add(value);
+                    int tileRegionCount = Math.max(1, all(well, "SingleTileRegion").size());
+                    for (int f = 0; f < tileRegionCount; f++) imageNames.add(well.getAttribute("Name"));
+                }
+            }
 
-                                String x = getFirstNode(region, "X").getTextContent();
-                                String y = getFirstNode(region, "Y").getTextContent();
-                                String z = getFirstNode(region, "Z").getTextContent();
-                                String name = region.getAttribute("Name");
-
-                                // safe to assume all 3 arrays have the same length
-                                //if (positionIndex < positionsX.length) {
-                                XYZLength loc = new XYZLength();
-                                if (x == null) {
-                                    loc.pX = null; //positionsX[positionIndex] = null;
-                                } else {
-                                    final Double number = Double.valueOf(x);
-                                    loc.pX = new Length(number, UNITS.MICROMETER);// positionsX[positionIndex] = new Length(number, UNITS.MICROMETER);
-                                }
-                                if (y == null) {
-                                    loc.pY = null;//positionsY[positionIndex] = null;
-                                } else {
-                                    final Double number = Double.valueOf(y);
-                                    loc.pY = new Length(number, UNITS.MICROMETER);//positionsY[positionIndex] = new Length(number, UNITS.MICROMETER);
-                                }
-                                if (z == null) {
-                                    loc.pZ = null;//positionsZ[positionIndex] = null;
-                                } else {
-                                    final Double number = Double.valueOf(z);
-                                    loc.pZ = new Length(number, UNITS.MICROMETER);//positionsZ[positionIndex] = new Length(number, UNITS.MICROMETER);
-                                }
-                                allPositionsInformation.regions.add(loc);
-
-                                fieldNames.add(name);
-                            }
-                        }
-                    }
+            for (Element regionArray : all(sampleHolder, "SingleTileRegionArray")) {
+                for (Element region : all(regionArray, "SingleTileRegion")) {
+                    fieldNames.add(region.getAttribute("Name"));
                 }
             }
         }
 
-        private void addChannelMetadata(int iSeries, boolean isPALM) {
-            reader.setSeries(iSeries);
-            for (int c=0; c<reader.getEffectiveSizeC(); c++) {
-                if (c < channels.size()) {
-                    if (isPALM && iSeries < channels.size()) {
-                        reader.store.setChannelName(channels.get(iSeries).name, iSeries, c);
-                    }
-                    else {
-                        reader.store.setChannelName(channels.get(c).name, iSeries, c);
-                    }
-                    reader.store.setChannelFluor(channels.get(c).fluor, iSeries, c);
-                    if (channels.get(c).filterSetRef != null) {
-                        reader.store.setChannelFilterSetRef(channels.get(c).filterSetRef, iSeries, c);
-                    }
-
-                    String color = channels.get(c).color;
-                    if (color != null && !reader.isRGB()) {
-                        color = normalizeColor(color);//color.replaceAll("#", "");
-                        if (color.length() > 6) {
-                            color = color.substring(2);
-                        }
-                        try {
-                            // shift by 8 to allow alpha in the final byte
-                            reader.store.setChannelColor(
-                                    new Color((Integer.parseInt(color, 16) << 8) | 0xff), iSeries, c);
-                        }
-                        catch (NumberFormatException e) {
-                            LOGGER.warn("", e);
-                        }
-                    }
-
-                    String emWave = channels.get(c).emission;
-                    if (emWave != null) {
-                        Double wave = Double.parseDouble(emWave);
-                        Length em = FormatTools.getEmissionWavelength(wave);
-                        if (em != null) {
-                            reader.store.setChannelEmissionWavelength(em, iSeries, c);
-                        }
-                    }
-                    String exWave = channels.get(c).excitation;
-                    if (exWave != null) {
-                        Double wave = Double.valueOf(exWave);
-                        Length ex = FormatTools.getExcitationWavelength(wave);
-                        if (ex != null) {
-                            reader.store.setChannelExcitationWavelength(ex, iSeries, c);
-                        }
-                    }
-
-                    if (channels.get(c).illumination != null) {
-                        reader.store.setChannelIlluminationType(
-                                channels.get(c).illumination, iSeries, c);
-                    }
-
-                    if (channels.get(c).pinhole != null) {
-                        reader.store.setChannelPinholeSize(
-                                new Length(Double.valueOf(channels.get(c).pinhole), UNITS.MICROMETER), iSeries, c);
-                    }
-
-                    if (channels.get(c).acquisitionMode != null) {
-                        reader.store.setChannelAcquisitionMode(
-                                channels.get(c).acquisitionMode, iSeries, c);
-                    }
-                }
-
-                if (c < detectorRefs.size()) {
-                    String detector = detectorRefs.get(c);
-                    reader.store.setDetectorSettingsID(detector, iSeries, c);
-
-                    if (c < binnings.size()) {
-                        try {
-                            reader.store.setDetectorSettingsBinning(MetadataTools.getBinning(binnings.get(c)), iSeries, c);
-                        } catch (FormatException e) {
-                            logger.error(e.getMessage());
-                            e.printStackTrace();
-                        }
-                    }
-                    if (c < channels.size()) {
-                        reader.store.setDetectorSettingsGain(channels.get(c).gain, iSeries, c);
-                    }
-                }
-
-                if (c < channels.size()) {
-                    if (hasDetectorSettings) {
-                        reader.store.setDetectorSettingsGain(channels.get(c).gain, iSeries, c);
-                    }
-                }
-            }
+        /**
+         * Selects a series of the reader. The current series is reset first: setSeries uses it to find the core
+         * index, and this initializer sets the core index of the reader directly.
+         */
+        private void selectSeries(int series) {
+            reader.series = -1;
+            reader.setSeries(series);
         }
 
         private void setChannelMetadata() {
-            for (int iSeries=0; iSeries<reader.getSeriesCount(); iSeries++) {
+            // Acquisition settings do not apply to the label and preview images
+            for (int iSeries = 0; iSeries < imageSeriesCount(); iSeries++) {
+                selectSeries(iSeries);
+                for (int c = 0; c < reader.getEffectiveSizeC(); c++) {
+                    Channel channel = c < channels.size() ? channels.get(c) : null;
+                    if (channel != null) writeChannel(channel, iSeries, c);
 
-                int extraIndex = iSeries - (reader.getSeriesCount() - reader.extraImages.size());
-                if (extraIndex >= 0) {
-                    continue;
-                }
-
-                boolean isPALM = false; // TODO
-                addChannelMetadata(iSeries, isPALM);
-            }
-        }
-
-        private void parseObjectives(NodeList objectives) throws FormatException {
-            if (objectives != null) {
-                for (int i=0; i<objectives.getLength(); i++) {
-                    Element objective = (Element) objectives.item(i);
-                    Element manufacturerNode = getFirstNode(objective, "Manufacturer");
-
-                    String manufacturer =
-                            getFirstNodeValue(manufacturerNode, "Manufacturer");
-                    String model = getFirstNodeValue(manufacturerNode, "Model");
-                    String serialNumber =
-                            getFirstNodeValue(manufacturerNode, "SerialNumber");
-                    String lotNumber = getFirstNodeValue(manufacturerNode, "LotNumber");
-
-                    if (objectiveSettingsID == null) {
-                        objectiveSettingsID = objective.getAttribute("Id");
+                    if (c < detectorRefs.size()) {
+                        store.setDetectorSettingsID(detectorRefs.get(c), iSeries, c);
+                        if (c < binnings.size()) {
+                            try {
+                                store.setDetectorSettingsBinning(MetadataTools.getBinning(binnings.get(c)), iSeries, c);
+                            } catch (FormatException e) {
+                                logger.error("Invalid binning", e);
+                            }
+                        }
+                        if (channel != null) store.setDetectorSettingsGain(channel.gain, iSeries, c);
                     }
-                    reader.store.setObjectiveID(objective.getAttribute("Id"), 0, i);
-                    reader.store.setObjectiveManufacturer(manufacturer, 0, i);
-                    reader.store.setObjectiveModel(model, 0, i);
-                    reader.store.setObjectiveSerialNumber(serialNumber, 0, i);
-                    reader.store.setObjectiveLotNumber(lotNumber, 0, i);
-
-                    String correction = getFirstNodeValue(objective, "Correction");
-                    if (correction != null) {
-                        reader.store.setObjectiveCorrection(MetadataTools.getCorrection(correction), 0, i);
-                    }
-                    reader.store.setObjectiveImmersion(
-                            MetadataTools.getImmersion(getFirstNodeValue(objective, "Immersion")), 0, i);
-
-                    String lensNA = getFirstNodeValue(objective, "LensNA");
-                    if (lensNA != null) {
-                        reader.store.setObjectiveLensNA(Double.valueOf(lensNA), 0, i);
-                    }
-
-                    String magnification =
-                            getFirstNodeValue(objective, "NominalMagnification");
-                    if (magnification == null) {
-                        magnification = getFirstNodeValue(objective, "Magnification");
-                    }
-                    Double mag = magnification == null ? null : Double.valueOf(magnification);
-
-                    if (mag != null) {
-                        reader.store.setObjectiveNominalMagnification(mag, 0, i);
-                    }
-                    String calibratedMag =
-                            getFirstNodeValue(objective, "CalibratedMagnification");
-                    if (calibratedMag != null) {
-                        reader.store.setObjectiveCalibratedMagnification(
-                                Double.valueOf(calibratedMag), 0, i);
-                    }
-                    String wd = getFirstNodeValue(objective, "WorkingDistance");
-                    if (wd != null) {
-                        reader.store.setObjectiveWorkingDistance(new Length(Double.valueOf(wd), UNITS.MICROMETER), 0, i);
-                    }
-                    String iris = getFirstNodeValue(objective, "Iris");
-                    if (iris != null) {
-                        reader.store.setObjectiveIris(Boolean.getBoolean(iris), 0, i);
+                    if (channel != null && hasDetectorSettings) {
+                        store.setDetectorSettingsGain(channel.gain, iSeries, c);
                     }
                 }
             }
         }
 
-        private int populateLines(NodeList lines, int roi, int shape) {
-            for (int s=0; s<lines.getLength(); s++, shape++) {
-                Element line = (Element) lines.item(s);
+        private void writeChannel(Channel channel, int iSeries, int c) {
+            store.setChannelName(channel.name, iSeries, c);
+            store.setChannelFluor(channel.fluor, iSeries, c);
+            if (channel.filterSetRef != null) store.setChannelFilterSetRef(channel.filterSetRef, iSeries, c);
 
-                Element geometry = getFirstNode(line, "Geometry");
-                Element textElements = getFirstNode(line, "TextElements");
-
-                String x1 = getFirstNodeValue(geometry, "X1");
-                String x2 = getFirstNodeValue(geometry, "X2");
-                String y1 = getFirstNodeValue(geometry, "Y1");
-                String y2 = getFirstNodeValue(geometry, "Y2");
-
-                reader.store.setLineID(
-                        MetadataTools.createLSID("Shape", roi, shape), roi, shape);
-
-                if (x1 != null) {
-                    reader.store.setLineX1(Double.valueOf(x1), roi, shape);
+            if (channel.color != null && !reader.isRGB()) {
+                String color = normalizeColor(channel.color);
+                if (color.length() > 6) color = color.substring(2); // ARGB: drops the alpha
+                try {
+                    // shift by 8 to allow alpha in the final byte
+                    store.setChannelColor(new Color((Integer.parseInt(color, 16) << 8) | 0xff), iSeries, c);
+                } catch (NumberFormatException e) {
+                    LOGGER.warn("", e);
                 }
-                if (x2 != null) {
-                    reader.store.setLineX2(Double.valueOf(x2), roi, shape);
-                }
-                if (y1 != null) {
-                    reader.store.setLineY1(Double.valueOf(y1), roi, shape);
-                }
-                if (y2 != null) {
-                    reader.store.setLineY2(Double.valueOf(y2), roi, shape);
-                }
-                reader.store.setLineText(getFirstNodeValue(textElements, "Text"), roi, shape);
             }
-            return shape;
+            if (channel.emission != null) {
+                Length em = FormatTools.getEmissionWavelength(Double.parseDouble(channel.emission));
+                if (em != null) store.setChannelEmissionWavelength(em, iSeries, c);
+            }
+            if (channel.excitation != null) {
+                Length ex = FormatTools.getExcitationWavelength(Double.parseDouble(channel.excitation));
+                if (ex != null) store.setChannelExcitationWavelength(ex, iSeries, c);
+            }
+            if (channel.illumination != null) store.setChannelIlluminationType(channel.illumination, iSeries, c);
+            if (channel.pinhole != null) {
+                store.setChannelPinholeSize(new Length(Double.valueOf(channel.pinhole), UNITS.MICROMETER), iSeries, c);
+            }
+            if (channel.acquisitionMode != null) store.setChannelAcquisitionMode(channel.acquisitionMode, iSeries, c);
         }
 
-        /*private void setExtraImagesSpatialInformation(){
-            for (int iCoreIndex=0; iCoreIndex<core.size(); iCoreIndex++) {
-                int extraIndex = getCoreIndex() - (core.size() - extraImages.size());
-                if (extraIndex >= 0) {
+        private void parseObjectives(List<Element> objectives) throws FormatException {
+            for (int i = 0; i < objectives.size(); i++) {
+                Element objective = objectives.get(i);
+                Manufacturer m = Manufacturer.of(objective);
+                if (objectiveSettingsID == null) objectiveSettingsID = objective.getAttribute("Id");
+                store.setObjectiveID(objective.getAttribute("Id"), 0, i);
+                store.setObjectiveManufacturer(m.manufacturer(), 0, i);
+                store.setObjectiveModel(m.model(), 0, i);
+                store.setObjectiveSerialNumber(m.serialNumber(), 0, i);
+                store.setObjectiveLotNumber(m.lotNumber(), 0, i);
 
-                    int iSeries = coreIndexToSeries(iCoreIndex);
-                    if (extraIndex == 0) {
-                        // Label Image
-                        if (allPositionsInformation.labelPixelSize!=null) {
-                            store.setPixelsPhysicalSizeX(allPositionsInformation.labelPixelSize.pX,iSeries);
-                            store.setPixelsPhysicalSizeY(allPositionsInformation.labelPixelSize.pY,iSeries);
-                            store.setPixelsPhysicalSizeZ(allPositionsInformation.labelPixelSize.pZ,iSeries);
-                        }
-                        if (allPositionsInformation.labelLocation!=null) {
-                            store.setPlanePositionX(allPositionsInformation.labelLocation.pX,iSeries,0);
-                            store.setPlanePositionY(allPositionsInformation.labelLocation.pY,iSeries,0);
-                            store.setPlanePositionZ(allPositionsInformation.labelLocation.pZ,iSeries,0);
-                        }
-                    } else if (extraIndex == 1) {
-                        // Macro Image
-                        if (allPositionsInformation.slidePreviewPixelSize!=null) {
-                            store.setPixelsPhysicalSizeX(allPositionsInformation.slidePreviewPixelSize.pX,iSeries);
-                            store.setPixelsPhysicalSizeY(allPositionsInformation.slidePreviewPixelSize.pY,iSeries);
-                            store.setPixelsPhysicalSizeZ(allPositionsInformation.slidePreviewPixelSize.pZ,iSeries);
-                        }
-                        if (allPositionsInformation.slidePreviewLocation!=null) {
-                            store.setPlanePositionX(allPositionsInformation.slidePreviewLocation.pX,iSeries,0);
-                            store.setPlanePositionY(allPositionsInformation.slidePreviewLocation.pY,iSeries,0);
-                            store.setPlanePositionZ(allPositionsInformation.slidePreviewLocation.pZ,iSeries,0);
-                        }
-                    }
-                }
+                String correction = text(objective, "Correction");
+                if (correction != null) store.setObjectiveCorrection(MetadataTools.getCorrection(correction), 0, i);
+                store.setObjectiveImmersion(MetadataTools.getImmersion(text(objective, "Immersion")), 0, i);
+
+                String lensNA = text(objective, "LensNA");
+                if (lensNA != null) store.setObjectiveLensNA(Double.valueOf(lensNA), 0, i);
+                String magnification = text(objective, "NominalMagnification");
+                if (magnification == null) magnification = text(objective, "Magnification");
+                if (magnification != null) store.setObjectiveNominalMagnification(Double.valueOf(magnification), 0, i);
+                String calibratedMag = text(objective, "CalibratedMagnification");
+                if (calibratedMag != null) store.setObjectiveCalibratedMagnification(Double.valueOf(calibratedMag), 0, i);
+                String wd = text(objective, "WorkingDistance");
+                if (wd != null) store.setObjectiveWorkingDistance(new Length(Double.valueOf(wd), UNITS.MICROMETER), 0, i);
+                String iris = text(objective, "Iris");
+                if (iris != null) store.setObjectiveIris(Boolean.parseBoolean(iris), 0, i);
             }
-        }*/
+        }
 
-        private void populateOriginalMetadata(Element root, Deque<String> nameStack) {
-            String name = root.getNodeName();
+        /**
+         * Adds every value and attribute of the XML document to the original metadata. The key of a value is the
+         * path of its element, without "Metadata" and without the names of the list elements ending with "s".
+         */
+        private void populateOriginalMetadata(Element element, Deque<String> nameStack) {
+            String name = element.getNodeName();
             nameStack.push(name);
 
-            final StringBuilder key = new StringBuilder();
-            String k;
-            Iterator<String> keys = nameStack.descendingIterator();
-            while (keys.hasNext()) {
-                k = keys.next();
+            StringBuilder keyBuilder = new StringBuilder();
+            for (Iterator<String> names = nameStack.descendingIterator(); names.hasNext(); ) {
+                String k = names.next();
                 if (!k.equals("Metadata") && (!k.endsWith("s") || k.equals(name))) {
-                    key.append(k);
-                    key.append("|");
+                    keyBuilder.append(k).append('|');
                 }
             }
+            String key = keyBuilder.toString();
 
-            if (root.getChildNodes().getLength() == 1) {
-                String value = root.getTextContent();
-                if (value != null && key.length() > 0) {
-                    String s = key.toString();
-                    if (s.endsWith("|")){
-                        s = s.substring(0, s.length() - 1);
-                    }
-                    if (s.startsWith("DisplaySetting")) {
-                        reader.addGlobalMeta(s, value);
-                    }
-                    else {
-                        reader.addGlobalMetaList(s, value);
-                    }
-
-                    if (key.toString().endsWith("|Rotations|")) {
+            if (element.getChildNodes().getLength() == 1) {
+                String value = element.getTextContent();
+                if (value != null && !key.isEmpty()) {
+                    addOriginalMetadata(key.substring(0, key.length() - 1), value);
+                    if (key.endsWith("|Rotations|")) {
                         rotationLabels = value.split(" ");
-                    }
-                    else if (key.toString().endsWith("|Phases|")) {
+                    } else if (key.endsWith("|Phases|")) {
                         phaseLabels = value.split(" ");
-                    }
-                    else if (key.toString().endsWith("|Illuminations|")) {
+                    } else if (key.endsWith("|Illuminations|")) {
                         illuminationLabels = value.split(" ");
                     }
                 }
             }
-            NamedNodeMap attributes = root.getAttributes();
-            for (int i=0; i<attributes.getLength(); i++) {
-                Node attr = attributes.item(i);
 
-                String attrName = attr.getNodeName();
-                String attrValue = attr.getNodeValue();
-
-                String keyString = key.toString();
-                if (attrName.endsWith("|")){
-                    attrName = attrName.substring(0, attrName.length() - 1);
+            NamedNodeMap attributes = element.getAttributes();
+            for (int i = 0; i < attributes.getLength(); i++) {
+                Node attribute = attributes.item(i);
+                String attributeName = attribute.getNodeName();
+                String attributeKey = key;
+                if (attributeName.endsWith("|")) {
+                    attributeName = attributeName.substring(0, attributeName.length() - 1);
+                } else if (attributeName.isEmpty() && attributeKey.endsWith("|")) {
+                    attributeKey = attributeKey.substring(0, attributeKey.length() - 1);
                 }
-                else if(attrName.isEmpty() && keyString.endsWith("|")) {
-                    keyString = keyString.substring(0, keyString.length() - 1);
-                }
-
-                if (keyString.startsWith("DisplaySetting")) {
-                    reader.addGlobalMeta(keyString + attrName, attrValue);
-                }
-                else {
-                    reader.addGlobalMetaList(keyString + attrName, attrValue);
-                }
+                addOriginalMetadata(attributeKey + attributeName, attribute.getNodeValue());
             }
 
-            NodeList children = root.getChildNodes();
-
-            for (int i=0; i<children.getLength(); i++) {
-                Object child = children.item(i);
-                if (child instanceof Element) {
-                    populateOriginalMetadata((Element) child, nameStack);
-                }
+            NodeList children = element.getChildNodes();
+            for (int i = 0; i < children.getLength(); i++) {
+                if (children.item(i) instanceof Element child) populateOriginalMetadata(child, nameStack);
             }
-
             nameStack.pop();
         }
 
+        /** Display settings are added once; other values are added to a list, as they can repeat */
+        private void addOriginalMetadata(String key, String value) {
+            if (key.startsWith("DisplaySetting")) {
+                reader.addGlobalMeta(key, value);
+            } else {
+                reader.addGlobalMetaList(key, value);
+            }
+        }
+
+        /** Channel settings read from the XML metadata. Kept by the reader for the lookup tables. */
         static class Channel {
-            public String name;
-            public String color;
-            public IlluminationType illumination;
-            public AcquisitionMode acquisitionMode;
-            public String emission;
-            public String excitation;
-            public String pinhole;
-            public Double exposure;
-            public Double gain;
-            public String fluor;
-            public String filterSetRef;
-        }
-
-        private static class SceneProperties {
-            final List<XYZLength> pos = new ArrayList<>();
             String name;
+            String color;
+            IlluminationType illumination;
+            AcquisitionMode acquisitionMode;
+            String emission;
+            String excitation;
+            String pinhole;
+            Double exposure;
+            Double gain;
+            String fluor;
+            String filterSetRef;
+        }
 
-            public Length getMinPosXInMicrons() {
-                if (pos.isEmpty()) {
-                    return null;//new Length(0, UNITS.MICROMETER);
-                }
-                double minX = Double.MAX_VALUE;
-                for (XYZLength positionLocation : pos) {
-                    if ((positionLocation.pX==null)||(positionLocation.pX.value()==null)) {
-                        return null;
-                    }
-                    if (positionLocation.pX.value().doubleValue()<minX) {
-                        minX = positionLocation.pX.value().doubleValue();
-                    }
-                }
-                return new Length(minX, pos.get(0).pX.unit());
-            }
-            public Length getMinPosYInMicrons() {
-                if (pos.isEmpty()) {
-                    return null;//new Length(0, UNITS.MICROMETER);
-                }
-                double minY = Double.MAX_VALUE;
-                for (XYZLength positionLocation : pos) {
-                    if ((positionLocation.pY==null)||(positionLocation.pY.value()==null)) {
-                        return null;
-                    }
-                    if (positionLocation.pY.value().doubleValue()<minY) {
-                        minY = positionLocation.pY.value().doubleValue();
-                    }
-                }
-                return new Length(minY, pos.get(0).pY.unit());
+        /** A scene of the image dimensions, and the positions of its tiles in micrometres (null if unknown) */
+        private record Scene(String name, List<Position> positions) {
+            record Position(Double x, Double y, Double z) {}
+
+            Length minX() {
+                return min(Position::x);
             }
 
-            public Length getMinPosZInMicrons() {
-                if (pos.isEmpty()) {
-                    return null;//new Length(0, UNITS.MICROMETER);
-                }
-                double minZ = Double.MAX_VALUE;
+            Length minY() {
+                return min(Position::y);
+            }
 
-                for (XYZLength positionLocation : pos) {
-                    if ((positionLocation.pZ==null)||(positionLocation.pZ.value()==null)) {
-                        return null;
-                    }
-                    if (positionLocation.pZ.value().doubleValue()<minZ) {
-                        minZ = positionLocation.pZ.value().doubleValue();
-                    }
+            Length minZ() {
+                return min(Position::z);
+            }
+
+            /** @return the smallest coordinate, or null if there is no position or if a coordinate is unknown */
+            private Length min(Function<Position, Double> coordinate) {
+                if (positions.isEmpty()) return null;
+                double min = Double.MAX_VALUE;
+                for (Position position : positions) {
+                    Double value = coordinate.apply(position);
+                    if (value == null) return null;
+                    if (value < min) min = value;
                 }
-                return new Length(minZ, pos.get(0).pZ.unit());
+                return new Length(min, UNITS.MICROMETER);
             }
         }
-
-        private static class GroupProperties {
-            final List<TileProperties> tiles = new ArrayList<>();
-            int nTilesX, nTilesY;
-        }
-
-        private static class TileProperties {
-            final XYZLength pos = new XYZLength();
-        }
-
-        private static class XYZLength {
-            Length pX, pY, pZ;
-        }
-
-        private static class AllPositionsInformation { // We may have, group, tiles, or scenes
-            List<SceneProperties> scenes;
-            List<GroupProperties> groups;
-            List<XYZLength> regions;
-        }
-
-        private boolean isLatticeLightSheet = false;
-
-        private void setLatticeLightSheet() {
-            isLatticeLightSheet = true;
-        }
-
     }
 
     public boolean isLatticeLightSheet() {
