@@ -103,10 +103,9 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InterruptedIOException;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
+
 import java.lang.ref.SoftReference;
-import java.lang.reflect.Field;
+
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -178,7 +177,7 @@ import static ch.epfl.biop.formats.in.libczi.LibCZI.ZSTD_1;
  * <p>
  * Notes:
  * 1. It is assumed that all subblocks from a single core index
- * have the same compression type {@link ZeissQuickStartCZIReader#coreIndexToCompression}
+ * have the same compression type {@link ZeissQuickStartCZIReader#dataset.coreIndexToCompression}
  *
  * 2. This reader is not thread safe, you can use memoization or {@link ZeissQuickStartCZIReader#copy()}
  * to get a new reader and perform parallel reading.
@@ -195,17 +194,13 @@ import static ch.epfl.biop.formats.in.libczi.LibCZI.ZSTD_1;
  * will take 3 Gb. Thus the method {@link ZeissQuickStartCZIReader#copy()} exist in order to create a new reader from an
  * existing one, which saves memory because it reuses all fields from the previous reader. Using this method, 10
  * readers can be created to read in parallel en single czi file, but it will use only the memory of one reader.
- * WARNING: calling {@link ZeissQuickStartCZIReader#close()} on one of these readers will prevent the use
- * of all the other readers created with the copy method!
+ * Closing one of these readers does not affect the others.
  * <p>
  * 5. This reader has an optimisation for lattice-light sheet fast reader initialisation: the metadata for each subblock
  * is not read for each plane, but only for the first plane of each time point, and then the timestamp of each plane is
  * linearly interpolated. This prevents a lot of random accesses to the file when it is initialized (up to a factor 1000
  * if there are 1000 planes). This a small cost associated to this choice: the linear interpolation is not alway exact,
  * and timestamps shift up to 10 ms may exist.
- * <p>
- * The annotation {@link CopyByRef} is used to annotate the fields that should be initialized in the duplicated reader
- * using the reference of the model one, see the constructor with the reader in argument.
  * <p>
  * 5. This reader uses the class {@link LibCZI} which contains the czi data structure translated to Java and which
  * contains very no logic related to the reader itself.
@@ -250,97 +245,54 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     // at least not written as a dimension entry
     private static final String RESOLUTION_LEVEL_DIMENSION = "PY";
 
-
     // -- Fields --
 
-    // bio-formats core index to x origin, in the Zeiss 2D coordinates system, common to all planes. Unit: pixel (highest resolution level)
-    @CopyByRef
-    private List<Integer> coreIndexToOx = new ArrayList<>();
+    /**
+     * What initFile learns about the dataset, and the cache of decoded sub-blocks. Filled by initFile, then only
+     * read: the copies of this reader made by {@link #copy()} share it, so that they use the memory of one reader.
+     * Closing a reader drops its reference without changing the object, so the other copies keep working.
+     */
+    private static final class Dataset {
+        // Origin of each core series, in the coordinates of the sub-blocks. Unit: pixel of the full resolution level
+        final List<Integer> coreIndexToOx = new ArrayList<>();
+        final List<Integer> coreIndexToOy = new ArrayList<>();
+        final List<Integer> coreIndexToCompression = new ArrayList<>();
+        final List<SeriesKey> coreIndexToSignature = new ArrayList<>();
+        final List<Integer> coreIndexToDownscaleFactor = new ArrayList<>();
+        final Map<Integer, Integer> coreIndexToSeries = new HashMap<>();
+        // The sub-blocks of each plane of each core series: get(coreIndex).get(plane)
+        final List<HashMap<CZTKey, List<SubBlock>>> coreIndexToTZCToMinimalBlocks = new ArrayList<>();
+        // Files of a multi-part dataset, by file part
+        final List<String> filePartToFileName = new ArrayList<>();
+        // Pixels of the label and preview images, stored as attachments
+        final List<byte[]> extraImages = new ArrayList<>();
+        // Channel settings, for the lookup tables
+        final List<MetadataInitializer.Channel> channels = new ArrayList<>();
+        boolean hasPyramid = false;
+        boolean isLatticeLightSheet = false;
+        int maxBlockSizeX = -1;
+        int maxBlockSizeY = -1;
 
-    // bio-formats core index to y origin, in the Zeiss 2D coordinates system, common to all planes. Unit: pixel (highest resolution level)
-    @CopyByRef
-    private List<Integer> coreIndexToOy = new ArrayList<>();
+        // Shared by the copies of the reader, which can read in parallel: thread safe
+        final SubBlockLRUCache subBlockLRUCache = new SubBlockLRUCache(10 * 1024 * 1024, 400 * 1024 * 1024);
+        // Sub-blocks being decoded, with the result they will have. A reader that needs a block another reader
+        // is decoding waits for this result instead of decoding the block a second time.
+        final ConcurrentHashMap<SubBlock, CompletableFuture<byte[]>> subBlocksCurrentlyLoading = new ConcurrentHashMap<>();
+    }
 
-    // bio-formats core index the compression factor of the series.
-    @CopyByRef
-    private List<Integer> coreIndexToCompression = new ArrayList<>();
+    private Dataset dataset = new Dataset();
 
-    // bio-formats core index the compression factor of the series.
-    @CopyByRef
-    private List<SeriesKey> coreIndexToSignature = new ArrayList<>();
-
-    // bio-formats core index the downscaling factor of the series.
-    @CopyByRef
-    private List<Integer> coreIndexToDownscaleFactor = new ArrayList<>();
-
-    // Maps file part to the filename, in case of multipart file
-    @CopyByRef
-    private List<String> filePartToFileName = new ArrayList<>(); // TODO: Find a way to not store the absolutepath
-
-    @CopyByRef
-    private Map<Integer, Integer> coreIndexToSeries = new HashMap<>();
-
-    // This array has to be taken out of the metadata initializer because of the way IFormatReader#get8BitLookupTable
-    // and IFormatReader#get16BitLookupTable work
-    @CopyByRef
-    ArrayList<MetadataInitializer.Channel> channels = new ArrayList<>();
-
-    @CopyByRef
-    public String[] rotationLabels, phaseLabels, illuminationLabels;
-
-    @CopyByRef
-    private boolean isLatticeLightSheet = false;
-
-    // streamCurrentSeries is a temp field that should maybe be changed when setSeries is called
-    transient int streamCurrentPart = -1;
-
-    // previous channel has a value set by the last bytes being called, this is a weird behaviour IMO
-    // but it behaves as expected to make the methods IFormatReader#get8BitLookupTable and
-    // IFormatReader#get16BitLookupTable work
-    transient int previousChannel = 0;
-
-    // Core map structure for fast access to blocks:
-    // - first key: bio-formats core index
-    // - second key: czt index
-    @CopyByRef
-    private List< // CoreIndex
-            HashMap<CZTKey, // CZT
-                    List<SubBlock>>>
-            coreIndexToTZCToMinimalBlocks = new ArrayList<>();
-
-    @CopyByRef
-    boolean hasPyramid = false;
-
-    // ------------------------ METADATA FIELDS
-    @CopyByRef
     private MetadataStore store;
 
-    @CopyByRef
-    private ArrayList<byte[]> extraImages = new ArrayList<>();
+    // Labels of the rotation, illumination and phase indices, if the metadata has some
+    public String[] rotationLabels, phaseLabels, illuminationLabels;
 
-    @CopyByRef
-    int maxBlockSizeX = -1;
-    @CopyByRef
-    int maxBlockSizeY = -1;
+    // File part of the open stream
+    private int streamCurrentPart = -1;
 
-    //----------------- CACHE
-    /**
-     * While the reader is not thread safe, the cache should be, because
-     * it is shared between multiple readers which can coexist in different threads
-     * if using the {@link ZeissQuickStartCZIReader#copy()} method to duplicate the reader
-     */
-    @CopyByRef
-    transient SubBlockLRUCache subBlockLRUCache = new SubBlockLRUCache(10 * 1024 * 1024, 400 * 1024 * 1024 );
-
-    /**
-     * Sub-blocks being decoded, with the result they will have. A reader that needs a block another reader
-     * is decoding waits for this result instead of decoding the block a second time.
-     */
-    @CopyByRef
-    transient ConcurrentHashMap<SubBlock, CompletableFuture<byte[]>> subBlocksCurrentlyLoading = new ConcurrentHashMap<>();
-
-    @CopyByRef
-    transient boolean useCache = true;
+    // Channel of the last plane read: IFormatReader#get8BitLookupTable and IFormatReader#get16BitLookupTable
+    // return the lookup table of this channel
+    private int previousChannel = 0;
 
     // -- Constructor --
 
@@ -356,20 +308,20 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     }
 
     public Map<String, Integer> getDimensions(int coreIndex) {
-        if (coreIndex >= coreIndexToSignature.size() && coreIndex < core.size()) {
+        if (coreIndex >= dataset.coreIndexToSignature.size() && coreIndex < core.size()) {
             // Label or preview image, stored as an attachment: no sub-block dimension
             return new HashMap<>();
         }
-        return this.coreIndexToSignature.get(coreIndex).getDimensions();
+        return dataset.coreIndexToSignature.get(coreIndex).getDimensions();
     }
 
-    /** Duplicates 'that' reader for parallel reading.
-     * Creating another reader using this constructor allows to keep a very low memory footprint
-     * because all immutable objects are re-used by reference.
-     * WARNING: calling {@link ZeissQuickStartCZIReader#close()} on this or that reader will prevent the use
-     * of the other reader created with this constructor
-     * WARNING: 'that' reader should have been initialized with setId before creating another reader
-     * */
+    /**
+     * Duplicates an initialized reader, for parallel reading: one reader per thread. The copy shares the dataset
+     * and the cache of decoded sub-blocks with 'that', so it uses almost no memory. Closing one of the readers
+     * does not affect the others.
+     *
+     * @param that a reader initialized with setId
+     */
     public ZeissQuickStartCZIReader(ZeissQuickStartCZIReader that) {
         super(FORMAT, SUFFIX);
         domains = new String[] {FormatTools.LM_DOMAIN, FormatTools.HISTOLOGY_DOMAIN};
@@ -379,19 +331,12 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             throw new RuntimeException("Do not duplicate this reader from a model if the model has not been initialized");
         }
 
-        this.streamCurrentPart = -1;
-
-        // Copy all annotated fields from this class (does not do anything with the inherited ones)
-        Field[] fields = ZeissQuickStartCZIReader.class.getDeclaredFields();
-        for (Field field:fields) {
-            if (field.isAnnotationPresent(CopyByRef.class)) {
-                try {
-                    field.set(this,field.get(that));
-                } catch (IllegalAccessException e) {
-                    throw new RuntimeException(e);
-                }
-            }
-        }
+        // Fields of this class: the dataset and its cache are shared
+        this.dataset = that.dataset;
+        this.store = that.store;
+        this.rotationLabels = that.rotationLabels;
+        this.phaseLabels = that.phaseLabels;
+        this.illuminationLabels = that.illuminationLabels;
 
         // Fields of the super class
         this.flattenedResolutions = that.flattenedResolutions;
@@ -419,20 +364,10 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     public void close(boolean fileOnly) throws IOException {
         super.close(fileOnly);
         if (!fileOnly) {
-            coreIndexToTZCToMinimalBlocks.clear(); // ZE big one! Hum, problem if another reader uses it... But ok
+            // Copies of this reader keep the dataset and its cache: they are freed when no reader uses them
+            dataset = new Dataset();
             store = null;
-            // getStream().close(); done in the super method call
-            coreIndexToOx.clear();
-            coreIndexToOy.clear();
-            coreIndexToCompression.clear();
-            coreIndexToSignature.clear();
-            coreIndexToDownscaleFactor.clear();
-            filePartToFileName.clear();
-            coreIndexToSeries.clear();
-            coreIndexToTZCToMinimalBlocks.clear(); // The big one!
-            extraImages.clear(); // Can be big as well
-            subBlockLRUCache.clear();
-            subBlocksCurrentlyLoading.clear();
+            rotationLabels = phaseLabels = illuminationLabels = null;
         }
     }
 
@@ -497,14 +432,14 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     public byte[][] get8BitLookupTable() {
         if ((getPixelType() != FormatTools.INT8 &&
                 getPixelType() != FormatTools.UINT8) || previousChannel == -1 ||
-                previousChannel >= channels.size())
+                previousChannel >= dataset.channels.size())
         {
             return null;
         }
 
         byte[][] lut = new byte[3][256];
 
-        String color = channels.get(previousChannel).color;
+        String color = dataset.channels.get(previousChannel).color;
         if (color != null) {
             color = normalizeColor(color);
             try {
@@ -533,14 +468,14 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     public short[][] get16BitLookupTable() {
         if ((getPixelType() != FormatTools.INT16 &&
                 getPixelType() != FormatTools.UINT16) || previousChannel == -1 ||
-                previousChannel >= channels.size())
+                previousChannel >= dataset.channels.size())
         {
             return null;
         }
 
         short[][] lut = new short[3][65536];
 
-        String color = channels.get(previousChannel).color;
+        String color = dataset.channels.get(previousChannel).color;
         if (color != null) {
             color = normalizeColor(color);
             try {
@@ -580,7 +515,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
     private void swapRGBIfnecessary(byte[] buf, int compression, int bpp, int pixel) {
         if (isRGB() && compression != JPEGXR) {
-            // channels are stored in BGR order; red and blue channels need switching
+            // dataset.channels are stored in BGR order; red and blue dataset.channels need switching
             // JPEG-XR data has already been reversed during decompression
             int redOffset = bpp * 2;
             int index = 0;
@@ -614,15 +549,11 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         if (compression == UNCOMPRESSED) {
             return readUncompressedPixelData(key, block, s, tile, buf, bpp, totalBpp);
         }
-        if (!useCache) {
-            return decodeSubBlock(key, block, compression, s, bpp, totalBpp);
-        }
-
-        byte[] cached = subBlockLRUCache.getBlock(block);
+        byte[] cached = dataset.subBlockLRUCache.getBlock(block);
         if (cached != null) return cached;
 
         CompletableFuture<byte[]> decoding = new CompletableFuture<>();
-        CompletableFuture<byte[]> decodedElsewhere = subBlocksCurrentlyLoading.putIfAbsent(block, decoding);
+        CompletableFuture<byte[]> decodedElsewhere = dataset.subBlocksCurrentlyLoading.putIfAbsent(block, decoding);
         if (decodedElsewhere != null) {
             // Another reader sharing this cache is decoding the block: wait for its result
             try {
@@ -638,10 +569,10 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
         try {
             // The block may have been decoded and cached between the first check and putIfAbsent
-            byte[] data = subBlockLRUCache.getBlock(block);
+            byte[] data = dataset.subBlockLRUCache.getBlock(block);
             if (data == null) {
                 data = decodeSubBlock(key, block, compression, s, bpp, totalBpp);
-                subBlockLRUCache.touch(block, data);
+                dataset.subBlockLRUCache.touch(block, data);
             }
             decoding.complete(data);
             return data;
@@ -649,7 +580,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             decoding.completeExceptionally(t); // never leave other readers waiting
             throw t;
         } finally {
-            subBlocksCurrentlyLoading.remove(block, decoding);
+            dataset.subBlocksCurrentlyLoading.remove(block, decoding);
         }
     }
 
@@ -950,7 +881,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         }
         if (in!=null) in.close();
         streamCurrentPart = filePart;
-        RandomAccessInputStream ris = new RandomAccessInputStream(filePartToFileName.get(filePart), BUFFER_SIZE);
+        RandomAccessInputStream ris = new RandomAccessInputStream(dataset.filePartToFileName.get(filePart), BUFFER_SIZE);
         in = ris;
         ris.order(isLittleEndian());
         return ris;
@@ -958,8 +889,8 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
     @Override
     public int getOptimalTileWidth() {
-        if (maxBlockSizeX>0) {
-            return Math.min(2048, maxBlockSizeX);
+        if (dataset.maxBlockSizeX>0) {
+            return Math.min(2048, dataset.maxBlockSizeX);
         } else {
             return Math.min(2048, getSizeX());
         }
@@ -967,8 +898,8 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
     @Override
     public int getOptimalTileHeight() {
-        if (maxBlockSizeY>0) {
-            return Math.min(2048, maxBlockSizeY);
+        if (dataset.maxBlockSizeY>0) {
+            return Math.min(2048, dataset.maxBlockSizeY);
         } else {
             return Math.min(2048, getSizeY());
         }
@@ -988,7 +919,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             return fillColor;
         }
         byte fill = (byte) 0;
-        if (isRGB() && (hasPyramid)) {
+        if (isRGB() && (dataset.hasPyramid)) {
             fill = (byte) 255;
         }
         return fill;
@@ -1001,8 +932,8 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
         if (isThumbnailSeries()) {
             // thumbnail, label, or preview image stored as an attachment
-            int index = getCoreIndex() - (core.size() - extraImages.size());
-            byte[] fullPlane = extraImages.get(index);
+            int index = getCoreIndex() - (core.size() - dataset.extraImages.size());
+            byte[] fullPlane = dataset.extraImages.get(index);
             try (RandomAccessInputStream s = new RandomAccessInputStream(fullPlane)) {
                 readPlane(s, x, y, w, h, buf);
             }
@@ -1019,12 +950,12 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         CZTKey key = new CZTKey(zct[1], zct[0], zct[2]);
 
         Arrays.fill(buf, getFillColor());
-        List<SubBlock> blocks = coreIndexToTZCToMinimalBlocks.get(coreIndex).get(key);
+        List<SubBlock> blocks = dataset.coreIndexToTZCToMinimalBlocks.get(coreIndex).get(key);
         if (blocks == null) return buf; // No sub-block: empty plane
 
-        int downscale = coreIndexToDownscaleFactor.get(coreIndex);
-        int originX = coreIndexToOx.get(coreIndex), originY = coreIndexToOy.get(coreIndex);
-        int compression = coreIndexToCompression.get(coreIndex);
+        int downscale = dataset.coreIndexToDownscaleFactor.get(coreIndex);
+        int originX = dataset.coreIndexToOx.get(coreIndex), originY = dataset.coreIndexToOy.get(coreIndex);
+        int compression = dataset.coreIndexToCompression.get(coreIndex);
         for (SubBlock block : blocks) {
             Region blockRegion = new Region(block.startX() / downscale - originX, block.startY() / downscale - originY,
                     block.storedSizeX(), block.storedSizeY());
@@ -1122,7 +1053,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         // Reads the segments needed for the initialisation, for each file part (sorted)
         Map<Integer, CziPart> cziParts = new TreeMap<>();
         cziParts.put(0, CziPart.read(id));
-        filePartToFileName.add(id);
+        dataset.filePartToFileName.add(id);
         // And the additional parts.
         Location parent = file.getParentFile();
         String[] list = parent.list(true);
@@ -1132,7 +1063,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 try {
                     String filePartPath = new Location(parent, f).getAbsolutePath();
                     cziParts.put(Integer.parseInt(part), CziPart.read(filePartPath));
-                    filePartToFileName.add(filePartPath);
+                    dataset.filePartToFileName.add(filePartPath);
                 } catch (NumberFormatException e) {
                     LOGGER.debug("{} not included in multi-file dataset", f);
                 }
@@ -1166,7 +1097,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 double doubleDownscalingFactor = downscaling(entry);
                 // PALM sub-blocks are stored larger than their size: a factor of 0 puts them in their own series
                 int downscalingFactor = doubleDownscalingFactor < 1 ? 0 : (int) Math.round(doubleDownscalingFactor);
-                hasPyramid = hasPyramid || (downscalingFactor > 1);
+                dataset.hasPyramid = dataset.hasPyramid || (downscalingFactor > 1);
                 // Without autostitching, lower resolution levels are dropped
                 if ((downscalingFactor > 1) && (!allowAutostitch)) continue;
                 // When all scenes are fused, levels that not all scenes have are dropped
@@ -1206,15 +1137,15 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                 previousPixX_maxRes = core_i.sizeX;
                 previousPixY_maxRes = core_i.sizeY;
             }
-            maxBlockSizeX = Math.max(maxBlockSizeX, blocks.maxBlockSizeX);
-            maxBlockSizeY = Math.max(maxBlockSizeY, blocks.maxBlockSizeY);
+            dataset.maxBlockSizeX = Math.max(dataset.maxBlockSizeX, blocks.maxBlockSizeX);
+            dataset.maxBlockSizeY = Math.max(dataset.maxBlockSizeY, blocks.maxBlockSizeY);
             convertPixelType(core_i, blocks.pixelType);
-            coreIndexToCompression.add(blocks.compression);
+            dataset.coreIndexToCompression.add(blocks.compression);
             coreIndex = iCore;
-            coreIndexToDownscaleFactor.add(blocks.downSampling);
+            dataset.coreIndexToDownscaleFactor.add(blocks.downSampling);
 
-            coreIndexToOx.add(coordsOrigin[0]);
-            coreIndexToOy.add(coordsOrigin[1]);
+            dataset.coreIndexToOx.add(coordsOrigin[0]);
+            dataset.coreIndexToOy.add(coordsOrigin[1]);
             core_i.imageCount = (core_i.rgb ? core_i.sizeC/3 : core_i.sizeC)*core_i.sizeT*core_i.sizeZ;
             // Full depth of the pixel type, refined from the metadata (ComponentBitCount) if present
             core_i.bitsPerPixel = FormatTools.getBytesPerPixel(core_i.pixelType) * 8;
@@ -1248,14 +1179,14 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             }
 
             if (hasFlattenedResolutions()) {
-                coreIndexToSeries.put(iCore, iCore);
+                dataset.coreIndexToSeries.put(iCore, iCore);
             } else {
-                coreIndexToSeries.put(iCore, idxSeries);
+                dataset.coreIndexToSeries.put(iCore, idxSeries);
             }
 
-            coreIndexToSignature.add(seriesKey);
+            dataset.coreIndexToSignature.add(seriesKey);
             // The sub-blocks of each plane: blocks.get(coreIndex).get(key(c,z,t)) -> blocks which differ only by X and Y
-            coreIndexToTZCToMinimalBlocks.add(blocks.blocksPerPlane);
+            dataset.coreIndexToTZCToMinimalBlocks.add(blocks.blocksPerPlane);
         }
 
         if (canReadAttachments()) { // Add extra images: Label & SlidePreview
@@ -1288,12 +1219,12 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
         // Initialize the reader store, and basically all metadata
         MetadataInitializer mi = new MetadataInitializer(this);
-        mi.initializeMetadata(cziParts, coreIndexToTZCToMinimalBlocks);
-        channels.addAll(mi.channels);
+        mi.initializeMetadata(cziParts, dataset.coreIndexToTZCToMinimalBlocks);
+        dataset.channels.addAll(mi.channels);
         this.rotationLabels = mi.rotationLabels;
         this.illuminationLabels = mi.illuminationLabels;
         this.phaseLabels = mi.phaseLabels;
-        this.isLatticeLightSheet = mi.isLatticeLightSheet;
+        dataset.isLatticeLightSheet = mi.isLatticeLightSheet;
     }
 
     /**
@@ -1325,8 +1256,8 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             int nSeries = getSeriesCount();
             core.add(new CoreMetadata(c));
             core.get(core.size() - 1).thumbnail = true;
-            extraImages.add(attachmentReader.openBytes(0));
-            coreIndexToSeries.put(core.size() - 1, nSeries);
+            dataset.extraImages.add(attachmentReader.openBytes(0));
+            dataset.coreIndexToSeries.put(core.size() - 1, nSeries);
         } finally {
             Location.mapFile(placeHolderName, null);
         }
@@ -1335,9 +1266,8 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     // The parent method does not work well
     @Override
     public int coreIndexToSeries(int index){
-        return coreIndexToSeries.get(index);
+        return dataset.coreIndexToSeries.get(index);
     }
-
 
     private static void convertPixelType(CoreMetadata ms0, int pixelType) throws FormatException {
         ms0.rgb = false;
@@ -1570,21 +1500,9 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     record SubBlock(int filePart, long filePosition, int startX, int startY, int startZ, int startT,
                     int storedSizeX, int storedSizeY) {}
 
-    /** Duplicates this reader for parallel reading.
-     * Creating a reader with this method allows to keep a very low memory footprint
-     * because all immutable objects are re-used by reference.
-     * WARNING: calling {@link ZeissQuickStartCZIReader#close()} on one of these readers will prevent the use
-     * of all the other readers created with this method */
+    /** @return a copy of this initialized reader, for parallel reading; see {@link #ZeissQuickStartCZIReader(ZeissQuickStartCZIReader)} */
     public ZeissQuickStartCZIReader copy() {
         return new ZeissQuickStartCZIReader(this);
-    }
-
-    // An annotation that's helpful to re-initialize all fields in the new reader copied
-    // from a model one (with the copy method or with the constructor with the reader
-    // in argument)
-    @Retention(RetentionPolicy.RUNTIME)
-    @interface CopyByRef {
-
     }
 
     /**
@@ -1731,7 +1649,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
      * and the metadata of a few sub-blocks (stage positions, time stamps).
      * <p>
      * Only used by {@link #initFile(String)}: its fields are only needed during the initialisation, and the few
-     * results the reader keeps (channels, labels, lattice light sheet flag) are copied to the reader at the end.
+     * results the reader keeps (dataset.channels, labels, lattice light sheet flag) are copied to the reader at the end.
      * <p>
      * The XML sections are translated in a fixed order, because later sections overwrite what earlier sections wrote
      * in the store: experiment, information, scaling, display settings, layers (ROIs), hardware settings.
@@ -1804,7 +1722,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
 
         /** @return the number of image series, label and preview images excluded */
         private int imageSeriesCount() {
-            return reader.getSeriesCount() - reader.extraImages.size();
+            return reader.getSeriesCount() - reader.dataset.extraImages.size();
         }
 
         private void setExperimenterInformation() {
@@ -2431,7 +2349,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
         /** @return the position of the top left corner of these sub-blocks, from their coordinates: {x, y, z} */
         private Length[] cornerOfBlocks(Collection<SubBlock> blocks, int iCoreIndex, Unit<Length> unitLength) {
             Length x = null, y = null, z = null;
-            double downscale = reader.coreIndexToDownscaleFactor.get(iCoreIndex);
+            double downscale = reader.dataset.coreIndexToDownscaleFactor.get(iCoreIndex);
             Length pixelSizeX = coreToPixSizeX.get(iCoreIndex);
             Length pixelSizeY = coreToPixSizeY.get(iCoreIndex);
             Length pixelSizeZ = coreToPixSizeZ.get(iCoreIndex);
@@ -2492,18 +2410,18 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             Length planePosX = null, planePosY = null, planePosZ = null;
             Map<Integer, double[]> timeStampsResolutionLevel0 = new HashMap<>();
 
-            for (int iCoreIndex = 0; iCoreIndex < reader.core.size() - reader.extraImages.size(); iCoreIndex++) {
+            for (int iCoreIndex = 0; iCoreIndex < reader.core.size() - reader.dataset.extraImages.size(); iCoreIndex++) {
                 // Set directly: setCoreIndex does not set the resolution level
                 reader.coreIndex = iCoreIndex;
-                reader.series = reader.coreIndexToSeries.get(iCoreIndex);
+                reader.series = reader.dataset.coreIndexToSeries.get(iCoreIndex);
                 int series = reader.series;
-                boolean resolutionLevel0 = reader.coreIndexToDownscaleFactor.get(iCoreIndex) == 1;
+                boolean resolutionLevel0 = reader.dataset.coreIndexToDownscaleFactor.get(iCoreIndex) == 1;
                 // Micrometre, or reference frame for images without physical calibration
                 Unit<Length> unitLength = coreToPixSizeX.get(iCoreIndex).unit();
                 Map<CZTKey, List<SubBlock>> blocksPerPlane = blocksPerCoreAndPlane.get(iCoreIndex);
 
                 // Stage label: the scene
-                Map<String, Integer> dimensions = reader.coreIndexToSignature.get(iCoreIndex).getDimensions();
+                Map<String, Integer> dimensions = reader.dataset.coreIndexToSignature.get(iCoreIndex).getDimensions();
                 int sceneIndex = dimensions.getOrDefault("S", 0);
                 String sceneName = "Scene position #" + sceneIndex;
                 Length scenePosZ = null;
@@ -2636,7 +2554,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
             }
 
             for (int iCoreIndex = 0; iCoreIndex < reader.core.size(); iCoreIndex++) {
-                int iSeries = reader.coreIndexToSeries.get(iCoreIndex);
+                int iSeries = reader.dataset.coreIndexToSeries.get(iCoreIndex);
                 store.setImageInstrumentRef(MetadataTools.createLSID("Instrument", 0), iSeries);
                 if (timeIncrement != null) store.setPixelsTimeIncrement(timeIncrement, iSeries);
             }
@@ -2665,9 +2583,9 @@ public class ZeissQuickStartCZIReader extends FormatReader {
                     LOGGER.debug("Expected positive value for PhysicalSize; got {}", value);
                     continue;
                 }
-                for (int iCoreIndex = 0; iCoreIndex < reader.core.size() - reader.extraImages.size(); iCoreIndex++) {
+                for (int iCoreIndex = 0; iCoreIndex < reader.core.size() - reader.dataset.extraImages.size(); iCoreIndex++) {
                     int series = reader.coreIndexToSeries(iCoreIndex);
-                    int downscale = reader.coreIndexToDownscaleFactor.get(iCoreIndex);
+                    int downscale = reader.dataset.coreIndexToDownscaleFactor.get(iCoreIndex);
                     // Without flattened resolutions, a series has the pixel size of its full resolution level
                     boolean writeToStore = (downscale == 1) || reader.flattenedResolutions;
                     switch (id) {
@@ -3177,7 +3095,7 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     }
 
     public boolean isLatticeLightSheet() {
-        return isLatticeLightSheet;
+        return dataset.isLatticeLightSheet;
     }
 
 }
