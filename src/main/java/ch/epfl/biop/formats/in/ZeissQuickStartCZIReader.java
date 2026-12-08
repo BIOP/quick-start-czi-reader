@@ -239,7 +239,9 @@ public class ZeissQuickStartCZIReader extends FormatReader {
     public static final String RELATIVE_POSITIONS_KEY = "zeissczi.relative_positions";
     public static final boolean RELATIVE_POSITIONS_DEFAULT = false;
     private static final String CZI_MAGIC_STRING = "ZISRAWFILE";
-    private static final int BUFFER_SIZE = 512;
+    // Buffer of the file streams. 4 KB holds the header and the metadata of a sub-block, often those of the next
+    // ones too: opening from a network share is about 30% faster than with 512 bytes. Larger is slower.
+    private static final int BUFFER_SIZE = 4096;
 
     // A string identifier for an extra dimension: the resolution level. It's not directly part of the CZI format,
     // at least not written as a dimension entry
