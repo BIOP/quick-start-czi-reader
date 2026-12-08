@@ -177,7 +177,7 @@ import static ch.epfl.biop.formats.in.libczi.LibCZI.ZSTD_1;
  * <p>
  * Notes:
  * 1. It is assumed that all subblocks from a single core index
- * have the same compression type {@link ZeissQuickStartCZIReader#dataset.coreIndexToCompression}
+ * have the same compression type
  *
  * 2. This reader is not thread safe, you can use memoization or {@link ZeissQuickStartCZIReader#copy()}
  * to get a new reader and perform parallel reading.

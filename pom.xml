@@ -221,4 +221,17 @@
 		</dependency>
 
 	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<configuration>
+					<!-- Class path, not module path: some Bio-Formats jars (turbojpeg) cannot be automatic modules -->
+					<legacyMode>true</legacyMode>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
 </project>
